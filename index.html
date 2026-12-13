@@ -1,0 +1,6031 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="studio">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://y4nn1ka.github.io/">
+  <meta property="og:title" content="Yannik Arnhold · CAD- und FEM-Portfolio">
+  <meta property="og:description" content="Konstruktion und Simulation · Raum Stuttgart. Projekte mit 3D-Modell, Video und FEM-Ergebnissen.">
+  <meta property="og:image" content="https://y4nn1ka.github.io/vorschau.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta property="og:image:alt" content="Fotobox in Creo und Name">
+  <meta property="og:locale" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="Konstruktion und Simulation · Raum Stuttgart. Projekte mit 3D-Modell, Video und FEM-Ergebnissen.">
+  <title>Portfolio — Yannik Arnhold</title>
+
+  <link rel="stylesheet" href="extern/schrift.css">
+  <script src="extern/lucide.min.js" defer></script>
+  <script type="module" src="extern/model-viewer.min.js"></script>
+
+  <style>
+    /* =========================================================================
+       TOKENS
+       Alle zentralen Gestaltungswerte. Änderungen hier wirken global.
+       ========================================================================= */
+    :root {
+      /* Schriften */
+      --font-sans: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+
+      /* Schriftgrößen */
+      --text-xs: 0.75rem;
+      --text-sm: 0.875rem;
+      --text-base: 1rem;
+      --text-lg: 1.125rem;
+      --text-xl: 1.375rem;
+      --text-2xl: clamp(1.5rem, 2.4vw, 2rem);
+      --text-3xl: clamp(1.85rem, 3.2vw, 2.65rem);
+      --text-hero: clamp(2.4rem, 5.4vw, 4.35rem);
+      --text-metric: clamp(2.1rem, 3.8vw, 3.1rem);
+
+      /* Zeilenhöhen & Laufweite */
+      --lh-tight: 1.08;
+      --lh-snug: 1.28;
+      --lh-normal: 1.6;
+      --tracking-tight: -0.03em;
+      --tracking-wide: 0.08em;
+
+      /* Rundungen */
+      --radius-xs: 6px;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-pill: 9999px;
+
+      /* Abstände & Layout */
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 24px;
+      --space-6: 32px;
+      --space-7: 48px;
+      --space-8: 64px;
+      --space-9: 88px;
+      --container-max: 1340px;
+      --grid-gap: 18px;
+      --touch-min: 44px;
+
+      /* Bewegung */
+      --dur-fast: 160ms;
+      --dur-med: 280ms;
+      --dur-slow: 520ms;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Dynamische Lichtfarben (werden per JS aus disziplinen befüllt) */
+      --licht-1: #1F3A5F;
+      --licht-2: #0E7C7B;
+      --akzent-standard: #3B82F6;
+
+      /* Z-Indizes */
+      --z-sticky: 20;
+      --z-toggle: 40;
+      --z-detail: 60;
+      --z-lightbox: 80;
+    }
+
+    /* Theme 1: Studio (Standard — dunkles Technik-Studio mit Glas-Kacheln) */
+    [data-theme="studio"] {
+      color-scheme: dark;
+      --bg-base: #0B0E13;
+      --bg-elevated: #11161F;
+      --bg-subtle: rgba(255, 255, 255, 0.04);
+      --bg-chip: rgba(255, 255, 255, 0.06);
+      --bg-fallback: #121824;
+
+      --glass-bg: rgba(18, 23, 33, 0.68);
+      --glass-bg-hover: rgba(24, 31, 44, 0.84);
+      --glass-bg-strong: rgba(15, 20, 29, 0.92);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --glass-border-strong: rgba(255, 255, 255, 0.18);
+      --glass-blur: 18px;
+
+      --text-primary: #F3F6FA;
+      --text-secondary: #B4C0D2;
+      --text-muted: #91A0B8;
+      --text-on-accent: #071018;
+
+      --grid-line: rgba(255, 255, 255, 0.035);
+      --divider: rgba(255, 255, 255, 0.08);
+
+      /* Aufhellung der Disziplinfarben im Dunklen für Leuchtkraft & Kontrast */
+      --akzent-text-mix: 44%;
+      --akzent-text-ziel: #FFFFFF;
+      --akzent-rand-mix: 62%;
+      --akzent-rand-ziel: #FFFFFF;
+      --akzent-flaeche-alpha: 18%;
+      --akzent-glow-alpha: 28%;
+
+      /* Status „läuft“ */
+      --status-bg: rgba(245, 158, 11, 0.16);
+      --status-border: rgba(251, 191, 36, 0.42);
+      --status-text: #FCD34D;
+
+      /* Primärer CTA */
+      --cta-bg: #F3F6FA;
+      --cta-bg-hover: #FFFFFF;
+      --cta-text: #0B0E13;
+
+      /* Schatten & Tiefe */
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 28px 80px rgba(0, 0, 0, 0.72);
+      --shadow-model: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.25) 48%, transparent 74%);
+      --backdrop-scrim: rgba(4, 7, 11, 0.78);
+
+      --focus-ring: #7DD3FC;
+    }
+
+    /* Theme 2: Papier (Helles technisches Datenblatt) */
+    [data-theme="papier"] {
+      color-scheme: light;
+      --bg-base: #F4F5F7;
+      --bg-elevated: #FFFFFF;
+      --bg-subtle: rgba(15, 30, 54, 0.045);
+      --bg-chip: rgba(15, 30, 54, 0.06);
+      --bg-fallback: #E9EDF3;
+
+      --glass-bg: rgba(255, 255, 255, 0.92);
+      --glass-bg-hover: #FFFFFF;
+      --glass-bg-strong: rgba(255, 255, 255, 0.96);
+      --glass-border: rgba(15, 30, 54, 0.1);
+      --glass-border-strong: rgba(15, 30, 54, 0.2);
+      --glass-blur: 14px;
+
+      --text-primary: #0F1E36;
+      --text-secondary: #394B66;
+      --text-muted: #4F607A;
+      --text-on-accent: #FFFFFF;
+
+      --grid-line: rgba(15, 30, 54, 0.04);
+      --divider: rgba(15, 30, 54, 0.1);
+
+      /* Kontraststarke Disziplinfarben auf hellem Grund */
+      --akzent-text-mix: 90%;
+      --akzent-text-ziel: #000000;
+      --akzent-rand-mix: 86%;
+      --akzent-rand-ziel: #000000;
+      --akzent-flaeche-alpha: 11%;
+      --akzent-glow-alpha: 16%;
+
+      /* Status „läuft“ */
+      --status-bg: rgba(217, 119, 6, 0.12);
+      --status-border: rgba(180, 83, 9, 0.34);
+      --status-text: #92400E;
+
+      /* Primärer CTA */
+      --cta-bg: #0F1E36;
+      --cta-bg-hover: #1B3358;
+      --cta-text: #FFFFFF;
+
+      /* Schatten & Tiefe */
+      --shadow-sm: 0 2px 10px rgba(15, 30, 54, 0.06);
+      --shadow-md: 0 12px 30px rgba(15, 30, 54, 0.1);
+      --shadow-lg: 0 24px 64px rgba(15, 30, 54, 0.18);
+      --shadow-model: radial-gradient(ellipse at center, rgba(15, 30, 54, 0.22) 0%, rgba(15, 30, 54, 0.08) 50%, transparent 74%);
+      --backdrop-scrim: rgba(15, 30, 54, 0.56);
+
+      --focus-ring: #0F4C81;
+    }
+
+    /* =========================================================================
+       GRUNDLAYOUT
+       Reset, Typografie, Hintergrundlichter, Container, Barrierefreiheit
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: var(--lh-normal);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      transition: background-color var(--dur-med) var(--ease-out), color var(--dur-med) var(--ease-out);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      overflow-x: clip;
+      position: relative;
+    }
+
+    body.scroll-gesperrt {
+      overflow: hidden;
+    }
+
+    /* Subtiles technisches Raster & Umgebungslichter in den Disziplinfarben */
+    .hintergrund-ebene {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .hintergrund-ebene::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 35%, transparent 100%);
+    }
+
+    .hintergrund-licht {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.42;
+      transition: background-color var(--dur-slow) var(--ease-out), opacity var(--dur-med) var(--ease-out);
+    }
+
+    [data-theme="papier"] .hintergrund-licht {
+      opacity: 0.16;
+    }
+
+    .hintergrund-licht--eins {
+      width: min(680px, 85vw);
+      height: min(680px, 85vw);
+      top: -220px;
+      left: -140px;
+      background: color-mix(in srgb, var(--licht-1) 80%, transparent);
+    }
+
+    .hintergrund-licht--zwei {
+      width: min(620px, 80vw);
+      height: min(620px, 80vw);
+      top: -120px;
+      right: -140px;
+      background: color-mix(in srgb, var(--licht-2) 78%, transparent);
+    }
+
+    .seite {
+      position: relative;
+      z-index: 1;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: clamp(16px, 3vw, 40px);
+    }
+
+    /* Sprunglink für Tastaturnavigation */
+    .sprunglink {
+      position: fixed;
+      top: -120px;
+      left: var(--space-4);
+      z-index: 100;
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-sm);
+      background: var(--cta-bg);
+      color: var(--cta-text);
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: var(--shadow-md);
+      transition: top var(--dur-fast) var(--ease-out);
+    }
+
+    .sprunglink:focus {
+      top: var(--space-4);
+    }
+
+    /* Sichtbarer Fokus global */
+    :focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    h1, h2, h3, h4, p {
+      margin: 0;
+    }
+
+    img, video {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, a {
+      font-family: inherit;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Disziplin-Farbberechnung über style="--farbe: ..." */
+    [style*="--farbe"] {
+      --akzent: color-mix(in srgb, var(--farbe, var(--akzent-standard)) var(--akzent-text-mix), var(--akzent-text-ziel));
+      --akzent-rand: color-mix(in srgb, var(--farbe, var(--akzent-standard)) var(--akzent-rand-mix), var(--akzent-rand-ziel));
+      --akzent-flaeche: color-mix(in srgb, var(--farbe, var(--akzent-standard)) var(--akzent-flaeche-alpha), transparent);
+      --akzent-glow: color-mix(in srgb, var(--farbe, var(--akzent-standard)) var(--akzent-glow-alpha), transparent);
+    }
+
+    @supports (color: color-mix(in oklch, red, white)) {
+      [data-theme="studio"] [style*="--farbe"] {
+        --akzent: color-mix(in oklch, var(--farbe, var(--akzent-standard)) 54%, #FFFFFF);
+        --akzent-rand: color-mix(in oklch, var(--farbe, var(--akzent-standard)) 68%, #FFFFFF);
+      }
+    }
+
+    /* =========================================================================
+       KOMPONENTEN
+       Bühne, Kennzahlen, Werkzeuge, Knöpfe, Filter, Bento-Kacheln, Bilderwand,
+       Detail-Overlay, Bausteine, Lightbox, Kontakt, Fuß, Theme-Umschalter
+       ========================================================================= */
+
+    /* --- Kopfleiste / Minimal-Navigation --- */
+    .kopf {
+      padding-block: var(--space-5) var(--space-3);
+    }
+
+    .kopf-zeile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    .marke {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-3);
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      min-height: var(--touch-min);
+    }
+
+    .marke-punkt {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--licht-1), var(--licht-2));
+      box-shadow: 0 0 14px color-mix(in srgb, var(--licht-2) 65%, transparent);
+      flex-shrink: 0;
+    }
+
+    .kopf-nav {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--touch-min);
+      padding: 0 var(--space-3);
+      border-radius: var(--radius-pill);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+      background-color: var(--bg-subtle);
+    }
+
+    /* --- Knöpfe --- */
+    .knopf {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      min-height: var(--touch-min);
+      padding: 0 var(--space-5);
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--text-primary);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      transition:
+        transform var(--dur-fast) var(--ease-out),
+        background-color var(--dur-fast) var(--ease-out),
+        border-color var(--dur-fast) var(--ease-out),
+        box-shadow var(--dur-fast) var(--ease-out);
+    }
+
+    .knopf:hover {
+      transform: translateY(-2px);
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .knopf:active {
+      transform: translateY(0);
+    }
+
+    .knopf--primaer {
+      background: var(--cta-bg);
+      color: var(--cta-text);
+      border-color: transparent;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .knopf--primaer:hover {
+      background: var(--cta-bg-hover);
+      border-color: transparent;
+      box-shadow: var(--shadow-md);
+    }
+
+    .knopf svg, .knopf .icon-slot {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    /* --- Bühne (Hero) --- */
+    .buehne {
+      padding-block: var(--space-4) var(--space-7);
+    }
+
+    .buehne-raster {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: clamp(24px, 4vw, 56px);
+      align-items: center;
+    }
+
+    .buehne-raster.ohne-3d {
+      grid-template-columns: 1fr;
+      max-width: 860px;
+    }
+
+    .buehne-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-5);
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .ziel-pille {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      max-width: 100%;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      line-height: 1.35;
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+    }
+
+    .ziel-indikator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.7);
+      flex-shrink: 0;
+    }
+
+    .buehne-titel {
+      font-size: var(--text-hero);
+      font-weight: 700;
+      line-height: var(--lh-tight);
+      letter-spacing: var(--tracking-tight);
+      color: var(--text-primary);
+    }
+
+    .buehne-zeile {
+      font-size: clamp(1.05rem, 1.5vw, 1.28rem);
+      line-height: var(--lh-snug);
+      color: var(--text-secondary);
+      max-width: 48ch;
+      font-weight: 400;
+    }
+
+    .buehne-aktionen {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      padding-top: var(--space-1);
+    }
+
+    /* 3D-Bühne */
+    .buehne-modell {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .modell-rahmen {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      min-height: 310px;
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--licht-2) 18%, transparent), transparent 62%),
+        radial-gradient(circle at 20% 80%, color-mix(in srgb, var(--licht-1) 22%, transparent), transparent 58%),
+        var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+    }
+
+    .modell-rahmen::after {
+      content: '';
+      position: absolute;
+      left: 16%;
+      right: 16%;
+      bottom: 8%;
+      height: 34px;
+      background: var(--shadow-model);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .modell-rahmen model-viewer {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      --poster-color: transparent;
+      --progress-bar-color: var(--focus-ring);
+      --progress-bar-height: 3px;
+    }
+
+    model-viewer:not(:defined) .hotspot {
+      display: none;
+    }
+
+    .modell-kopfzeile {
+      position: absolute;
+      top: var(--space-3);
+      left: var(--space-3);
+      right: var(--space-3);
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      pointer-events: none;
+    }
+
+    .modell-etikett {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      max-width: 100%;
+      min-height: 36px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+    }
+
+    .modell-detail-knopf {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: var(--touch-min);
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+    }
+
+    .modell-detail-knopf:hover {
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-strong);
+    }
+
+    /* Hotspots im 3D-Viewer */
+    .hotspot {
+      display: block;
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border-radius: 50%;
+      border: 2px solid #FFFFFF;
+      background: color-mix(in srgb, var(--farbe, var(--licht-2)) 85%, #000000);
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.22), 0 4px 14px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      position: relative;
+      transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+    }
+
+    .hotspot::after {
+      content: '';
+      position: absolute;
+      inset: -10px;
+    }
+
+    .hotspot:hover,
+    .hotspot:focus-visible,
+    .hotspot.ist-offen {
+      transform: scale(1.18);
+      z-index: 10;
+    }
+
+    .hotspot-text {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 12px);
+      transform: translateX(-50%) translateY(4px);
+      width: max-content;
+      max-width: 230px;
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border-strong);
+      color: var(--text-primary);
+      font-size: var(--text-xs);
+      font-weight: 500;
+      line-height: 1.35;
+      text-align: left;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+    }
+
+    .hotspot:hover .hotspot-text,
+    .hotspot:focus-visible .hotspot-text,
+    .hotspot.ist-offen .hotspot-text {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .modell-hinweise-leiste {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .modell-hinweis-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: var(--touch-min);
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      font-size: var(--text-xs);
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+    }
+
+    .modell-hinweis-chip:hover,
+    .modell-hinweis-chip.ist-aktiv {
+      color: var(--text-primary);
+      border-color: var(--glass-border-strong);
+      background: var(--glass-bg-hover);
+    }
+
+    .modell-hinweis-nr {
+      display: inline-grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--bg-chip);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .modell-ersatz {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-3);
+      padding: var(--space-6);
+      text-align: center;
+      background:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+        var(--bg-fallback);
+      background-size: 28px 28px;
+      color: var(--text-secondary);
+    }
+
+    .modell-rahmen.ist-fehler .modell-ersatz {
+      display: flex;
+    }
+
+    .modell-rahmen.ist-fehler model-viewer {
+      display: none;
+    }
+
+    /* --- Kennzahlen unter der Bühne --- */
+    .kennzahlen {
+      margin-top: var(--space-6);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--grid-gap);
+    }
+
+    .kennzahl-karte {
+      padding: var(--space-5);
+      border-radius: var(--radius-md);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .kennzahl-wert {
+      font-size: var(--text-metric);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: var(--tracking-tight);
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+
+    .kennzahl-name {
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Kompakte Werkzeug-Leiste */
+    .werkzeug-leiste {
+      margin-top: var(--space-4);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .werkzeug-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      border: 1px solid var(--divider);
+      font-size: var(--text-xs);
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .werkzeug-stufe {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* --- Steuerleiste (Filter & Ansicht) --- */
+    .steuerleiste-wrap {
+      position: sticky;
+      top: 0;
+      z-index: var(--z-sticky);
+      padding-block: var(--space-3);
+      background: color-mix(in srgb, var(--bg-base) 84%, transparent);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--divider);
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .steuerleiste {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .filter-gruppe {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .filter-trenner {
+      width: 1px;
+      height: 22px;
+      background: var(--divider);
+      margin-inline: var(--space-1);
+    }
+
+    .filter-knopf {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: var(--touch-min);
+      padding: 0 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--text-secondary);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition:
+        background-color var(--dur-fast) var(--ease-out),
+        border-color var(--dur-fast) var(--ease-out),
+        color var(--dur-fast) var(--ease-out),
+        transform var(--dur-fast) var(--ease-out);
+    }
+
+    .filter-knopf:hover {
+      color: var(--text-primary);
+      border-color: var(--glass-border-strong);
+      background: var(--glass-bg-hover);
+    }
+
+    .filter-knopf[aria-pressed="true"] {
+      background: var(--cta-bg);
+      color: var(--cta-text);
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    /* Disziplin-Knopf in eigener Farbe */
+    .filter-knopf--disziplin {
+      border-color: color-mix(in srgb, var(--akzent-rand) 35%, var(--glass-border));
+      color: var(--akzent);
+    }
+
+    .filter-knopf--disziplin .disziplin-punkt {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--akzent);
+      flex-shrink: 0;
+    }
+
+    .filter-knopf--disziplin:hover {
+      background: var(--akzent-flaeche);
+      border-color: color-mix(in srgb, var(--akzent-rand) 65%, transparent);
+      color: var(--akzent);
+    }
+
+    .filter-knopf--disziplin[aria-pressed="true"] {
+      background: var(--farbe);
+      color: #FFFFFF;
+      border-color: color-mix(in srgb, var(--farbe) 70%, #FFFFFF);
+      box-shadow: 0 6px 20px var(--akzent-glow);
+    }
+
+    .filter-knopf--disziplin[aria-pressed="true"] .disziplin-punkt {
+      background: #FFFFFF;
+    }
+
+    .ansicht-gruppe {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      border: 1px solid var(--glass-border);
+      gap: 3px;
+    }
+
+    .ansicht-knopf {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: var(--touch-min);
+      min-width: var(--touch-min);
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+    }
+
+    .ansicht-knopf:hover {
+      color: var(--text-primary);
+    }
+
+    .ansicht-knopf[aria-pressed="true"] {
+      background: var(--glass-bg-strong);
+      color: var(--text-primary);
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* --- Hauptbereich Galerie & Bilderwand --- */
+    .hauptbereich {
+      padding-block: var(--space-7) var(--space-8);
+      min-height: 40vh;
+    }
+
+    .disziplin-gruppe {
+      margin-bottom: var(--space-8);
+    }
+
+    .disziplin-gruppe:last-child {
+      margin-bottom: 0;
+    }
+
+    .gruppen-kopf {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-5);
+      padding-bottom: var(--space-3);
+      border-bottom: 1px solid color-mix(in srgb, var(--akzent-rand) 26%, var(--divider));
+    }
+
+    .gruppen-titel-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .gruppen-balken {
+      width: 4px;
+      height: 26px;
+      border-radius: var(--radius-pill);
+      background: var(--akzent);
+      box-shadow: 0 0 14px var(--akzent-glow);
+      flex-shrink: 0;
+    }
+
+    .gruppen-titel {
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      letter-spacing: var(--tracking-tight);
+      color: var(--akzent);
+    }
+
+    .gruppen-werkzeug {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .gruppen-anzahl {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      border: 1px solid var(--divider);
+    }
+
+    /* Bento-Raster: 4 Spalten auf Desktop (Gewicht 3 = 2×2, Gewicht 2 = 2×1, Gewicht 1 = 1×1) */
+    .bento-raster {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-flow: dense;
+      gap: var(--grid-gap);
+    }
+
+    .kachel {
+      --stagger: 0ms;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      padding: 0;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      border-radius: var(--radius-lg);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      cursor: pointer;
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      transition:
+        transform var(--dur-med) var(--ease-out),
+        border-color var(--dur-med) var(--ease-out),
+        box-shadow var(--dur-med) var(--ease-out),
+        background-color var(--dur-med) var(--ease-out),
+        opacity var(--dur-slow) var(--ease-out);
+    }
+
+    /* Feine obere Lichtkante in Disziplinfarbe */
+    .kachel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(155deg, var(--akzent-glow) 0%, transparent 44%);
+      transition: opacity var(--dur-med) var(--ease-out);
+      z-index: 2;
+    }
+
+    .kachel::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--akzent-rand), transparent);
+      opacity: 0.32;
+      pointer-events: none;
+      transition: opacity var(--dur-med) var(--ease-out), left var(--dur-med) var(--ease-out), right var(--dur-med) var(--ease-out);
+      z-index: 3;
+    }
+
+    .kachel:hover,
+    .kachel:focus-visible {
+      transform: translateY(-4px);
+      background: var(--glass-bg-hover);
+      border-color: color-mix(in srgb, var(--akzent-rand) 55%, var(--glass-border));
+      box-shadow: var(--shadow-md), 0 0 28px -8px var(--akzent-glow);
+    }
+
+    .kachel:hover::before,
+    .kachel:focus-visible::before {
+      opacity: 1;
+    }
+
+    .kachel:hover::after,
+    .kachel:focus-visible::after {
+      opacity: 0.95;
+      left: 4%;
+      right: 4%;
+    }
+
+    .kachel:active {
+      transform: translateY(-1px);
+    }
+
+    /* Gestaffeltes Einblenden beim Scrollen */
+    .einblenden {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    .einblenden.ist-sichtbar {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: var(--stagger, 0ms);
+    }
+
+    .einblenden.ist-sichtbar:hover,
+    .einblenden.ist-sichtbar:focus-visible {
+      transition-delay: 0ms;
+      transform: translateY(-4px);
+    }
+
+    /* Bento-Gewichtungen (Desktop) */
+    .kachel--gewicht-3 {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    .kachel--gewicht-2 {
+      grid-column: span 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    }
+
+    .kachel--gewicht-1 {
+      grid-column: span 1;
+    }
+
+    /* Bildcontainer mit festem Seitenverhältnis */
+    .bild-rahmen {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--bg-fallback);
+      flex-shrink: 0;
+    }
+
+    .kachel--gewicht-3 .bild-rahmen {
+      aspect-ratio: 16 / 11;
+      flex: 1 1 auto;
+      min-height: 240px;
+    }
+
+    .kachel--gewicht-2 .bild-rahmen {
+      height: 100%;
+      min-height: 215px;
+      aspect-ratio: auto;
+    }
+
+    .bild-rahmen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--dur-slow) var(--ease-out);
+    }
+
+    .kachel:hover .bild-rahmen img,
+    .bilderwand-karte:hover .bild-rahmen img {
+      transform: scale(1.035);
+    }
+
+    .bild-rahmen.ist-fehler img {
+      display: none;
+    }
+
+    .bild-ersatz {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      padding: var(--space-4);
+      text-align: center;
+      color: var(--text-muted);
+      background:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+        var(--bg-fallback);
+      background-size: 24px 24px;
+    }
+
+    .bild-rahmen.ist-fehler .bild-ersatz {
+      display: flex;
+    }
+
+    .bild-ersatz-text {
+      font-size: var(--text-xs);
+      line-height: 1.4;
+      max-width: 26ch;
+      color: var(--text-secondary);
+    }
+
+    .kachel-inhalt {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      padding: var(--space-4);
+      flex: 1;
+    }
+
+    .kachel--gewicht-3 .kachel-inhalt {
+      padding: var(--space-5);
+      flex: 0 0 auto;
+    }
+
+    .kachel--gewicht-2 .kachel-inhalt {
+      padding: var(--space-5);
+      justify-content: center;
+    }
+
+    .kachel-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .kachel-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    .badge--art {
+      background: var(--akzent-flaeche);
+      color: var(--akzent);
+      border: 1px solid color-mix(in srgb, var(--akzent-rand) 28%, transparent);
+    }
+
+    .badge--status {
+      background: var(--status-bg);
+      color: var(--status-text);
+      border: 1px solid var(--status-border);
+    }
+
+    .badge--status::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .kachel-titel {
+      font-size: var(--text-lg);
+      font-weight: 700;
+      line-height: var(--lh-snug);
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .kachel--gewicht-3 .kachel-titel {
+      font-size: var(--text-2xl);
+    }
+
+    .kachel--gewicht-2 .kachel-titel {
+      font-size: var(--text-xl);
+    }
+
+    .kachel-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 9px;
+      border-radius: var(--radius-xs);
+      background: var(--bg-chip);
+      border: 1px solid var(--divider);
+      color: var(--text-secondary);
+      font-size: var(--text-xs);
+      font-weight: 500;
+      line-height: 1.25;
+    }
+
+    /* --- Bilder-Ansicht (Bilderwand) --- */
+    .bilderwand {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: var(--grid-gap);
+    }
+
+    .bilderwand-karte {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      border-radius: var(--radius-md);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition:
+        transform var(--dur-med) var(--ease-out),
+        border-color var(--dur-med) var(--ease-out),
+        box-shadow var(--dur-med) var(--ease-out);
+    }
+
+    .bilderwand-karte:hover,
+    .bilderwand-karte:focus-visible {
+      transform: translateY(-4px);
+      border-color: color-mix(in srgb, var(--akzent-rand) 55%, var(--glass-border));
+      box-shadow: var(--shadow-md);
+    }
+
+    .bilderwand-karte .bild-rahmen {
+      aspect-ratio: 4 / 3;
+    }
+
+    .bilderwand-info {
+      padding: var(--space-3) var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .bilderwand-unterschrift {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .bilderwand-quelle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+    }
+
+    .bilderwand-punkt {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--akzent);
+      flex-shrink: 0;
+    }
+
+    .leerzustand {
+      padding: var(--space-8) var(--space-5);
+      text-align: center;
+      border-radius: var(--radius-lg);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+    }
+
+    /* --- Detail-Overlay (Panel auf Desktop, Vollbild von unten auf Mobil) --- */
+    .detail-ebene {
+      position: fixed;
+      inset: 0;
+      z-index: var(--z-detail);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: clamp(16px, 3vh, 36px) clamp(12px, 3vw, 32px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-med) var(--ease-out);
+    }
+
+    .detail-ebene.ist-offen {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .detail-hintergrund {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop-scrim);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .detail-panel {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 960px;
+      max-height: calc(100vh - clamp(32px, 6vh, 72px));
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--radius-lg);
+      background: var(--bg-elevated);
+      border: 1px solid var(--glass-border-strong);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      transform: translateY(24px) scale(0.985);
+      transition: transform var(--dur-med) var(--ease-out);
+    }
+
+    .detail-ebene.ist-offen .detail-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    .detail-kopf {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-4);
+      padding: var(--space-5) var(--space-6) var(--space-4);
+      background: color-mix(in srgb, var(--bg-elevated) 92%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .detail-kopf-inhalt {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      min-width: 0;
+    }
+
+    .detail-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .detail-titel {
+      font-size: var(--text-3xl);
+      font-weight: 700;
+      line-height: var(--lh-tight);
+      letter-spacing: var(--tracking-tight);
+      color: var(--text-primary);
+    }
+
+    .detail-untertitel {
+      font-size: var(--text-lg);
+      color: var(--text-secondary);
+      line-height: var(--lh-snug);
+    }
+
+    .detail-meta-leiste {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2) var(--space-5);
+      padding-top: var(--space-2);
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+    }
+
+    .detail-meta-eintrag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .detail-werkzeuge {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: var(--space-1);
+    }
+
+    .schliessen-knopf {
+      display: inline-grid;
+      place-items: center;
+      width: var(--touch-min);
+      height: var(--touch-min);
+      flex-shrink: 0;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+    }
+
+    .schliessen-knopf:hover {
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-strong);
+      transform: rotate(90deg);
+    }
+
+    .detail-koerper {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: var(--space-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+    }
+
+    /* --- Bausteine im Detail --- */
+    .baustein {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .baustein-titel {
+      font-size: var(--text-xs);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-wide);
+      color: var(--text-muted);
+    }
+
+    /* Baustein: text */
+    .baustein-text-absatz {
+      font-size: var(--text-base);
+      line-height: 1.72;
+      color: var(--text-primary);
+      max-width: 72ch;
+    }
+
+    /* Baustein: fakten */
+    .fakten-raster {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: var(--space-3);
+    }
+
+    .fakt-karte {
+      padding: var(--space-4) var(--space-5);
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--divider);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .fakt-name {
+      font-size: var(--text-xs);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-wide);
+      color: var(--text-muted);
+    }
+
+    .fakt-wert {
+      font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Baustein: bilder */
+    .detail-bilder-raster {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: var(--space-4);
+    }
+
+    .detail-bilder-raster.einzelbild {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .detail-bild-knopf {
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--divider);
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+    }
+
+    .detail-bild-knopf:hover,
+    .detail-bild-knopf:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--glass-border-strong);
+    }
+
+    .detail-bild-knopf .bild-rahmen {
+      aspect-ratio: 16 / 10;
+    }
+
+    .detail-bilder-raster.einzelbild .bild-rahmen {
+      max-height: 460px;
+    }
+
+    .detail-bild-zeile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      padding: var(--space-3) var(--space-4);
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+    }
+
+    /* Baustein: 3d */
+    .detail-3d-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .detail-3d-wrap .modell-rahmen {
+      aspect-ratio: 16 / 10;
+      min-height: 300px;
+    }
+
+    /* Baustein: vergleich (Vorher/Nachher-Schieber) */
+    .vergleich-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .vergleich-buehne {
+      --pos: 50%;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--bg-fallback);
+      border: 1px solid var(--glass-border);
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    .vergleich-schicht {
+      position: absolute;
+      inset: 0;
+    }
+
+    .vergleich-schicht .bild-rahmen {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+    }
+
+    .vergleich-schicht .bild-rahmen img {
+      object-fit: contain;
+      background: var(--bg-fallback);
+    }
+
+    .vergleich-schicht .bild-ersatz {
+      justify-content: flex-end;
+      padding-bottom: var(--space-4);
+    }
+
+    .vergleich-schicht--a {
+      clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+      z-index: 2;
+    }
+
+    .vergleich-schicht--b {
+      z-index: 1;
+    }
+
+    .vergleich-etikett {
+      position: absolute;
+      top: var(--space-3);
+      z-index: 4;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border-strong);
+      color: var(--text-primary);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      max-width: 44%;
+      pointer-events: none;
+    }
+
+    .vergleich-etikett--a {
+      left: var(--space-3);
+    }
+
+    .vergleich-etikett--b {
+      right: var(--space-3);
+    }
+
+    .vergleich-linie {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--pos);
+      width: 2px;
+      background: #FFFFFF;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.7);
+      transform: translateX(-50%);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .vergleich-griff {
+      position: absolute;
+      top: 50%;
+      left: var(--pos);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      color: #0B0E13;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+      transform: translate(-50%, -50%);
+      display: grid;
+      place-items: center;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .vergleich-regler {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 7;
+    }
+
+    .vergleich-buehne:has(.vergleich-regler:focus-visible) {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    .vergleich-text {
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+    }
+
+    /* Baustein: bildfolge */
+    .bildfolge-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      padding: var(--space-4);
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--divider);
+    }
+
+    .bildfolge-buehne .bild-rahmen {
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius-sm);
+    }
+
+    .bildfolge-buehne .bild-rahmen[hidden] {
+      display: none;
+    }
+
+    .bildfolge-buehne .bild-rahmen img {
+      object-fit: contain;
+    }
+
+    .bildfolge-steuerung {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .bildfolge-knopf {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: var(--touch-min);
+      min-height: var(--touch-min);
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--text-primary);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .bildfolge-regler {
+      flex: 1 1 160px;
+      min-height: var(--touch-min);
+      accent-color: var(--focus-ring);
+      cursor: pointer;
+    }
+
+    .bildfolge-zaehler {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      min-width: 5ch;
+      text-align: right;
+    }
+
+    .bildfolge-unterschrift {
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+    }
+
+    /* Baustein: video */
+    .video-rahmen {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #000000;
+      border: 1px solid var(--glass-border);
+    }
+
+    .video-rahmen video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000000;
+    }
+
+    .video-ersatz {
+      display: none;
+      padding: var(--space-6);
+      text-align: center;
+      color: var(--text-secondary);
+      background: var(--bg-fallback);
+      font-size: var(--text-sm);
+    }
+
+    .video-rahmen.ist-fehler video {
+      display: none;
+    }
+
+    .video-rahmen.ist-fehler .video-ersatz {
+      display: block;
+    }
+
+    /* Baustein: punkte */
+    .punkte-liste {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .punkt-eintrag {
+      padding: var(--space-4) var(--space-5);
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--divider);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .punkt-kopf {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .punkt-kurz {
+      font-size: var(--text-base);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .punkt-text {
+      font-size: var(--text-sm);
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .punkt-quelle {
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* Baustein: links */
+    .links-liste {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    /* Baustein: verweise */
+    .verweise-raster {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: var(--space-3);
+    }
+
+    .verweis-karte {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-2);
+      padding-right: var(--space-4);
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--divider);
+      cursor: pointer;
+      min-height: 76px;
+      transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+    }
+
+    .verweis-karte:hover,
+    .verweis-karte:focus-visible {
+      border-color: color-mix(in srgb, var(--akzent-rand) 55%, var(--glass-border));
+      background: var(--glass-bg-hover);
+      transform: translateY(-2px);
+    }
+
+    .verweis-karte .bild-rahmen {
+      width: 76px;
+      height: 60px;
+      aspect-ratio: auto;
+      border-radius: var(--radius-sm);
+    }
+
+    .verweis-karte .bild-ersatz {
+      padding: 4px;
+    }
+
+    .verweis-karte .bild-ersatz-text {
+      display: none;
+    }
+
+    .verweis-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .verweis-titel {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--text-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .verweis-untertitel {
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* --- Lightbox (Großansicht & Zoom für Detail-Bilder) --- */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: var(--z-lightbox);
+      display: flex;
+      flex-direction: column;
+      background: rgba(5, 8, 13, 0.94);
+      color: #F3F6FA;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-fast) var(--ease-out);
+    }
+
+    .lightbox.ist-offen {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox-leiste {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding: var(--space-3) var(--space-4);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .lightbox-zaehler {
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      color: #B4C0D2;
+    }
+
+    .lightbox-werkzeuge {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .lightbox-knopf {
+      display: inline-grid;
+      place-items: center;
+      min-width: var(--touch-min);
+      min-height: var(--touch-min);
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-fast) var(--ease-out);
+    }
+
+    .lightbox-knopf:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .lightbox-knopf:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .lightbox-buehne {
+      position: relative;
+      flex: 1;
+      display: grid;
+      place-items: center;
+      overflow: auto;
+      padding: var(--space-4);
+    }
+
+    .lightbox-bild {
+      max-width: 100%;
+      max-height: calc(100vh - 160px);
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+      transition: transform var(--dur-med) var(--ease-out);
+      cursor: zoom-in;
+    }
+
+    .lightbox-bild.ist-gezoomt {
+      max-width: none;
+      max-height: none;
+      width: min(170vw, 1800px);
+      cursor: zoom-out;
+    }
+
+    .lightbox-ersatz {
+      display: none;
+      padding: var(--space-6);
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #CBD5E1;
+      text-align: center;
+    }
+
+    .lightbox-buehne.ist-fehler .lightbox-bild {
+      display: none;
+    }
+
+    .lightbox-buehne.ist-fehler .lightbox-ersatz {
+      display: block;
+    }
+
+    .lightbox-fuss {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding: var(--space-3) var(--space-4);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .lightbox-unterschrift {
+      font-size: var(--text-sm);
+      color: #E2E8F0;
+      text-align: center;
+      flex: 1;
+    }
+
+    /* --- Kontakt & Fuß --- */
+    .kontakt {
+      padding-block: var(--space-8) var(--space-7);
+      border-top: 1px solid var(--divider);
+    }
+
+    .kontakt-karte {
+      padding: clamp(24px, 4vw, 48px);
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(circle at 92% 15%, color-mix(in srgb, var(--licht-2) 18%, transparent), transparent 50%),
+        var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-6);
+      flex-wrap: wrap;
+    }
+
+    .kontakt-info {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .kontakt-titel {
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      letter-spacing: var(--tracking-tight);
+    }
+
+    .kontakt-ziel {
+      font-size: var(--text-base);
+      color: var(--text-secondary);
+    }
+
+    .kontakt-mail-text {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin-top: var(--space-1);
+      font-family: var(--font-mono);
+      font-size: var(--text-base);
+      font-weight: 600;
+      color: var(--text-primary);
+      text-decoration: none;
+      word-break: break-all;
+      min-height: var(--touch-min);
+    }
+
+    .kontakt-mail-text:hover {
+      text-decoration: underline;
+    }
+
+    .kontakt-aktionen {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+    }
+
+    .fuss {
+      padding-block: var(--space-5) var(--space-8);
+      border-top: 1px solid var(--divider);
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+    }
+
+    .fuss-zeile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    .fuss-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    .fuss-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--touch-min);
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .fuss-link:hover {
+      color: var(--text-primary);
+      text-decoration: underline;
+    }
+
+    /* --- Theme-Umschalter unten rechts --- */
+    .theme-schalter {
+      position: fixed;
+      right: var(--space-4);
+      bottom: var(--space-4);
+      z-index: var(--z-toggle);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border-strong);
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+    }
+
+    .theme-schalter[hidden] {
+      display: none;
+    }
+
+    .theme-knopf {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: var(--touch-min);
+      min-width: var(--touch-min);
+      padding: 0 13px;
+      border-radius: var(--radius-pill);
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+    }
+
+    .theme-knopf[aria-pressed="true"] {
+      background: var(--cta-bg);
+      color: var(--cta-text);
+    }
+
+    /* --- Noscript Hinweis --- */
+    .noscript-hinweis {
+      max-width: 680px;
+      margin: 48px auto;
+      padding: 28px;
+      border-radius: var(--radius-md);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+    }
+
+    .noscript-hinweis a {
+      color: var(--focus-ring);
+      font-weight: 600;
+    }
+
+    /* =========================================================================
+       RESPONSIVE ANPASSUNG (Tablet & Mobil bis 390 px)
+       ========================================================================= */
+    @media (max-width: 1099px) {
+      .buehne-raster {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .bento-raster {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .kachel--gewicht-3 {
+        grid-column: span 2;
+        grid-row: span 1;
+      }
+
+      .kachel--gewicht-2 {
+        grid-column: span 2;
+      }
+
+      .kachel--gewicht-1 {
+        grid-column: span 1;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .kennzahlen {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-3);
+      }
+
+      .kennzahl-karte {
+        flex-direction: row;
+        align-items: baseline;
+        justify-content: space-between;
+        padding: var(--space-4) var(--space-5);
+      }
+
+      .bento-raster {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .kachel--gewicht-3,
+      .kachel--gewicht-2,
+      .kachel--gewicht-1 {
+        grid-column: span 1;
+        grid-row: span 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .kachel--gewicht-2 .bild-rahmen,
+      .kachel--gewicht-3 .bild-rahmen {
+        aspect-ratio: 16 / 10;
+        min-height: 0;
+        flex: 0 0 auto;
+      }
+
+      .kachel--gewicht-2 .kachel-inhalt,
+      .kachel--gewicht-3 .kachel-inhalt {
+        padding: var(--space-4);
+      }
+
+      .filter-trenner {
+        display: none;
+      }
+
+      .steuerleiste {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--space-2);
+        min-width: 0;
+      }
+
+      .filter-gruppe {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        max-width: 100%;
+        min-width: 0;
+        padding: 4px 2px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .filter-gruppe::-webkit-scrollbar {
+        display: none;
+      }
+
+      .ansicht-gruppe {
+        align-self: flex-start;
+      }
+
+      /* Detail am Handy als Vollbild von unten */
+      .detail-ebene {
+        padding: 0;
+        align-items: flex-end;
+      }
+
+      .detail-panel {
+        max-width: 100%;
+        height: 100dvh;
+        max-height: 100dvh;
+        border-radius: 0;
+        border: 0;
+        transform: translateY(100%);
+      }
+
+      .detail-ebene.ist-offen .detail-panel {
+        transform: translateY(0);
+      }
+
+      .detail-kopf {
+        padding: var(--space-4);
+      }
+
+      .detail-koerper {
+        padding: var(--space-4);
+        gap: var(--space-5);
+      }
+
+      .bilderwand {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .fuss {
+        padding-bottom: 84px;
+      }
+    }
+
+    /* Bewegung reduzieren vollständig respektieren */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+      }
+
+      .einblenden {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
+
+  <div class="hintergrund-ebene" aria-hidden="true">
+    <div class="hintergrund-licht hintergrund-licht--eins"></div>
+    <div class="hintergrund-licht hintergrund-licht--zwei"></div>
+  </div>
+
+  <div class="seite" id="app-rahmen">
+    <header class="kopf">
+      <div class="container kopf-zeile">
+        <a class="marke" href="#top" id="kopf-marke">
+          <span class="marke-punkt" aria-hidden="true"></span>
+          <span id="kopf-name"></span>
+        </a>
+        <nav class="kopf-nav" aria-label="Seitenbereiche">
+          <a class="nav-link" href="#inhalt">Übersicht</a>
+          <a class="nav-link" href="#kontakt">Kontakt</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="buehne" aria-labelledby="buehne-titel">
+        <div class="container">
+          <div class="buehne-raster" id="buehne-raster"></div>
+          <div class="kennzahlen" id="kennzahlen" aria-label="Kennzahlen"></div>
+          <div class="werkzeug-leiste" id="werkzeug-leiste" aria-label="Werkzeuge"></div>
+        </div>
+      </section>
+
+      <div class="steuerleiste-wrap" id="inhalt">
+        <div class="container steuerleiste">
+          <div class="filter-gruppe" id="filter-leiste" role="group" aria-label="Filter"></div>
+          <div class="ansicht-gruppe" id="ansicht-leiste" role="group" aria-label="Ansicht wählen"></div>
+        </div>
+      </div>
+
+      <section class="hauptbereich" aria-live="polite">
+        <div class="container" id="ansicht-flaeche"></div>
+      </section>
+
+      <section class="kontakt" id="kontakt" aria-labelledby="kontakt-titel">
+        <div class="container" id="kontakt-flaeche"></div>
+      </section>
+    </main>
+
+    <footer class="fuss">
+      <div class="container fuss-zeile" id="fuss-flaeche"></div>
+    </footer>
+  </div>
+
+  <!-- Detail-Overlay -->
+  <div class="detail-ebene" id="detail-ebene" role="dialog" aria-modal="true" aria-labelledby="detail-titel" hidden>
+    <div class="detail-hintergrund" id="detail-hintergrund"></div>
+    <div class="detail-panel" id="detail-panel">
+      <div class="detail-kopf" id="detail-kopf"></div>
+      <div class="detail-koerper" id="detail-koerper"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox für Detail-Bilder -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Bildgroßansicht" hidden>
+    <div class="lightbox-leiste">
+      <span class="lightbox-zaehler" id="lightbox-zaehler"></span>
+      <div class="lightbox-werkzeuge">
+        <button type="button" class="lightbox-knopf" id="lightbox-zoom" aria-label="Zoom umschalten">100 %</button>
+        <button type="button" class="lightbox-knopf" id="lightbox-schliessen" aria-label="Großansicht schließen"></button>
+      </div>
+    </div>
+    <div class="lightbox-buehne" id="lightbox-buehne">
+      <img class="lightbox-bild" id="lightbox-bild" alt="">
+      <div class="lightbox-ersatz" id="lightbox-ersatz"></div>
+    </div>
+    <div class="lightbox-fuss">
+      <button type="button" class="lightbox-knopf" id="lightbox-zurueck" aria-label="Vorheriges Bild"></button>
+      <div class="lightbox-unterschrift" id="lightbox-unterschrift"></div>
+      <button type="button" class="lightbox-knopf" id="lightbox-vor" aria-label="Nächstes Bild"></button>
+    </div>
+  </div>
+
+  <!-- Theme-Umschalter unten rechts -->
+  <div class="theme-schalter" id="theme-schalter" role="group" aria-label="Farbschema wählen" hidden></div>
+
+  <noscript>
+    <div class="noscript-hinweis">
+      <p>Für die interaktive Ansicht dieser Portfolio-Webseite wird JavaScript benötigt.</p>
+      <p><a href="Portfolio_Yannik_Arnhold.pdf">Portfolio als PDF öffnen</a></p>
+    </div>
+  </noscript>
+
+  <!-- Eingebetteter Datenausschnitt (Fallback, falls daten.json nicht erreichbar ist) -->
+  <script type="application/json" id="portfolio-daten">
+{
+ "schema": 2,
+ "stand": "2026-12-13",
+ "einstellungen": {
+  "theme": "studio",
+  "theme_wahl": true
+ },
+ "person": {
+  "name": "Yannik Arnhold",
+  "zeile": "Technischer Produktdesigner (IHK) · Maschinenbau (B.Eng.), Hochschule Esslingen",
+  "ziel": "Konstruktion und Simulation · Raum Stuttgart",
+  "profil": "Ich bin Technischer Produktdesigner (IHK) und studiere Maschinenbau an der Hochschule Esslingen. Ich konstruiere in Creo vom Skelettmodell bis zur Freiformfläche. In der FEM prüfe ich Ergebnisse gegen Handrechnung und Modellvarianten.",
+  "email": "yannik.arnhold@gmx.de",
+  "linkedin": "https://www.linkedin.com/in/yannik-arnhold-0203b2234",
+  "pdf": "Portfolio_Yannik_Arnhold.pdf"
+ },
+ "werkzeuge": [
+  {
+   "name": "Creo Parametric",
+   "stufe": "sicher"
+  },
+  {
+   "name": "SolidWorks",
+   "stufe": "sicher"
+  },
+  {
+   "name": "ANSYS Workbench",
+   "stufe": "Studium"
+  },
+  {
+   "name": "Siemens NX",
+   "stufe": "Grundlagen"
+  },
+  {
+   "name": "MATLAB",
+   "stufe": "Grundlagen"
+  },
+  {
+   "name": "Excel und PowerPoint",
+   "stufe": "sehr gut"
+  }
+ ],
+ "disziplinen": [
+  {
+   "id": "cad",
+   "titel": "Konstruktion",
+   "werkzeug": "Creo Parametric",
+   "farbe": "#1F3A5F"
+  },
+  {
+   "id": "fem",
+   "titel": "Simulation",
+   "werkzeug": "ANSYS Workbench",
+   "farbe": "#0E7C7B"
+  }
+ ],
+ "eintraege": [
+  {
+   "id": "2026-fotobox",
+   "art": "projekt",
+   "titel": "Fotobox",
+   "untertitel": "Modular aus dem 3D-Drucker, Montage ohne Werkzeug",
+   "disziplinen": [
+    "cad"
+   ],
+   "stichworte": [
+    "Modulbauweise",
+    "3D-Druck",
+    "Montage ohne Werkzeug",
+    "8 Stellungen"
+   ],
+   "gewicht": 3,
+   "status": "fertig",
+   "bild": {
+    "src": "bilder/2026-fotobox/neukonstruktion.jpg",
+    "text": "Baugruppe in Creo"
+   },
+   "zeit": "11/2026",
+   "kontext": "Eigenes Projekt im Tutorium · Eigenes Projekt",
+   "werkzeuge": [
+    "Creo Parametric",
+    "3D-Druck"
+   ],
+   "bloecke": [
+    {
+     "typ": "3d",
+     "text": "Fotobox zum Drehen",
+     "src": "modelle/fotobox.glb",
+     "hinweise": [
+      {
+       "text": "Halter mit Achtkantfuß, 8 Stellungen",
+       "position": "0.142m 0.05m -0.115m",
+       "normale": "0m 1m 0m"
+      },
+      {
+       "text": "Pfosten steckt im Deckrahmen",
+       "position": "0.29m 0.37m -0.229m",
+       "normale": "0m 1m 0m"
+      },
+      {
+       "text": "Blechwand eingeschoben",
+       "position": "0.05m 0.25m 0.002m",
+       "normale": "0m 0m -1m"
+      }
+     ]
+    },
+    {
+     "typ": "fakten",
+     "eintraege": [
+      {
+       "name": "Grundplatte",
+       "wert": "288 × 244 × 14 mm"
+      },
+      {
+       "name": "Halter",
+       "wert": "Achtkant SW 40, 0,2 mm Spiel je Seite, 8 Stellungen à 45°"
+      }
+     ]
+    },
+    {
+     "typ": "text",
+     "titel": "Aufgabe",
+     "text": "Eine Fotobox für Produktfotos schwerer HSK63-Werkzeughalter bauen. Sie soll modular aufgebaut sein, die Teile kommen aus dem 3D-Drucker und werden ohne Werkzeug montiert."
+    },
+    {
+     "typ": "text",
+     "titel": "Vorgehen",
+     "text": "Rahmen aus Bodenrahmen, Eck- und Frontpfosten und Deckrahmen, die Wände aus Blech werden eingeschoben. Der Halter sitzt mit einem Achtkantfuß in der Grundplatte und lässt sich in acht Stellungen drehen."
+    },
+    {
+     "typ": "text",
+     "titel": "Mein Beitrag",
+     "text": "Eigenes Projekt von der Idee bis zum Druck, selbst in Creo konstruiert."
+    },
+    {
+     "typ": "bilder",
+     "bilder": [
+      {
+       "src": "bilder/2026-fotobox/neukonstruktion.jpg",
+       "text": "Baugruppe in Creo"
+      },
+      {
+       "src": "bilder/2026-fotobox/neukonstruktion-explosion.jpg",
+       "text": "Module als Explosion"
+      }
+     ]
+    },
+    {
+     "typ": "verweise",
+     "ziele": [
+      "cad-baugruppen",
+      "cad-additiv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-greifer",
+   "art": "projekt",
+   "titel": "Greifer mit Skelettmodell",
+   "untertitel": "Ein Skelettmodell steuert 14 Teile",
+   "disziplinen": [
+    "cad"
+   ],
+   "stichworte": [
+    "Skelettmodell",
+    "Winkelsteuerung",
+    "14 Teile",
+    "Unterbaugruppen"
+   ],
+   "gewicht": 2,
+   "status": "fertig",
+   "bild": {
+    "src": "bilder/2026-greifer/greifer.jpg",
+    "text": "Baugruppe"
+   },
+   "zeit": "SS 2026",
+   "kontext": "Design and Simulation, CAD-Übung 2 · Einzelarbeit",
+   "werkzeuge": [
+    "Creo Parametric"
+   ],
+   "bloecke": [
+    {
+     "typ": "vergleich",
+     "text": "Nur ein Maß im Skelett geändert, alle Teile folgen",
+     "a": {
+      "src": "bilder/2026-greifer/winkel-180.jpg",
+      "text": "180°"
+     },
+     "b": {
+      "src": "bilder/2026-greifer/winkel-110.jpg",
+      "text": "110°"
+     }
+    },
+    {
+     "typ": "fakten",
+     "eintraege": [
+      {
+       "name": "Umfang",
+       "wert": "14 Teile und Skelett, 2 Unterbaugruppen"
+      },
+      {
+       "name": "Steuernder Winkel",
+       "wert": "110° bis 180°"
+      },
+      {
+       "name": "Feder",
+       "wert": "d 0,9 mm, Dm 14 mm, L0 29 mm"
+      }
+     ]
+    },
+    {
+     "typ": "text",
+     "titel": "Aufgabe",
+     "text": "Einen Federgreifer so aufbauen, dass sich eine Änderung im Skelett auf alle Bauteile überträgt."
+    },
+    {
+     "typ": "text",
+     "titel": "Vorgehen",
+     "text": "Zentrales Skelettmodell mit dem steuernden Öffnungswinkel. Bauteile und die zwei Unterbaugruppen Gehäuse und Greifarme referenzieren nur das Skelett. Feder als Spiralzug mit angelegten Enden."
+    },
+    {
+     "typ": "text",
+     "titel": "Ergebnis",
+     "text": "Öffnungswinkel über das Skelett zwischen 110° und 180° verstellbar."
+    },
+    {
+     "typ": "text",
+     "titel": "Mein Beitrag",
+     "text": "Einzelarbeit, Modell vollständig selbst aufgebaut."
+    },
+    {
+     "typ": "bilder",
+     "bilder": [
+      {
+       "src": "bilder/2026-greifer/greifer.jpg",
+       "text": "Baugruppe"
+      },
+      {
+       "src": "bilder/2026-greifer/skelett.jpg",
+       "text": "Skelettmodell: Bezugsachsen und Kurven steuern alle Teile"
+      },
+      {
+       "src": "bilder/2026-greifer/winkel-110.jpg",
+       "text": "Öffnungswinkel 110°"
+      },
+      {
+       "src": "bilder/2026-greifer/winkel-180.jpg",
+       "text": "Öffnungswinkel 180°"
+      }
+     ]
+    },
+    {
+     "typ": "verweise",
+     "ziele": [
+      "cad-baugruppen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-torxgetriebe",
+   "art": "projekt",
+   "titel": "Torxgetriebe",
+   "untertitel": "Gegenrad aus der Bewegung erzeugt",
+   "disziplinen": [
+    "cad"
+   ],
+   "stichworte": [
+    "Kurvenscheibensynthese",
+    "Servomotoren",
+    "Kollisionsprüfung",
+    "i = 1"
+   ],
+   "gewicht": 2,
+   "status": "fertig",
+   "bild": {
+    "src": "bilder/2026-torxgetriebe/torxgetriebe.jpg",
+    "text": "Torxrad mit Gegenrad"
+   },
+   "zeit": "SS 2026",
+   "kontext": "Design and Simulation, CAD-Übung 3 · Einzelarbeit",
+   "werkzeuge": [
+    "Creo Parametric",
+    "Creo Mechanismus"
+   ],
+   "bloecke": [
+    {
+     "typ": "video",
+     "text": "Torxrad und Gegenrad in Bewegung, i = 1",
+     "src": "modelle/torxgetriebe.mp4",
+     "poster": "modelle/torxgetriebe-poster.jpg",
+     "schleife": true
+    },
+    {
+     "typ": "fakten",
+     "eintraege": [
+      {
+       "name": "Profil",
+       "wert": "Torx, A = 224 mm"
+      },
+      {
+       "name": "Achsabstand",
+       "wert": "200 mm"
+      },
+      {
+       "name": "Übersetzung",
+       "wert": "i = 1"
+      }
+     ]
+    },
+    {
+     "typ": "text",
+     "titel": "Aufgabe",
+     "text": "Zu einem 40-fach vergrößerten Torx-Profil das passende Gegenrad erzeugen und das Getriebe beweglich abgeben."
+    },
+    {
+     "typ": "text",
+     "titel": "Vorgehen",
+     "text": "Gegenrad per Kurvenscheibensynthese aus der Bewegung abgeleitet. Baugruppe mit Gelenken und zwei Servomotoren, Bewegungsanalyse und Kollisionsprüfung. In derselben Übung neun weitere bewegliche Baugruppen, etwa Scheibenwischer und Taumelscheibenpumpe."
+    },
+    {
+     "typ": "text",
+     "titel": "Mein Beitrag",
+     "text": "Einzelarbeit."
+    },
+    {
+     "typ": "bilder",
+     "bilder": [
+      {
+       "src": "bilder/2026-torxgetriebe/torxgetriebe.jpg",
+       "text": "Torxrad mit Gegenrad"
+      }
+     ]
+    },
+    {
+     "typ": "verweise",
+     "ziele": [
+      "cad-mechanismen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-rasierer",
+   "art": "projekt",
+   "titel": "Rasierer",
+   "untertitel": "Gehäuse aus Freiformflächen",
+   "disziplinen": [
+    "cad"
+   ],
+   "stichworte": [
+    "Freiformflächen",
+    "Style-Tool",
+    "Master-Modell",
+    "RAL-Renderings"
+   ],
+   "gewicht": 2,
+   "status": "fertig",
+   "bild": {
+    "src": "bilder/2026-rasierer/rendering-vorne.jpg",
+    "text": "Rendering vorne"
+   },
+   "zeit": "WS 2026/27",
+   "kontext": "Advanced Design and Simulation, CAD3 Thema 1 · Einzelarbeit",
+   "werkzeuge": [
+    "Creo Parametric",
+    "Creo Style",
+    "Creo Render"
+   ],
+   "bloecke": [
+    {
+     "typ": "fakten",
+     "eintraege": [
+      {
+       "name": "Baugruppe",
+       "wert": "Gehäuse oben und unten, Kopf, Trimmer, Motor, Platine"
+      },
+      {
+       "name": "Methode",
+       "wert": "Master-Modell, Teile abgeleitet"
+      },
+      {
+       "name": "Abgabe",
+       "wert": "10/2026"
+      }
+     ]
+    },
+    {
+     "typ": "text",
+     "titel": "Aufgabe",
+     "text": "Das Gehäuse eines elektrischen Rasierers mit Freiformflächen modellieren und rendern."
+    },
+    {
+     "typ": "text",
+     "titel": "Vorgehen",
+     "text": "Grundkörper mit dem Style Tool, Designrippen, Vertiefungsflächen und Scherkopfabdeckung. Aufteilung in Ober- und Unterschale über ein Master-Modell mit Skelett. Renderings in RAL-Farben."
+    },
+    {
+     "typ": "text",
+     "titel": "Mein Beitrag",
+     "text": "Einzelarbeit."
+    },
+    {
+     "typ": "bilder",
+     "bilder": [
+      {
+       "src": "bilder/2026-rasierer/rendering-vorne.jpg",
+       "text": "Rendering vorne"
+      },
+      {
+       "src": "bilder/2026-rasierer/rendering-hinten.jpg",
+       "text": "Rendering hinten"
+      },
+      {
+       "src": "bilder/2026-rasierer/rasierer-explosion.jpg",
+       "text": "Explosion"
+      }
+     ]
+    },
+    {
+     "typ": "verweise",
+     "ziele": [
+      "cad-design"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-fem-methodik",
+   "art": "projekt",
+   "titel": "FEM-Methodik in ANSYS",
+   "untertitel": "Ergebnisse gegen Handrechnung und Varianten prüfen",
+   "disziplinen": [
+    "fem"
+   ],
+   "stichworte": [
+    "Konvergenz",
+    "Handrechnung",
+    "Symmetrie",
+    "4 Lastvarianten"
+   ],
+   "gewicht": 2,
+   "status": "fertig",
+   "bild": {
+    "src": "bilder/2026-fem-methodik/rolle-gesamtmodell.jpg",
+    "text": "Schwerlastrolle Gesamtmodell"
+   },
+   "zeit": "SS 2026",
+   "kontext": "Design and Simulation, FEM-Übungen 1 bis 4 · Teamarbeit zu zweit",
+   "werkzeuge": [
+    "ANSYS Workbench"
+   ],
+   "bloecke": [
+    {
+     "typ": "vergleich",
+     "text": "Gleiche Verformung an der Referenzstelle, 57 % weniger Elemente",
+     "a": {
+      "src": "bilder/2026-fem-methodik/rolle-gesamtmodell.jpg",
+      "text": "Gesamtmodell"
+     },
+     "b": {
+      "src": "bilder/2026-fem-methodik/rolle-symmetriemodell.jpg",
+      "text": "Vereinfachtes Symmetriemodell"
+     }
+    },
+    {
+     "typ": "fakten",
+     "eintraege": [
+      {
+       "name": "Biegebalken",
+       "wert": "Hand 14,84 mm, FEM 14,896 mm"
+      },
+      {
+       "name": "Rolle Elemente",
+       "wert": "237 477 auf 101 121"
+      },
+      {
+       "name": "Rolle Rechenzeit",
+       "wert": "22,2 s auf 17,8 s"
+      },
+      {
+       "name": "Bolzen max. Spannung",
+       "wert": "31,7 bis 83,5 MPa je Variante"
+      }
+     ]
+    },
+    {
+     "typ": "text",
+     "titel": "Aufgabe",
+     "text": "Lineare Statik an Bauteilen sauber aufsetzen und jedes Ergebnis gegen eine Handrechnung oder eine zweite Modellvariante absichern."
+    },
+    {
+     "typ": "text",
+     "titel": "Vorgehen",
+     "text": "Biegebalken IPE 100 als Balken-, Schalen- und Volumenmodell gegen die Handrechnung. Spannung unter Punktlast als Singularität erkannt, Last verteilt eingeleitet. Schwerlastrolle als Gesamt-, Symmetrie- und vereinfachtes Symmetriemodell verglichen. Bei der Bolzenverbindung vier Arten der Lasteinleitung gerechnet und die Bolzenlast begründet gewählt."
+    },
+    {
+     "typ": "text",
+     "titel": "Ergebnis",
+     "text": "Das vereinfachte Modell der Rolle braucht 57 % weniger Elemente, die Verformung am Referenzpunkt bleibt bei 0,0195 mm."
+    },
+    {
+     "typ": "text",
+     "titel": "Mein Beitrag",
+     "text": "Teamarbeit zu zweit, gemeinsamer Bericht."
+    },
+    {
+     "typ": "bilder",
+     "bilder": [
+      {
+       "src": "bilder/2026-fem-methodik/rolle-gesamtmodell.jpg",
+       "text": "Schwerlastrolle Gesamtmodell"
+      },
+      {
+       "src": "bilder/2026-fem-methodik/rolle-symmetriemodell.jpg",
+       "text": "Vereinfachtes Symmetriemodell"
+      },
+      {
+       "src": "bilder/2026-fem-methodik/bolzen-variante-1.jpg",
+       "text": "Bolzen Variante 1"
+      },
+      {
+       "src": "bilder/2026-fem-methodik/bolzen-variante-2.jpg",
+       "text": "Bolzen Variante 2 (gewählt)"
+      }
+     ]
+    },
+    {
+     "typ": "verweise",
+     "ziele": [
+      "fem-modell",
+      "fem-netz",
+      "fem-randbedingungen",
+      "fem-pruefen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-portalfraesmaschine",
+   "art": "projekt",
+   "titel": "Portalfräsmaschine",
+   "untertitel": "Erste Eigenform liegt im Betriebsband",
+   "disziplinen": [
+    "fem"
+   ],
+   "stichworte": [
+    "Modalanalyse",
+    "Frequenzgang",
+    "50,5 Hz",
+    "V = 10,6"
+   ],
+   "gewicht": 2,
+   "status": "fertig",
+   "bild": {
+    "src": "bilder/2026-portalfraesmaschine/statik-verformung.jpg",
+    "text": "Statische Verformung"
+   },
+   "zeit": "WS 2026/27",
+   "kontext": "Advanced Design and Simulation, CAE2 Übung 3 · Einzelarbeit",
+   "werkzeuge": [
+    "ANSYS Workbench"
+   ],
+   "bloecke": [
+    {
+     "typ": "fakten",
+     "eintraege": [
+      {
+       "name": "Mode 1",
+       "wert": "50,5 Hz, kippt in z"
+      },
+      {
+       "name": "Statisch z",
+       "wert": "1,186 mm bei 1000 N"
+      },
+      {
+       "name": "Dynamisch z",
+       "wert": "12,56 mm bei 50,25 Hz"
+      },
+      {
+       "name": "Überhöhung",
+       "wert": "V = 10,6"
+      }
+     ]
+    },
+    {
+     "typ": "text",
+     "titel": "Aufgabe",
+     "text": "Prüfen, wie der Fräskopf auf eine periodische Kraft im Betriebsband 40 bis 55 Hz reagiert und welche Richtung kritisch ist."
+    },
+    {
+     "typ": "text",
+     "titel": "Vorgehen",
+     "text": "Statik bei 1000 N in x und z, Modalanalyse bis 200 Hz, harmonische Analyse mit modaler Superposition aus 20 Moden und 2 % Dämpfung. Netz mit 10 mm, SOLID186, Werkstoff S355."
+    },
+    {
+     "typ": "text",
+     "titel": "Ergebnis",
+     "text": "Die erste Eigenform liegt mitten im Betriebsband. Empfehlung: Betrieb nahe 50,5 Hz meiden und eine Abstützung in z als Variante prüfen."
+    },
+    {
+     "typ": "text",
+     "titel": "Mein Beitrag",
+     "text": "Einzelarbeit."
+    },
+    {
+     "typ": "bilder",
+     "bilder": [
+      {
+       "src": "bilder/2026-portalfraesmaschine/statik-verformung.jpg",
+       "text": "Statische Verformung"
+      },
+      {
+       "src": "bilder/2026-portalfraesmaschine/fe-netz.jpg",
+       "text": "FE-Netz 10 mm"
+      },
+      {
+       "src": "bilder/2026-portalfraesmaschine/frequenzgang-z.jpg",
+       "text": "Frequenzgang in z"
+      }
+     ]
+    },
+    {
+     "typ": "verweise",
+     "ziele": [
+      "fem-dynamik"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-schneckengetriebe-mbd",
+   "art": "projekt",
+   "titel": "Schneckengetriebe mit Model-Based Definition",
+   "untertitel": "Toleranzen direkt am 3D-Modell",
+   "disziplinen": [
+    "cad"
+   ],
+   "stichworte": [
+    "ISO GPS",
+    "PMI am 3D-Modell",
+    "Toleranzen",
+    "Passungen"
+   ],
+   "gewicht": 2,
+   "status": "laufend",
+   "bild": {
+    "src": "bilder/2026-schneckengetriebe-mbd/schneckengetriebe-unscharf.jpg",
+    "text": "Kursmodell, bewusst unscharf"
+   },
+   "zeit": "WS 2026/27, Abgabe 01/2027",
+   "kontext": "Advanced Design and Simulation, CAD3 Thema 4 · Einzelarbeit",
+   "werkzeuge": [
+    "Creo Parametric",
+    "Creo MBD"
+   ],
+   "bloecke": [
+    {
+     "typ": "text",
+     "titel": "Aufgabe",
+     "text": "Gehäuse und Schneckenwelle vollständig mit PMI nach ISO GPS beschreiben. Maße, Toleranzen und Passungen stehen direkt am 3D-Modell statt in einer Zeichnung."
+    },
+    {
+     "typ": "bilder",
+     "bilder": [
+      {
+       "src": "bilder/2026-schneckengetriebe-mbd/schneckengetriebe-unscharf.jpg",
+       "text": "Kursmodell, bewusst unscharf"
+      }
+     ]
+    },
+    {
+     "typ": "verweise",
+     "ziele": [
+      "cad-gps-mbd"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cad-bauteile",
+   "art": "faehigkeiten",
+   "titel": "Komplexe Bauteile",
+   "untertitel": "Zug-KEs, Beziehungen und Normgeometrie",
+   "disziplinen": [
+    "cad"
+   ],
+   "stichworte": [
+    "Federn aus Wickeldaten",
+    "Zug- und Zug-Verbund-KE",
+    "Querschnitte über Beziehungen",
+    "Bezugsgraphen",
+    "Normgewinde und Torx",
+    "Gleichungskurven"
+   ],
+   "gewicht": 1,
+   "status": "fertig",
+   "bild": {
+    "src": "bilder/kompetenzen/feder.jpg",
+    "text": "Druckfeder aus Wickeldaten"
+   },
+   "zeit": "",
+   "kontext": "DaS, CAD-Übung 1 und 4",
+   "werkzeuge": [],
+   "bloecke": [
+    {
+     "typ": "punkte",
+     "punkte": [
+      {
+       "kurz": "Federn aus Wickeldaten",
+       "text": "Federn aus Wickeldaten modellieren, mit angelegten und plangeschliffenen Enden",
+       "quelle": "DaS CAD Ü1, Aufgabe 1.1",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Zug- und Zug-Verbund-KE",
+       "text": "Rohr- und Profilverläufe als Zug-KE und Zug-Verbund-KE aus Skizzen aufbauen",
+       "quelle": "DaS CAD Ü1, Aufgaben 1.2 und 1.3",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Querschnitte über Beziehungen",
+       "text": "Querschnitte über Beziehungen steuern, etwa eine Wellenkontur mit sin(trajpar · 360 · 10)",
+       "quelle": "DaS CAD Ü1, Aufgabe 1.4",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Bezugsgraphen",
+       "text": "Konturen über einen Bezugsgraphen steuern, etwa die Nut eines Schaltnockens",
+       "quelle": "DaS CAD Ü1, Aufgabe 1.5",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Normgewinde und Torx",
+       "text": "Gewinde und Innensechsrund nach Norm modellieren, Senk-Blechschraube ISO 1478 ST 6,3 × 38",
+       "quelle": "DaS CAD Ü1, Aufgabe 1.8",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Gleichungskurven",
+       "text": "Kurven aus Gleichungen und krümmungsstetig durch Punkte erzeugen, etwa für eine Schlauchfeder",
+       "quelle": "DaS CAD Ü4, Aufgaben 4.5 und 4.6",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Verdrehen und Biegen",
+       "text": "Volumenkörper verdrehen und biegen, etwa ein Möbiusband mit umlaufend lesbarer Schrift",
+       "quelle": "DaS CAD Ü4, Aufgabe 4.10",
+       "status": "fertig"
+      }
+     ]
+    },
+    {
+     "typ": "bilder",
+     "bilder": [
+      {
+       "src": "bilder/kompetenzen/feder.jpg",
+       "text": "Druckfeder aus Wickeldaten"
+      },
+      {
+       "src": "bilder/kompetenzen/fahrradlenker.jpg",
+       "text": "Fahrradlenker als Zug-KE"
+      },
+      {
+       "src": "bilder/kompetenzen/stutzen.jpg",
+       "text": "Stutzen als Zug-Verbund"
+      },
+      {
+       "src": "bilder/kompetenzen/wellfederring.jpg",
+       "text": "Wellfederring über Beziehung"
+      },
+      {
+       "src": "bilder/kompetenzen/schaltnocken.jpg",
+       "text": "Schaltnocken über Bezugsgraph"
+      },
+      {
+       "src": "bilder/kompetenzen/torx-blechschraube.jpg",
+       "text": "Senk-Blechschraube mit Torx"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cad-flaechen",
+   "art": "faehigkeiten",
+   "titel": "Flächenmodellierung",
+   "untertitel": "Flächen aufbauen, verbinden und prüfen",
+   "disziplinen": [
+    "cad"
+   ],
+   "stichworte": [
+    "Flächen aufdicken",
+    "Berandungsverbund",
+    "Krümmungsanalyse",
+    "N-seitige Flächen"
+   ],
+   "gewicht": 1,
+   "status": "fertig",
+   "bild": {
+    "src": "bilder/kompetenzen/flasche.jpg",
+    "text": "Flasche aus Flächen"
+   },
+   "zeit": "",
+   "kontext": "DaS, CAD-Übung 1",
+   "werkzeuge": [],
+   "bloecke": [
+    {
+     "typ": "punkte",
+     "punkte": [
+      {
+       "kurz": "Flächen aufdicken",
+       "text": "Flächen erzeugen, verschmelzen und zu Volumen aufdicken, etwa eine Flasche rund und quadratisch",
+       "quelle": "DaS CAD Ü1, Aufgabe 1.6",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Berandungsverbund",
+       "text": "Bodenflächen mit ein- und zweidimensionaler Krümmung über Berandungsverbund formen",
+       "quelle": "DaS CAD Ü1, Aufgabe 1.7",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Krümmungsanalyse",
+       "text": "Flächenübergänge mit Randbedingungen festlegen und mit Krümmungs- und Reflexionsanalyse prüfen",
+       "quelle": "DaS CAD Ü1, Aufgabe 1.10",
+       "status": "fertig"
+      },
+      {
+       "kurz": "N-seitige Flächen",
+       "text": "Knoten aus Drehflächen und n-seitigen Flächen schließen, Radien aus Tangentialbedingungen",
+       "quelle": "DaS CAD Ü1, Aufgabe 1.11",
+       "status": "fertig"
+      }
+     ]
+    },
+    {
+     "typ": "bilder",
+     "bilder": [
+      {
+       "src": "bilder/kompetenzen/flasche.jpg",
+       "text": "Flasche aus Flächen"
+      },
+      {
+       "src": "bilder/kompetenzen/formeinsatz-1d.jpg",
+       "text": "Formeinsatz mit 1D-Krümmung"
+      },
+      {
+       "src": "bilder/kompetenzen/formeinsatz-2d.jpg",
+       "text": "Formeinsatz mit 2D-Krümmung"
+      },
+      {
+       "src": "bilder/kompetenzen/brausekopf.jpg",
+       "text": "Brausekopf mit elliptischen Übergängen"
+      },
+      {
+       "src": "bilder/kompetenzen/fachwerkknoten.jpg",
+       "text": "Fachwerkknoten aus Flächen"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cad-design",
+   "art": "faehigkeiten",
+   "titel": "Freiform und Design",
+   "untertitel": "Style-Tool, Stetigkeit, Master-Modell, Rendering",
+   "disziplinen": [
+    "cad"
+   ],
+   "stichworte": [
+    "Style-Tool (ISDX)",
+    "Stetigkeit G0 bis G3",
+    "Master-Modell",
+    "Logo auf Freiform",
+    "Rendering"
+   ],
+   "gewicht": 1,
+   "status": "fertig",
+   "bild": {
+    "src": "bilder/kompetenzen/rasierer.jpg",
+    "text": "Rasierer gerendert"
+   },
+   "zeit": "",
+   "kontext": "ADaS, CAD 3 Thema 1",
+   "werkzeuge": [],
+   "bloecke": [
+    {
+     "typ": "punkte",
+     "punkte": [
+      {
+       "kurz": "Style-Tool (ISDX)",
+       "text": "Gehäuseflächen mit dem Style-Tool (ISDX) frei modellieren",
+       "quelle": "ADaS CAD 3, Rasierer",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Stetigkeit G0 bis G3",
+       "text": "Stetigkeit von Kurven und Flächen festlegen (G0 bis G3) und mit der Verbindungsanalyse prüfen",
+       "quelle": "ADaS CAD 3, Rasierer",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Master-Modell",
+       "text": "Aus einem Master-Modell fünf Gehäuseteile ableiten, eines davon als Spiegelteil",
+       "quelle": "ADaS CAD 3, Rasierer",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Logo auf Freiform",
+       "text": "Logo und Designrippen auf Freiformflächen aufbringen",
+       "quelle": "ADaS CAD 3, Rasierer",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Rendering",
+       "text": "Produktbilder rendern, mit RAL-Farben, Materialwirkung und Studioszene",
+       "quelle": "ADaS CAD 3, Rasierer",
+       "status": "fertig"
+      }
+     ]
+    },
+    {
+     "typ": "bilder",
+     "bilder": [
+      {
+       "src": "bilder/kompetenzen/rasierer.jpg",
+       "text": "Rasierer gerendert"
+      }
+     ]
+    },
+    {
+     "typ": "verweise",
+     "ziele": [
+      "2026-rasierer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cad-baugruppen",
+   "art": "faehigkeiten",
+   "titel": "Baugruppen und Top-down",
+   "untertitel": "Skelettmodelle, Unterbaugruppen, flexible Teile",
+   "disziplinen": [
+    "cad"
+   ],
+   "stichworte": [
+    "Skelettmodelle",
+    "Winkelsteuerung",
+    "Austauschbare Unterbaugruppen",
+    "Flexible Teile",
+    "Schrumpfverpackung",
+    "Modulbauweise"
+   ],
+   "gewicht": 1,
+   "status": "fertig",
+   "bild": {
+    "src": "bilder/kompetenzen/greifer.jpg",
+    "text": "Greifer mit Skelettmodell"
+   },
+   "zeit": "",
+   "kontext": "DaS, CAD-Übung 2 · eigene Fotobox",
+   "werkzeuge": [],
+   "bloecke": [
+    {
+     "typ": "punkte",
+     "punkte": [
+      {
+       "kurz": "Skelettmodelle",
+       "text": "Baugruppen über ein Skelettmodell aufbauen, alle Teile nur auf das Skelett referenziert",
+       "quelle": "DaS CAD Ü2, Aufgaben 2.1 und 2.2",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Winkelsteuerung",
+       "text": "Eine Bewegung über einen steuernden Winkel im Skelett vorgeben, beim Greifer 110° bis 180°",
+       "quelle": "DaS CAD Ü2, Aufgabe 2.2",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Austauschbare Unterbaugruppen",
+       "text": "Unterbaugruppen so gliedern, dass jedes Teil einzeln austauschbar und unterdrückbar ist",
+       "quelle": "DaS CAD Ü2, Aufgabe 2.2",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Flexible Teile",
+       "text": "Flexible Teile einsetzen, etwa eine Feder, die sich in der Baugruppe auf Einbaulänge staucht",
+       "quelle": "DaS CAD Ü2, Druckfeder DIN 2098",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Schrumpfverpackung",
+       "text": "Schrumpfverpackungen mit Masseneigenschaften und Skelettachsen erzeugen",
+       "quelle": "DaS CAD Ü2, Aufgaben 2.3 und 2.4",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Modulbauweise",
+       "text": "Modular konstruieren, mit Rahmenmodulen, eingeschobenen Wänden und Montage ohne Werkzeug",
+       "quelle": "Eigenes Projekt Fotobox, 11/2026",
+       "status": "fertig"
+      }
+     ]
+    },
+    {
+     "typ": "bilder",
+     "bilder": [
+      {
+       "src": "bilder/kompetenzen/greifer.jpg",
+       "text": "Greifer mit Skelettmodell"
+      },
+      {
+       "src": "bilder/kompetenzen/fotobox.jpg",
+       "text": "Fotobox in Modulbauweise"
+      }
+     ]
+    },
+    {
+     "typ": "verweise",
+     "ziele": [
+      "2026-greifer",
+      "2026-fotobox"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cad-mechanismen",
+   "art": "faehigkeiten",
+   "titel": "Mechanismen und Kinematik",
+   "untertitel": "Gelenke, Antriebe, Bewegungsanalyse, Kurvenscheiben",
+   "disziplinen": [
+    "cad"
+   ],
+   "stichworte": [
+    "Gelenke und Kurvenführung",
+    "Servomotoren",
+    "Bewegungsanalyse",
+    "Getriebekopplungen",
+    "Kurvenscheibensynthese"
+   ],
+   "gewicht": 1,
+   "status": "fertig",
+   "bild": {
+    "src": "bilder/kompetenzen/torxgetriebe.jpg",
+    "text": "Torxrad mit Gegenrad"
+   },
+   "zeit": "",
+   "kontext": "DaS, CAD-Übung 3",
+   "werkzeuge": [],
+   "bloecke": [
+    {
+     "typ": "punkte",
+     "punkte": [
+      {
+       "kurz": "Gelenke und Kurvenführung",
+       "text": "Bewegliche Baugruppen mit Dreh-, Schub-, Zylinder- und Kugelgelenk sowie Kurvenführung aufbauen",
+       "quelle": "DaS CAD Ü3, Aufgaben 3.1 bis 3.4",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Servomotoren",
+       "text": "Antriebe als Servomotor definieren, auch mit stetigem Anfahrprofil (SKKB) und Sinushub",
+       "quelle": "DaS CAD Ü3, Aufgaben 3.5 und 3.6",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Bewegungsanalyse",
+       "text": "Weg, Geschwindigkeit und Beschleunigung auswerten, Spurkurven und Bewegungshüllen erzeugen, Kollisionen prüfen",
+       "quelle": "DaS CAD Ü3, Aufgaben 3.1 bis 3.4",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Getriebekopplungen",
+       "text": "Zahnrad-, Riemen-, Zahnstangen- und Kurvenscheibenkopplungen definieren",
+       "quelle": "DaS CAD Ü3, Aufgaben 3.5 bis 3.8",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Kurvenscheibensynthese",
+       "text": "Kurvenscheiben aus einer Bewegung erzeugen, etwa das Gegenrad zu einem Torx-Profil bei i = 1",
+       "quelle": "DaS CAD Ü3, Aufgaben 3.9 und 3.10",
+       "status": "fertig"
+      }
+     ]
+    },
+    {
+     "typ": "bilder",
+     "bilder": [
+      {
+       "src": "bilder/kompetenzen/torxgetriebe.jpg",
+       "text": "Torxrad mit Gegenrad"
+      }
+     ]
+    },
+    {
+     "typ": "verweise",
+     "ziele": [
+      "2026-torxgetriebe"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cad-parametrik",
+   "art": "faehigkeiten",
+   "titel": "Parametrik und Normteile",
+   "untertitel": "Parameter, Familientabellen, eigene Konstruktionselemente",
+   "disziplinen": [
+    "cad"
+   ],
+   "stichworte": [
+    "Familientabellen",
+    "Normteilreihen",
+    "Zahnräder aus Parametern",
+    "Eigene UDF",
+    "Komponentenschnittstellen"
+   ],
+   "gewicht": 1,
+   "status": "fertig",
+   "bild": {
+    "src": "bilder/kompetenzen/raendelmutter.jpg",
+    "text": "Rändelmutter aus Familientabelle"
+   },
+   "zeit": "",
+   "kontext": "DaS, CAD-Übung 4",
+   "werkzeuge": [],
+   "bloecke": [
+    {
+     "typ": "punkte",
+     "punkte": [
+      {
+       "kurz": "Familientabellen",
+       "text": "Varianten über Familientabellen anlegen, mit Maßen und ein- und ausschaltbaren Elementen",
+       "quelle": "DaS CAD Ü4, Aufgaben 4.1 und 4.2",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Normteilreihen",
+       "text": "Normteile in allen Normgrößen mit Normbezeichnung aufbauen, Federstecker DIN 11024 Form E und D",
+       "quelle": "DaS CAD Ü4, Aufgabe 4.3",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Zahnräder aus Parametern",
+       "text": "Zahnräder aus Modul, Zähnezahl und Breite ableiten, über Zahnstange und Ringbiegung",
+       "quelle": "DaS CAD Ü4, Aufgabe 4.4",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Eigene UDF",
+       "text": "Eigene Konstruktionselemente (UDF) mit Familientabelle bauen, etwa eine Zentrierbohrung DIN 332 Form A",
+       "quelle": "DaS CAD Ü4, Aufgaben 4.7 und 4.8",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Komponentenschnittstellen",
+       "text": "Komponentenschnittstellen anlegen, damit sich Normteile schnell einbauen lassen",
+       "quelle": "DaS CAD Ü4, Aufgabe 4.3",
+       "status": "fertig"
+      }
+     ]
+    },
+    {
+     "typ": "bilder",
+     "bilder": [
+      {
+       "src": "bilder/kompetenzen/raendelmutter.jpg",
+       "text": "Rändelmutter aus Familientabelle"
+      },
+      {
+       "src": "bilder/kompetenzen/federstecker.jpg",
+       "text": "Federstecker DIN 11024"
+      },
+      {
+       "src": "bilder/kompetenzen/zahnrad.jpg",
+       "text": "Zahnrad aus Parametern"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cad-analyse",
+   "art": "faehigkeiten",
+   "titel": "Analyse und Optimierung im CAD",
+   "untertitel": "Masse, Schwerpunkt, Studien, Wuchten",
+   "disziplinen": [
+    "cad"
+   ],
+   "stichworte": [
+    "Analyse-KE",
+    "Optimierungsstudien",
+    "Füllvolumen",
+    "Analysen entlang Leitkurve",
+    "Dynamisch auswuchten"
+   ],
+   "gewicht": 1,
+   "status": "fertig",
+   "bild": {
+    "src": "bilder/kompetenzen/kurbelwelle.jpg",
+    "text": "Kurbelwelle nach Optimierung"
+   },
+   "zeit": "",
+   "kontext": "DaS, CAD-Übung 2",
+   "werkzeuge": [],
+   "bloecke": [
+    {
+     "typ": "punkte",
+     "punkte": [
+      {
+       "kurz": "Analyse-KE",
+       "text": "Masse, Schwerpunkt und Volumen als Analyse-KE im Modell mitführen",
+       "quelle": "DaS CAD Ü2, Aufgaben 2.5 bis 2.7",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Optimierungsstudien",
+       "text": "Sensitivitäts-, Durchführbarkeits- und Optimierungsstudien rechnen, etwa eine Kurbelwelle mit minimaler Masse und Schwerpunkt auf der Achse",
+       "quelle": "DaS CAD Ü2, Aufgabe 2.5",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Füllvolumen",
+       "text": "Eine Füllhöhe für ein Sollvolumen bestimmen, beim Tank 0,25 l mit der Flüssigkeit als eigenem Körper",
+       "quelle": "DaS CAD Ü2, Aufgabe 2.6",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Analysen entlang Leitkurve",
+       "text": "Eigene Analysen entlang einer Leitkurve definieren und Geometrie daran koppeln, Bohrung immer am kleinsten Querschnitt",
+       "quelle": "DaS CAD Ü2, Aufgabe 2.4",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Dynamisch auswuchten",
+       "text": "Wellen im CAD dynamisch auswuchten, sodass Trägheitsachse und Drehachse zusammenfallen",
+       "quelle": "DaS CAD Ü2, Aufgabe 2.7",
+       "status": "fertig"
+      }
+     ]
+    },
+    {
+     "typ": "bilder",
+     "bilder": [
+      {
+       "src": "bilder/kompetenzen/kurbelwelle.jpg",
+       "text": "Kurbelwelle nach Optimierung"
+      },
+      {
+       "src": "bilder/kompetenzen/tank.jpg",
+       "text": "Tank mit Marke bei 0,25 l"
+      },
+      {
+       "src": "bilder/kompetenzen/hohlkoerper.jpg",
+       "text": "Bohrung am kleinsten Querschnitt"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cad-additiv",
+   "art": "faehigkeiten",
+   "titel": "Additive Fertigung und generatives Design",
+   "untertitel": "Multibody, Gitterstrukturen, generatives Design, 3D-Druck",
+   "disziplinen": [
+    "cad"
+   ],
+   "stichworte": [
+    "Multibody",
+    "Gitterstrukturen",
+    "Generatives Design",
+    "3D-Druck-gerecht"
+   ],
+   "gewicht": 1,
+   "status": "fertig",
+   "bild": {
+    "src": "bilder/kompetenzen/multimaterial-topf.jpg",
+    "text": "Topf aus zwei Körpern"
+   },
+   "zeit": "",
+   "kontext": "DaS, CAD-Übung 1 und 3 · eigene Fotobox",
+   "werkzeuge": [],
+   "bloecke": [
+    {
+     "typ": "punkte",
+     "punkte": [
+      {
+       "kurz": "Multibody",
+       "text": "Bauteile aus mehreren Körpern und Werkstoffen aufbauen (Multibody), etwa einen Stahltopf mit Titanschicht",
+       "quelle": "DaS CAD Ü1, Aufgabe 1.12",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Gitterstrukturen",
+       "text": "Gitterstrukturen in einen Hebel einbringen, mit konstanter Wandstärke und tangentialen Übergängen",
+       "quelle": "DaS CAD Ü1, Aufgabe 1.13",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Generatives Design",
+       "text": "Bauteile mit generativem Design aus Lasten, Lagerung und Bauraum erzeugen",
+       "quelle": "DaS CAD Ü3, Aufgabe 3.11",
+       "status": "fertig"
+      },
+      {
+       "kurz": "3D-Druck-gerecht",
+       "text": "Teile für den 3D-Druck auslegen, mit 0,2 mm Spiel je Seite und Montage ohne Werkzeug",
+       "quelle": "Eigenes Projekt Fotobox, 11/2026",
+       "status": "fertig"
+      }
+     ]
+    },
+    {
+     "typ": "bilder",
+     "bilder": [
+      {
+       "src": "bilder/kompetenzen/multimaterial-topf.jpg",
+       "text": "Topf aus zwei Körpern"
+      },
+      {
+       "src": "bilder/kompetenzen/gitterstruktur.jpg",
+       "text": "Hebel mit Gitterstruktur"
+      },
+      {
+       "src": "bilder/kompetenzen/generatives-design.jpg",
+       "text": "Bauteil aus generativem Design"
+      },
+      {
+       "src": "bilder/kompetenzen/fotobox.jpg",
+       "text": "Fotobox in Modulbauweise"
+      }
+     ]
+    },
+    {
+     "typ": "verweise",
+     "ziele": [
+      "2026-fotobox"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cad-gps-mbd",
+   "art": "faehigkeiten",
+   "titel": "Toleranzen und 3D-Produktdefinition",
+   "untertitel": "ISO GPS, Passungen, Model-Based Definition",
+   "disziplinen": [
+    "cad"
+   ],
+   "stichworte": [
+    "Bezugssysteme",
+    "Form- und Lagetoleranzen",
+    "Oberflächen und Kanten",
+    "Rohteil und Fertigteil",
+    "Semantische PMI, STEP AP242"
+   ],
+   "gewicht": 1,
+   "status": "laufend",
+   "bild": null,
+   "zeit": "",
+   "kontext": "ADaS, CAD 3 Thema 3 und 4 · MBD-Projekt Schneckengetriebe",
+   "werkzeuge": [],
+   "bloecke": [
+    {
+     "typ": "punkte",
+     "punkte": [
+      {
+       "kurz": "Bezugssysteme",
+       "text": "Bezugssysteme aus der Funktion ableiten, etwa die gemeinsame Achse A-B aus zwei Lagersitzen",
+       "quelle": "ADaS CAD 3, MBD-Projekt Schneckenwelle",
+       "status": "laufend"
+      },
+      {
+       "kurz": "Form- und Lagetoleranzen",
+       "text": "Form-, Lage- und Lauftoleranzen nach ISO 1101 und Passungen mit Hüllbedingung festlegen",
+       "quelle": "ADaS CAD 3, MBD-Projekt",
+       "status": "laufend"
+      },
+      {
+       "kurz": "Oberflächen und Kanten",
+       "text": "Oberflächen nach ISO 21920, Kanten nach ISO 13715 und Allgemeintoleranzen nach ISO 22081 angeben",
+       "quelle": "ADaS CAD 3, MBD-Projekt",
+       "status": "laufend"
+      },
+      {
+       "kurz": "Rohteil und Fertigteil",
+       "text": "Rohteil- und Fertigteilbezüge eines Gussgehäuses aufeinander abstimmen",
+       "quelle": "ADaS CAD 3, MBD-Projekt Gehäuse",
+       "status": "laufend"
+      },
+      {
+       "kurz": "Semantische PMI, STEP AP242",
+       "text": "3D-Anmerkungen semantisch an Flächen binden, in kombinierten Zuständen ordnen und als STEP AP242 ausgeben",
+       "quelle": "ADaS CAD 3, MBD nach ISO 16792",
+       "status": "laufend"
+      }
+     ]
+    },
+    {
+     "typ": "verweise",
+     "ziele": [
+      "2026-schneckengetriebe-mbd"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fem-modell",
+   "art": "faehigkeiten",
+   "titel": "FE-Modelle aufbauen",
+   "untertitel": "Geometrie aufbereiten, Elementtyp wählen",
+   "disziplinen": [
+    "fem"
+   ],
+   "stichworte": [
+    "Geometrie aufbereiten",
+    "Elementtypen",
+    "Balken gegen Stab"
+   ],
+   "gewicht": 1,
+   "status": "fertig",
+   "bild": {
+    "src": "bilder/kompetenzen/rolle.jpg",
+    "text": "Schwerlastrolle Gesamtmodell"
+   },
+   "zeit": "",
+   "kontext": "DaS, FEM-Übung 1 bis 4, Teamarbeit zu zweit",
+   "werkzeuge": [],
+   "bloecke": [
+    {
+     "typ": "punkte",
+     "punkte": [
+      {
+       "kurz": "Geometrie aufbereiten",
+       "text": "CAD-Geometrie in SpaceClaim aufbereiten, Teile entfernen, Modelle kürzen, Balken und Schalen aus dem Volumen ableiten",
+       "quelle": "DaS FEM Ü1, Ü3 und Ü4",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Elementtypen",
+       "text": "Den Elementtyp passend wählen, Balken, Stab, Schale oder Volumen, und den Unterschied im Ergebnis erklären",
+       "quelle": "DaS FEM Ü1 und Ü2",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Balken gegen Stab",
+       "text": "Ein Fachwerk als biegesteifes Balkenmodell und als gelenkiges Stabwerk rechnen und vergleichen",
+       "quelle": "DaS FEM Ü2",
+       "status": "fertig"
+      }
+     ]
+    },
+    {
+     "typ": "bilder",
+     "bilder": [
+      {
+       "src": "bilder/kompetenzen/rolle.jpg",
+       "text": "Schwerlastrolle Gesamtmodell"
+      }
+     ]
+    },
+    {
+     "typ": "verweise",
+     "ziele": [
+      "2026-fem-methodik"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fem-netz",
+   "art": "faehigkeiten",
+   "titel": "Netz und Konvergenz",
+   "untertitel": "Konvergenzstudie, lokale Verfeinerung, Singularitäten",
+   "disziplinen": [
+    "fem"
+   ],
+   "stichworte": [
+    "Konvergenzstudie",
+    "Lokale Netzverfeinerung",
+    "Singularitäten",
+    "Zwängungsspannungen"
+   ],
+   "gewicht": 1,
+   "status": "fertig",
+   "bild": null,
+   "zeit": "",
+   "kontext": "DaS, FEM-Übung 1 und 3",
+   "werkzeuge": [],
+   "bloecke": [
+    {
+     "typ": "punkte",
+     "punkte": [
+      {
+       "kurz": "Konvergenzstudie",
+       "text": "Konvergenzstudien mit fünf Netzen rechnen und bewerten",
+       "quelle": "DaS FEM Ü1",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Lokale Netzverfeinerung",
+       "text": "Netze lokal verfeinern und die Netzqualität an Bohrungen, Radien und Übergängen prüfen",
+       "quelle": "DaS FEM Ü1 und Ü3",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Singularitäten",
+       "text": "Spannungssingularitäten unter Punktlast erkennen und die Last verteilt einleiten",
+       "quelle": "DaS FEM Ü1",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Zwängungsspannungen",
+       "text": "Zwängungsspannungen an der Einspannung erkennen und die Lagerung nachgiebiger modellieren",
+       "quelle": "DaS FEM Ü1",
+       "status": "fertig"
+      }
+     ]
+    },
+    {
+     "typ": "verweise",
+     "ziele": [
+      "2026-fem-methodik"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fem-randbedingungen",
+   "art": "faehigkeiten",
+   "titel": "Kontakte, Lasten und Vereinfachung",
+   "untertitel": "Lasteinleitung, Kontakttypen, Symmetrie",
+   "disziplinen": [
+    "fem"
+   ],
+   "stichworte": [
+    "Lastvarianten",
+    "Kontaktarten",
+    "Symmetrie",
+    "Modellvereinfachung"
+   ],
+   "gewicht": 1,
+   "status": "fertig",
+   "bild": {
+    "src": "bilder/kompetenzen/bolzen.jpg",
+    "text": "Bolzenlast an der Lasche"
+   },
+   "zeit": "",
+   "kontext": "DaS, FEM-Übung 3 und 4",
+   "werkzeuge": [],
+   "bloecke": [
+    {
+     "typ": "punkte",
+     "punkte": [
+      {
+       "kurz": "Lastvarianten",
+       "text": "Die Lasteinleitung am Bolzen in vier Varianten rechnen und die passende begründet wählen",
+       "quelle": "DaS FEM Ü4",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Kontaktarten",
+       "text": "Kontakte als Verbund oder reibungsfrei setzen und ihren Einfluss auf Spannung und Verformung bewerten",
+       "quelle": "DaS FEM Ü3 und Ü4",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Symmetrie",
+       "text": "Symmetrie nutzen, mit Symmetrierandbedingung und halbierter Last",
+       "quelle": "DaS FEM Ü3",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Modellvereinfachung",
+       "text": "Modelle vereinfachen und belegen, dass das Ergebnis hält, 57 % weniger Elemente bei gleicher Verformung",
+       "quelle": "DaS FEM Ü3",
+       "status": "fertig"
+      }
+     ]
+    },
+    {
+     "typ": "bilder",
+     "bilder": [
+      {
+       "src": "bilder/kompetenzen/bolzen.jpg",
+       "text": "Bolzenlast an der Lasche"
+      },
+      {
+       "src": "bilder/kompetenzen/rolle-vereinfacht.jpg",
+       "text": "Vereinfachtes Symmetriemodell"
+      }
+     ]
+    },
+    {
+     "typ": "verweise",
+     "ziele": [
+      "2026-fem-methodik"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fem-pruefen",
+   "art": "faehigkeiten",
+   "titel": "Ergebnisse prüfen",
+   "untertitel": "Handrechnung, Plausibilität, Grenzen des Modells",
+   "disziplinen": [
+    "fem"
+   ],
+   "stichworte": [
+    "Handrechnung",
+    "Stabkräfte",
+    "Knicknachweis",
+    "Temperaturlasten"
+   ],
+   "gewicht": 1,
+   "status": "fertig",
+   "bild": null,
+   "zeit": "",
+   "kontext": "DaS, FEM-Übung 1 und 2",
+   "werkzeuge": [],
+   "bloecke": [
+    {
+     "typ": "punkte",
+     "punkte": [
+      {
+       "kurz": "Handrechnung",
+       "text": "FE-Ergebnisse mit einer Handrechnung abgleichen, Durchbiegung 14,84 mm von Hand gegen 14,896 mm im Balkenmodell",
+       "quelle": "DaS FEM Ü1",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Stabkräfte",
+       "text": "Stabkräfte von Hand bestimmen und mit Balken- und Stabwerkmodell vergleichen",
+       "quelle": "DaS FEM Ü2",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Knicknachweis",
+       "text": "Druckstäbe von Hand auf Knicken nachweisen und die zulässige Last bestimmen",
+       "quelle": "DaS FEM Ü2",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Temperaturlasten",
+       "text": "Temperaturlastfälle rechnen und die Zwängung bei zwei Festlagern erklären",
+       "quelle": "DaS FEM Ü2",
+       "status": "fertig"
+      }
+     ]
+    },
+    {
+     "typ": "verweise",
+     "ziele": [
+      "2026-fem-methodik"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fem-dynamik",
+   "art": "faehigkeiten",
+   "titel": "Strukturdynamik",
+   "untertitel": "Modal-, harmonische und transiente Analyse",
+   "disziplinen": [
+    "fem"
+   ],
+   "stichworte": [
+    "Modalanalyse",
+    "Frequenzgang",
+    "Maßnahmen ableiten"
+   ],
+   "gewicht": 1,
+   "status": "fertig",
+   "bild": {
+    "src": "bilder/kompetenzen/portal-netz.jpg",
+    "text": "FE-Netz Portalfräsmaschine"
+   },
+   "zeit": "",
+   "kontext": "ADaS, CAE 2 Übung 1 bis 4 · Maschinendynamik",
+   "werkzeuge": [],
+   "bloecke": [
+    {
+     "typ": "punkte",
+     "punkte": [
+      {
+       "kurz": "Modalanalyse",
+       "text": "Eigenfrequenzen und Eigenformen berechnen und über die effektive Masse einordnen",
+       "quelle": "ADaS CAE 2 Ü3, Portalfräsmaschine",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Frequenzgang",
+       "text": "Frequenzgänge per modaler Superposition rechnen und die dynamische Überhöhung bestimmen, V = 10,6 bei 50,25 Hz",
+       "quelle": "ADaS CAE 2 Ü3, Portalfräsmaschine",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Maßnahmen ableiten",
+       "text": "Aus den Ergebnissen Maßnahmen ableiten, etwa den Betrieb nahe 50,5 Hz meiden oder eine Abstützung in z prüfen",
+       "quelle": "ADaS CAE 2 Ü3, Portalfräsmaschine",
+       "status": "fertig"
+      }
+     ]
+    },
+    {
+     "typ": "bilder",
+     "bilder": [
+      {
+       "src": "bilder/kompetenzen/portal-netz.jpg",
+       "text": "FE-Netz Portalfräsmaschine"
+      },
+      {
+       "src": "bilder/kompetenzen/portal-frequenzgang.jpg",
+       "text": "Frequenzgang in z"
+      }
+     ]
+    },
+    {
+     "typ": "verweise",
+     "ziele": [
+      "2026-portalfraesmaschine"
+     ]
+    }
+   ]
+  }
+ ]
+}
+  </script>
+
+  <script>
+    'use strict';
+
+    const BASIS = '';
+
+    /* =========================================================================
+       DATEN
+       Laden, Fallback, Pfade, Zustandsverwaltung & Helfer
+       ========================================================================= */
+    const zustand = {
+      daten: null,
+      disziplinenMap: new Map(),
+      eintraegeMap: new Map(),
+      filterTyp: 'alle',        // 'alle' | 'disziplin' | 'art'
+      filterWert: 'alle',       // 'alle' | <disziplin-id> | 'projekt' | 'faehigkeiten'
+      ansicht: 'galerie',       // 'galerie' | 'bilder'
+      aktivesDetailId: null,
+      detailAusloeser: null,
+      detailAufraeumen: [],
+      detailVerlaufTiefe: 0,
+      hatEinstiegHash: false,
+      lightboxBilder: [],
+      lightboxIndex: 0,
+      lightboxGezoomt: false,
+      lightboxAusloeser: null,
+      bewegungReduziert: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      scrollObserver: null
+    };
+
+    const ART_BEZEICHNUNG = {
+      projekt: 'Projekt',
+      faehigkeiten: 'Fähigkeiten'
+    };
+
+    const ICON_ERSATZ = {
+      'file-text': '↓',
+      'linkedin': 'in',
+      'mail': '@',
+      'x': '✕',
+      'chevron-left': '‹',
+      'chevron-right': '›',
+      'arrow-up-right': '↗',
+      'external-link': '↗',
+      'box': '◈',
+      'image': '▣',
+      'layout-grid': '⊞',
+      'images': '◫',
+      'move-horizontal': '⇄',
+      'play': '▶',
+      'pause': '❚❚',
+      'moon': '☾',
+      'sun': '☀',
+      'calendar': '◷',
+      'briefcase': '◈',
+      'zoom-in': '+'
+    };
+
+    function pfad(ziel) {
+      if (typeof ziel !== 'string') return '';
+      const bereinigt = ziel.trim();
+      if (!bereinigt) return '';
+      if (/^(https?:|mailto:|tel:|#|data:)/i.test(bereinigt)) return bereinigt;
+      if (/^javascript:/i.test(bereinigt)) return '';
+      return BASIS + bereinigt.replace(/^\/+/, '');
+    }
+
+    function sichereExterneUrl(url) {
+      if (typeof url !== 'string') return '';
+      const bereinigt = url.trim();
+      if (!bereinigt || /^javascript:/i.test(bereinigt)) return '';
+      if (/^(https?:|mailto:|tel:)/i.test(bereinigt)) return bereinigt;
+      return pfad(bereinigt);
+    }
+
+    function erstelleElement(tag, klassen, text) {
+      const el = document.createElement(tag);
+      if (klassen) el.className = klassen;
+      if (text !== undefined && text !== null) el.textContent = String(text);
+      return el;
+    }
+
+    function erstelleIcon(name) {
+      const span = erstelleElement('span', 'icon-slot');
+      span.setAttribute('aria-hidden', 'true');
+      span.style.display = 'inline-flex';
+      span.style.alignItems = 'center';
+      span.style.justifyContent = 'center';
+      const icon = document.createElement('i');
+      icon.setAttribute('data-lucide', name);
+      icon.dataset.ersatz = ICON_ERSATZ[name] || '';
+      span.appendChild(icon);
+      return span;
+    }
+
+    function aktualisiereIcons(bereich = document) {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        try {
+          window.lucide.createIcons();
+        } catch (_) {
+          /* Fallback greift unten */
+        }
+      }
+      bereich.querySelectorAll('i[data-lucide]').forEach((el) => {
+        if (!el.textContent && el.dataset.ersatz) {
+          el.textContent = el.dataset.ersatz;
+          el.style.fontStyle = 'normal';
+          el.style.lineHeight = '1';
+        }
+      });
+    }
+
+    function formatiereDatum(isoDatum) {
+      if (typeof isoDatum !== 'string' || !isoDatum.trim()) return '';
+      const treffer = isoDatum.trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!treffer) return isoDatum.trim();
+      return `${treffer[3]}.${treffer[2]}.${treffer[1]}`;
+    }
+
+    function holeDisziplin(id) {
+      return zustand.disziplinenMap.get(id) || {
+        id: id || 'sonstige',
+        titel: id || 'Weitere',
+        werkzeug: '',
+        farbe: '#475569'
+      };
+    }
+
+    function ersteDisziplinFuer(eintrag) {
+      const liste = Array.isArray(eintrag?.disziplinen) ? eintrag.disziplinen : [];
+      return holeDisziplin(liste[0]);
+    }
+
+    function erstelleBildRahmen(bildObj, opts = {}) {
+      const rahmen = erstelleElement('div', 'bild-rahmen');
+      const unterschrift = (bildObj && typeof bildObj.text === 'string') ? bildObj.text.trim() : '';
+      const quelle = (bildObj && typeof bildObj.src === 'string') ? pfad(bildObj.src) : '';
+
+      const ersatz = erstelleElement('div', 'bild-ersatz');
+      ersatz.appendChild(erstelleIcon('image'));
+      ersatz.appendChild(
+        erstelleElement('span', 'bild-ersatz-text', unterschrift || opts.fallbackAlt || 'Abbildung nicht verfügbar')
+      );
+      rahmen.appendChild(ersatz);
+
+      if (!quelle) {
+        rahmen.classList.add('ist-fehler');
+        return rahmen;
+      }
+
+      const img = document.createElement('img');
+      img.src = quelle;
+      img.alt = unterschrift || opts.fallbackAlt || '';
+      img.loading = opts.eager ? 'eager' : 'lazy';
+      img.decoding = 'async';
+      img.addEventListener('error', () => {
+        rahmen.classList.add('ist-fehler');
+      });
+      rahmen.insertBefore(img, ersatz);
+      return rahmen;
+    }
+
+    function erstelleModellBuehne(block, opts = {}) {
+      const wrap = erstelleElement('div', opts.istHero ? 'buehne-modell' : 'detail-3d-wrap');
+      const rahmen = erstelleElement('div', 'modell-rahmen');
+      if (opts.farbe) rahmen.style.setProperty('--farbe', opts.farbe);
+
+      const kopf = erstelleElement('div', 'modell-kopfzeile');
+      const etikett = erstelleElement('span', 'modell-etikett');
+      etikett.appendChild(erstelleIcon('box'));
+      etikett.appendChild(erstelleElement('span', '', block.text || '3D-Modell'));
+      kopf.appendChild(etikett);
+
+      if (opts.istHero && opts.eintrag) {
+        const detailBtn = erstelleElement('button', 'modell-detail-knopf');
+        detailBtn.type = 'button';
+        detailBtn.appendChild(erstelleElement('span', '', `${opts.eintrag.titel} öffnen`));
+        detailBtn.appendChild(erstelleIcon('arrow-up-right'));
+        detailBtn.addEventListener('click', () => oeffneDetail(opts.eintrag.id, detailBtn));
+        kopf.appendChild(detailBtn);
+      }
+      rahmen.appendChild(kopf);
+
+      const ersatz = erstelleElement('div', 'modell-ersatz');
+      ersatz.appendChild(erstelleIcon('box'));
+      ersatz.appendChild(erstelleElement('p', '', block.text || '3D-Ansicht derzeit nicht verfügbar'));
+      rahmen.appendChild(ersatz);
+
+      const quelle = pfad(block.src);
+      const hinweise = Array.isArray(block.hinweise) ? block.hinweise : [];
+      const hotspotKnoepfe = [];
+      const legendenKnoepfe = [];
+
+      if (!quelle) {
+        rahmen.classList.add('ist-fehler');
+      } else {
+        const viewer = document.createElement('model-viewer');
+        viewer.setAttribute('src', quelle);
+        viewer.setAttribute('alt', block.text || 'Interaktives 3D-Modell');
+        viewer.setAttribute('camera-controls', '');
+        viewer.setAttribute('touch-action', 'pan-y');
+        viewer.setAttribute('shadow-intensity', '1');
+        viewer.setAttribute('shadow-softness', '0.85');
+        viewer.setAttribute('exposure', '1.05');
+        viewer.setAttribute('environment-image', 'neutral');
+        viewer.setAttribute('interaction-prompt', 'auto');
+        if (!zustand.bewegungReduziert) {
+          viewer.setAttribute('auto-rotate', '');
+          viewer.setAttribute('rotation-per-second', '18deg');
+        }
+        if (opts.istHero) {
+          viewer.id = 'hero-model-viewer';
+        }
+
+        const aktiviereHotspot = (zielIndex) => {
+          hotspotKnoepfe.forEach((btn, idx) => {
+            const aktiv = idx === zielIndex && !btn.classList.contains('ist-offen');
+            btn.classList.toggle('ist-offen', aktiv);
+            btn.setAttribute('aria-expanded', String(aktiv));
+            if (legendenKnoepfe[idx]) {
+              legendenKnoepfe[idx].classList.toggle('ist-aktiv', aktiv);
+            }
+          });
+        };
+
+        hinweise.forEach((hinweis, idx) => {
+          if (!hinweis || !hinweis.text) return;
+          const hs = erstelleElement('button', 'hotspot');
+          hs.type = 'button';
+          hs.setAttribute('slot', `hotspot-${idx}`);
+          if (hinweis.position) hs.setAttribute('data-position', hinweis.position);
+          if (hinweis.normale) hs.setAttribute('data-normal', hinweis.normale);
+          hs.setAttribute('aria-label', `Hinweis ${idx + 1}: ${hinweis.text}`);
+          hs.setAttribute('aria-expanded', 'false');
+          hs.appendChild(erstelleElement('span', 'hotspot-text', hinweis.text));
+          hs.addEventListener('click', (e) => {
+            e.stopPropagation();
+            aktiviereHotspot(idx);
+          });
+          viewer.appendChild(hs);
+          hotspotKnoepfe.push(hs);
+        });
+
+        viewer.addEventListener('error', () => {
+          rahmen.classList.add('ist-fehler');
+        });
+
+        // Falls das externe model-viewer-Skript nicht geladen werden kann, ruhige Ersatzfläche zeigen
+        if (!window.customElements || !window.customElements.get('model-viewer')) {
+          window.setTimeout(() => {
+            if (!window.customElements || !window.customElements.get('model-viewer')) {
+              rahmen.classList.add('ist-fehler');
+            }
+          }, 2600);
+        }
+
+        rahmen.appendChild(viewer);
+      }
+
+      wrap.appendChild(rahmen);
+
+      if (hinweise.length > 0) {
+        const leiste = erstelleElement('div', 'modell-hinweise-leiste');
+        hinweise.forEach((hinweis, idx) => {
+          if (!hinweis || !hinweis.text) return;
+          const chip = erstelleElement('button', 'modell-hinweis-chip');
+          chip.type = 'button';
+          chip.appendChild(erstelleElement('span', 'modell-hinweis-nr', String(idx + 1)));
+          chip.appendChild(erstelleElement('span', '', hinweis.text));
+          chip.addEventListener('click', () => {
+            if (hotspotKnoepfe[idx]) {
+              hotspotKnoepfe[idx].click();
+            }
+          });
+          leiste.appendChild(chip);
+          legendenKnoepfe.push(chip);
+        });
+        wrap.appendChild(leiste);
+      }
+
+      return wrap;
+    }
+
+    async function ladeDaten() {
+      const controller = new AbortController();
+      const timer = window.setTimeout(() => controller.abort(), 4500);
+      try {
+        const antwort = await fetch(BASIS + 'daten.json', {
+          signal: controller.signal,
+          cache: 'no-cache'
+        });
+        window.clearTimeout(timer);
+        if (antwort.ok) {
+          const json = await antwort.json();
+          if (json && Array.isArray(json.eintraege)) {
+            return json;
+          }
+        }
+      } catch (_) {
+        window.clearTimeout(timer);
+      }
+
+      const fallbackEl = document.getElementById('portfolio-daten');
+      return JSON.parse(fallbackEl.textContent);
+    }
+
+    function indiziereDaten(daten) {
+      zustand.daten = daten;
+      zustand.disziplinenMap.clear();
+      zustand.eintraegeMap.clear();
+
+      const disziplinen = Array.isArray(daten.disziplinen) ? daten.disziplinen : [];
+      disziplinen.forEach((d) => {
+        if (d && d.id) zustand.disziplinenMap.set(d.id, d);
+      });
+
+      const eintraege = Array.isArray(daten.eintraege) ? daten.eintraege : [];
+      eintraege.forEach((e) => {
+        if (e && e.id) zustand.eintraegeMap.set(e.id, e);
+      });
+
+      // Lichtverläufe dynamisch aus den ersten Disziplinfarben setzen
+      const root = document.documentElement;
+      if (disziplinen[0]?.farbe) root.style.setProperty('--licht-1', disziplinen[0].farbe);
+      if (disziplinen[1]?.farbe) {
+        root.style.setProperty('--licht-2', disziplinen[1].farbe);
+      } else if (disziplinen[0]?.farbe) {
+        root.style.setProperty('--licht-2', disziplinen[0].farbe);
+      }
+    }
+
+    function zaehleKennzahlen(daten) {
+      const eintraege = Array.isArray(daten.eintraege) ? daten.eintraege : [];
+      let projekte = 0;
+      let bereiche = 0;
+      let faehigkeiten = 0;
+
+      eintraege.forEach((eintrag) => {
+        if (eintrag.art === 'projekt') projekte += 1;
+        if (eintrag.art === 'faehigkeiten') bereiche += 1;
+        const bloecke = Array.isArray(eintrag.bloecke) ? eintrag.bloecke : [];
+        bloecke.forEach((b) => {
+          if (b && b.typ === 'punkte' && Array.isArray(b.punkte)) {
+            faehigkeiten += b.punkte.length;
+          }
+        });
+      });
+
+      return { projekte, bereiche, faehigkeiten };
+    }
+
+    function findeErstes3DModell(daten) {
+      const eintraege = Array.isArray(daten.eintraege) ? daten.eintraege : [];
+      for (const eintrag of eintraege) {
+        const bloecke = Array.isArray(eintrag.bloecke) ? eintrag.bloecke : [];
+        for (const block of bloecke) {
+          if (block && block.typ === '3d' && block.src) {
+            return { block, eintrag };
+          }
+        }
+      }
+      return null;
+    }
+
+    /* =========================================================================
+       BAUSTEINE
+       Erweiterbares Register aller Detail-Bausteine.
+       Neuer Baustein = neuer Eintrag in BAUSTEINE.
+       ========================================================================= */
+    const BAUSTEINE = {
+      text(block) {
+        if (!block.text && !block.titel) return null;
+        const abschnitt = erstelleElement('section', 'baustein');
+        if (block.titel) {
+          abschnitt.appendChild(erstelleElement('h3', 'baustein-titel', block.titel));
+        }
+        if (block.text) {
+          abschnitt.appendChild(erstelleElement('p', 'baustein-text-absatz', block.text));
+        }
+        return abschnitt;
+      },
+
+      fakten(block) {
+        const liste = Array.isArray(block.eintraege)
+          ? block.eintraege.filter((f) => f && (f.name || f.wert))
+          : [];
+        if (liste.length === 0) return null;
+        const abschnitt = erstelleElement('section', 'baustein');
+        if (block.titel) {
+          abschnitt.appendChild(erstelleElement('h3', 'baustein-titel', block.titel));
+        }
+        const raster = erstelleElement('div', 'fakten-raster');
+        liste.forEach((f) => {
+          const karte = erstelleElement('div', 'fakt-karte');
+          if (f.name) karte.appendChild(erstelleElement('span', 'fakt-name', f.name));
+          if (f.wert) karte.appendChild(erstelleElement('span', 'fakt-wert', f.wert));
+          raster.appendChild(karte);
+        });
+        abschnitt.appendChild(raster);
+        return abschnitt;
+      },
+
+      bilder(block) {
+        const liste = Array.isArray(block.bilder)
+          ? block.bilder.filter((b) => b && (b.src || b.text))
+          : [];
+        if (liste.length === 0) return null;
+        const abschnitt = erstelleElement('section', 'baustein');
+        if (block.titel) {
+          abschnitt.appendChild(erstelleElement('h3', 'baustein-titel', block.titel));
+        }
+        const raster = erstelleElement(
+          'div',
+          liste.length === 1 ? 'detail-bilder-raster einzelbild' : 'detail-bilder-raster'
+        );
+        liste.forEach((bild, idx) => {
+          const knopf = erstelleElement('button', 'detail-bild-knopf');
+          knopf.type = 'button';
+          knopf.setAttribute('aria-label', `${bild.text || 'Bild'} vergrößern`);
+          knopf.appendChild(erstelleBildRahmen(bild));
+          const zeile = erstelleElement('div', 'detail-bild-zeile');
+          zeile.appendChild(erstelleElement('span', '', bild.text || `Abbildung ${idx + 1}`));
+          zeile.appendChild(erstelleIcon('zoom-in'));
+          knopf.appendChild(zeile);
+          knopf.addEventListener('click', () => oeffneLightbox(liste, idx, knopf));
+          raster.appendChild(knopf);
+        });
+        abschnitt.appendChild(raster);
+        return abschnitt;
+      },
+
+      '3d'(block, kontext) {
+        if (!block.src) return null;
+        const abschnitt = erstelleElement('section', 'baustein');
+        const farbe = kontext?.eintrag ? ersteDisziplinFuer(kontext.eintrag).farbe : undefined;
+        abschnitt.appendChild(erstelleModellBuehne(block, { istHero: false, farbe }));
+        return abschnitt;
+      },
+
+      vergleich(block) {
+        if (!block.a || !block.b) return null;
+        const abschnitt = erstelleElement('section', 'baustein vergleich-wrap');
+        if (block.titel) {
+          abschnitt.appendChild(erstelleElement('h3', 'baustein-titel', block.titel));
+        }
+        const buehne = erstelleElement('div', 'vergleich-buehne');
+        buehne.style.setProperty('--pos', '50%');
+
+        const schichtB = erstelleElement('div', 'vergleich-schicht vergleich-schicht--b');
+        schichtB.appendChild(erstelleBildRahmen(block.b, { fallbackAlt: 'Vergleichsbild B' }));
+        buehne.appendChild(schichtB);
+
+        const schichtA = erstelleElement('div', 'vergleich-schicht vergleich-schicht--a');
+        schichtA.appendChild(erstelleBildRahmen(block.a, { fallbackAlt: 'Vergleichsbild A' }));
+        buehne.appendChild(schichtA);
+
+        if (block.a.text) {
+          buehne.appendChild(erstelleElement('span', 'vergleich-etikett vergleich-etikett--a', block.a.text));
+        }
+        if (block.b.text) {
+          buehne.appendChild(erstelleElement('span', 'vergleich-etikett vergleich-etikett--b', block.b.text));
+        }
+
+        buehne.appendChild(erstelleElement('div', 'vergleich-linie'));
+        const griff = erstelleElement('div', 'vergleich-griff');
+        griff.appendChild(erstelleIcon('move-horizontal'));
+        buehne.appendChild(griff);
+
+        const regler = document.createElement('input');
+        regler.type = 'range';
+        regler.className = 'vergleich-regler';
+        regler.min = '0';
+        regler.max = '100';
+        regler.value = '50';
+        regler.setAttribute(
+          'aria-label',
+          `Vergleich zwischen ${block.a.text || 'Ansicht A'} und ${block.b.text || 'Ansicht B'}`
+        );
+        regler.addEventListener('input', () => {
+          buehne.style.setProperty('--pos', `${regler.value}%`);
+        });
+        buehne.appendChild(regler);
+        abschnitt.appendChild(buehne);
+
+        if (block.text) {
+          abschnitt.appendChild(erstelleElement('p', 'vergleich-text', block.text));
+        }
+        return abschnitt;
+      },
+
+      bildfolge(block, kontext) {
+        const bilder = Array.isArray(block.bilder)
+          ? block.bilder.filter((b) => b && (b.src || b.text))
+          : [];
+        if (bilder.length === 0) return null;
+
+        const abschnitt = erstelleElement('section', 'baustein');
+        if (block.titel) {
+          abschnitt.appendChild(erstelleElement('h3', 'baustein-titel', block.titel));
+        }
+
+        const wrap = erstelleElement('div', 'bildfolge-wrap');
+        const buehne = erstelleElement('div', 'bildfolge-buehne');
+        const unterschrift = erstelleElement('p', 'bildfolge-unterschrift');
+        const zaehler = erstelleElement('span', 'bildfolge-zaehler');
+
+        const rahmenListe = bilder.map((bild, idx) => {
+          const rahmen = erstelleBildRahmen(bild, { eager: idx === 0 });
+          rahmen.hidden = idx !== 0;
+          buehne.appendChild(rahmen);
+          return rahmen;
+        });
+
+        let index = 0;
+        let laeuft = Boolean(block.abspielen) && !zustand.bewegungReduziert && bilder.length > 1;
+        let intervallId = null;
+
+        const zeigeBild = (neuerIndex) => {
+          index = (neuerIndex + bilder.length) % bilder.length;
+          rahmenListe.forEach((r, idx) => {
+            r.hidden = idx !== index;
+          });
+          unterschrift.textContent = bilder[index].text || block.text || '';
+          zaehler.textContent = `${index + 1} / ${bilder.length}`;
+          regler.value = String(index);
+        };
+
+        const steuerung = erstelleElement('div', 'bildfolge-steuerung');
+        const playBtn = erstelleElement('button', 'bildfolge-knopf');
+        playBtn.type = 'button';
+
+        const aktualisierePlayKnopf = () => {
+          playBtn.replaceChildren(
+            erstelleIcon(laeuft ? 'pause' : 'play'),
+            erstelleElement('span', '', laeuft ? 'Pause' : 'Abspielen')
+          );
+          playBtn.setAttribute('aria-pressed', String(laeuft));
+          aktualisiereIcons(playBtn);
+        };
+
+        const stoppe = () => {
+          if (intervallId !== null) {
+            window.clearInterval(intervallId);
+            intervallId = null;
+          }
+          laeuft = false;
+          aktualisierePlayKnopf();
+        };
+
+        const starte = () => {
+          if (bilder.length <= 1) return;
+          if (intervallId !== null) window.clearInterval(intervallId);
+          laeuft = true;
+          aktualisierePlayKnopf();
+          const schrittMs = Math.max(250, Number(block.intervall) || 950);
+          intervallId = window.setInterval(() => zeigeBild(index + 1), schrittMs);
+        };
+
+        playBtn.addEventListener('click', () => {
+          if (laeuft) stoppe();
+          else starte();
+        });
+
+        const regler = document.createElement('input');
+        regler.type = 'range';
+        regler.className = 'bildfolge-regler';
+        regler.min = '0';
+        regler.max = String(Math.max(0, bilder.length - 1));
+        regler.value = '0';
+        regler.setAttribute('aria-label', 'Bildfolge durchblättern');
+        regler.addEventListener('input', () => {
+          if (laeuft) stoppe();
+          zeigeBild(Number(regler.value));
+        });
+
+        if (bilder.length > 1) {
+          steuerung.appendChild(playBtn);
+          steuerung.appendChild(regler);
+          steuerung.appendChild(zaehler);
+        }
+
+        wrap.appendChild(buehne);
+        if (bilder.length > 1) wrap.appendChild(steuerung);
+        wrap.appendChild(unterschrift);
+        abschnitt.appendChild(wrap);
+
+        zeigeBild(0);
+        if (laeuft) starte();
+        else aktualisierePlayKnopf();
+
+        if (kontext && Array.isArray(kontext.aufraeumen)) {
+          kontext.aufraeumen.push(() => {
+            if (intervallId !== null) window.clearInterval(intervallId);
+          });
+        }
+        return abschnitt;
+      },
+
+      video(block) {
+        const quelle = pfad(block.src);
+        if (!quelle) return null;
+        const abschnitt = erstelleElement('section', 'baustein');
+        if (block.titel) {
+          abschnitt.appendChild(erstelleElement('h3', 'baustein-titel', block.titel));
+        }
+        const rahmen = erstelleElement('div', 'video-rahmen');
+        const video = document.createElement('video');
+        video.src = quelle;
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = 'metadata';
+        if (block.poster) video.poster = pfad(block.poster);
+        if (block.schleife) {
+          video.muted = true;
+          video.loop = true;
+          video.autoplay = !zustand.bewegungReduziert;
+        }
+        video.addEventListener('error', () => rahmen.classList.add('ist-fehler'));
+        rahmen.appendChild(video);
+        rahmen.appendChild(
+          erstelleElement('div', 'video-ersatz', block.text || 'Video derzeit nicht verfügbar')
+        );
+        abschnitt.appendChild(rahmen);
+        if (block.text) {
+          abschnitt.appendChild(erstelleElement('p', 'vergleich-text', block.text));
+        }
+        return abschnitt;
+      },
+
+      punkte(block) {
+        const liste = Array.isArray(block.punkte)
+          ? block.punkte.filter((p) => p && (p.kurz || p.text))
+          : [];
+        if (liste.length === 0) return null;
+        const abschnitt = erstelleElement('section', 'baustein');
+        if (block.titel) {
+          abschnitt.appendChild(erstelleElement('h3', 'baustein-titel', block.titel));
+        }
+        const ul = erstelleElement('ul', 'punkte-liste');
+        liste.forEach((p) => {
+          const li = erstelleElement('li', 'punkt-eintrag');
+          const kopf = erstelleElement('div', 'punkt-kopf');
+          if (p.kurz) kopf.appendChild(erstelleElement('strong', 'punkt-kurz', p.kurz));
+          if (p.status === 'laufend') {
+            kopf.appendChild(erstelleElement('span', 'badge badge--status', 'läuft'));
+          }
+          if (kopf.childNodes.length > 0) li.appendChild(kopf);
+          if (p.text) li.appendChild(erstelleElement('p', 'punkt-text', p.text));
+          if (p.quelle) li.appendChild(erstelleElement('span', 'punkt-quelle', p.quelle));
+          ul.appendChild(li);
+        });
+        abschnitt.appendChild(ul);
+        return abschnitt;
+      },
+
+      links(block) {
+        const liste = Array.isArray(block.links)
+          ? block.links.filter((l) => l && l.url && sichereExterneUrl(l.url))
+          : [];
+        if (liste.length === 0) return null;
+        const abschnitt = erstelleElement('section', 'baustein');
+        abschnitt.appendChild(erstelleElement('h3', 'baustein-titel', block.titel || 'Links'));
+        const wrap = erstelleElement('div', 'links-liste');
+        liste.forEach((l) => {
+          const a = erstelleElement('a', 'knopf');
+          a.href = sichereExterneUrl(l.url);
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.appendChild(erstelleElement('span', '', l.text || l.url));
+          a.appendChild(erstelleIcon('external-link'));
+          wrap.appendChild(a);
+        });
+        abschnitt.appendChild(wrap);
+        return abschnitt;
+      },
+
+      verweise(block) {
+        const ziele = Array.isArray(block.ziele)
+          ? block.ziele.map((id) => zustand.eintraegeMap.get(id)).filter(Boolean)
+          : [];
+        if (ziele.length === 0) return null;
+        const abschnitt = erstelleElement('section', 'baustein');
+        abschnitt.appendChild(erstelleElement('h3', 'baustein-titel', block.titel || 'Verknüpfte Einträge'));
+        const raster = erstelleElement('div', 'verweise-raster');
+        ziele.forEach((ziel) => {
+          const disziplin = ersteDisziplinFuer(ziel);
+          const karte = erstelleElement('button', 'verweis-karte');
+          karte.type = 'button';
+          karte.style.setProperty('--farbe', disziplin.farbe);
+          karte.appendChild(erstelleBildRahmen(ziel.bild, { fallbackAlt: ziel.titel }));
+          const info = erstelleElement('div', 'verweis-info');
+          info.appendChild(erstelleElement('span', 'verweis-titel', ziel.titel));
+          if (ziel.untertitel) {
+            info.appendChild(erstelleElement('span', 'verweis-untertitel', ziel.untertitel));
+          }
+          karte.appendChild(info);
+          karte.addEventListener('click', () => oeffneDetail(ziel.id, karte));
+          raster.appendChild(karte);
+        });
+        abschnitt.appendChild(raster);
+        return abschnitt;
+      }
+    };
+
+    /* =========================================================================
+       ANSICHTEN
+       Bühne, Kennzahlen, Filterleiste, Galerie (Bento) & Bilderwand, Kontakt, Fuß
+       ========================================================================= */
+    function rendereKopfUndBuehne() {
+      const { person = {}, werkzeuge = [] } = zustand.daten;
+      document.title = person.name ? `${person.name} — Portfolio` : 'Portfolio';
+      document.getElementById('kopf-name').textContent = person.name || 'Portfolio';
+
+      const buehneRaster = document.getElementById('buehne-raster');
+      buehneRaster.replaceChildren();
+
+      const textSpalte = erstelleElement('div', 'buehne-text');
+      if (person.ziel) {
+        const pille = erstelleElement('div', 'ziel-pille');
+        pille.appendChild(erstelleElement('span', 'ziel-indikator'));
+        pille.appendChild(erstelleElement('span', '', person.ziel));
+        textSpalte.appendChild(pille);
+      }
+
+      const h1 = erstelleElement('h1', 'buehne-titel', person.name || '');
+      h1.id = 'buehne-titel';
+      textSpalte.appendChild(h1);
+
+      if (person.zeile) {
+        textSpalte.appendChild(erstelleElement('p', 'buehne-zeile', person.zeile));
+      }
+
+      const aktionen = erstelleElement('div', 'buehne-aktionen');
+      if (person.pdf) {
+        const pdfLink = erstelleElement('a', 'knopf knopf--primaer');
+        pdfLink.href = pfad(person.pdf);
+        pdfLink.target = '_blank';
+        pdfLink.rel = 'noopener noreferrer';
+        pdfLink.appendChild(erstelleIcon('file-text'));
+        pdfLink.appendChild(erstelleElement('span', '', 'Portfolio als PDF'));
+        aktionen.appendChild(pdfLink);
+      }
+      if (person.linkedin && sichereExterneUrl(person.linkedin)) {
+        const liLink = erstelleElement('a', 'knopf');
+        liLink.href = sichereExterneUrl(person.linkedin);
+        liLink.target = '_blank';
+        liLink.rel = 'noopener noreferrer';
+        liLink.appendChild(erstelleIcon('linkedin'));
+        liLink.appendChild(erstelleElement('span', '', 'LinkedIn'));
+        aktionen.appendChild(liLink);
+      }
+      const kontaktLink = erstelleElement('a', 'knopf');
+      kontaktLink.href = '#kontakt';
+      kontaktLink.appendChild(erstelleIcon('mail'));
+      kontaktLink.appendChild(erstelleElement('span', '', 'Kontakt'));
+      aktionen.appendChild(kontaktLink);
+
+      textSpalte.appendChild(aktionen);
+      buehneRaster.appendChild(textSpalte);
+
+      const erst3D = findeErstes3DModell(zustand.daten);
+      if (erst3D) {
+        buehneRaster.classList.remove('ohne-3d');
+        const farbe = ersteDisziplinFuer(erst3D.eintrag).farbe;
+        buehneRaster.appendChild(
+          erstelleModellBuehne(erst3D.block, {
+            istHero: true,
+            eintrag: erst3D.eintrag,
+            farbe
+          })
+        );
+      } else {
+        buehneRaster.classList.add('ohne-3d');
+      }
+
+      // Drei Kennzahlen
+      const werte = zaehleKennzahlen(zustand.daten);
+      const kennzahlenEl = document.getElementById('kennzahlen');
+      kennzahlenEl.replaceChildren();
+      [
+        { wert: werte.projekte, name: 'Projekte' },
+        { wert: werte.bereiche, name: 'Fähigkeitsbereiche' },
+        { wert: werte.faehigkeiten, name: 'Fähigkeiten' }
+      ].forEach((item) => {
+        const karte = erstelleElement('div', 'kennzahl-karte');
+        const zahl = erstelleElement('span', 'kennzahl-wert', zustand.bewegungReduziert ? String(item.wert) : '0');
+        zahl.dataset.zielwert = String(item.wert);
+        karte.appendChild(zahl);
+        karte.appendChild(erstelleElement('span', 'kennzahl-name', item.name));
+        kennzahlenEl.appendChild(karte);
+      });
+      starteZaehlerBeobachter(kennzahlenEl);
+
+      // Werkzeuge-Leiste
+      const werkzeugEl = document.getElementById('werkzeug-leiste');
+      werkzeugEl.replaceChildren();
+      if (Array.isArray(werkzeuge) && werkzeuge.length > 0) {
+        werkzeuge.forEach((w) => {
+          if (!w || !w.name) return;
+          const chip = erstelleElement('span', 'werkzeug-chip');
+          chip.appendChild(erstelleElement('span', '', w.name));
+          if (w.stufe) {
+            chip.appendChild(erstelleElement('span', 'werkzeug-stufe', `· ${w.stufe}`));
+          }
+          werkzeugEl.appendChild(chip);
+        });
+      }
+    }
+
+    function rendereSteuerleiste() {
+      const filterLeiste = document.getElementById('filter-leiste');
+      const ansichtLeiste = document.getElementById('ansicht-leiste');
+      filterLeiste.replaceChildren();
+      ansichtLeiste.replaceChildren();
+
+      const erstelleFilterKnopf = (label, typ, wert, opts = {}) => {
+        const btn = erstelleElement(
+          'button',
+          opts.farbe ? 'filter-knopf filter-knopf--disziplin' : 'filter-knopf'
+        );
+        btn.type = 'button';
+        const aktiv = zustand.filterTyp === typ && zustand.filterWert === wert;
+        btn.setAttribute('aria-pressed', String(aktiv));
+        if (opts.farbe) {
+          btn.style.setProperty('--farbe', opts.farbe);
+          btn.appendChild(erstelleElement('span', 'disziplin-punkt'));
+        }
+        btn.appendChild(erstelleElement('span', '', label));
+        btn.addEventListener('click', () => {
+          zustand.filterTyp = typ;
+          zustand.filterWert = wert;
+          rendereSteuerleiste();
+          rendereAktiveAnsicht(true);
+        });
+        return btn;
+      };
+
+      filterLeiste.appendChild(erstelleFilterKnopf('Alle', 'alle', 'alle'));
+
+      const disziplinen = Array.isArray(zustand.daten.disziplinen) ? zustand.daten.disziplinen : [];
+      disziplinen.forEach((d) => {
+        if (!d || !d.id) return;
+        filterLeiste.appendChild(
+          erstelleFilterKnopf(d.titel || d.id, 'disziplin', d.id, { farbe: d.farbe })
+        );
+      });
+
+      filterLeiste.appendChild(erstelleElement('span', 'filter-trenner'));
+      filterLeiste.appendChild(erstelleFilterKnopf('Projekte', 'art', 'projekt'));
+      filterLeiste.appendChild(erstelleFilterKnopf('Fähigkeiten', 'art', 'faehigkeiten'));
+
+      [
+        { id: 'galerie', label: 'Galerie', icon: 'layout-grid' },
+        { id: 'bilder', label: 'Bilder', icon: 'images' }
+      ].forEach((a) => {
+        const btn = erstelleElement('button', 'ansicht-knopf');
+        btn.type = 'button';
+        btn.setAttribute('aria-pressed', String(zustand.ansicht === a.id));
+        btn.appendChild(erstelleIcon(a.icon));
+        btn.appendChild(erstelleElement('span', '', a.label));
+        btn.addEventListener('click', () => {
+          if (zustand.ansicht === a.id) return;
+          zustand.ansicht = a.id;
+          rendereSteuerleiste();
+          rendereAktiveAnsicht(true);
+        });
+        ansichtLeiste.appendChild(btn);
+      });
+
+      aktualisiereIcons(filterLeiste);
+      aktualisiereIcons(ansichtLeiste);
+    }
+
+    function gefilterteEintraege() {
+      const alle = Array.isArray(zustand.daten.eintraege) ? zustand.daten.eintraege : [];
+      if (zustand.filterTyp === 'alle') return alle;
+      if (zustand.filterTyp === 'disziplin') {
+        return alle.filter((e) => Array.isArray(e.disziplinen) && e.disziplinen.includes(zustand.filterWert));
+      }
+      if (zustand.filterTyp === 'art') {
+        return alle.filter((e) => e.art === zustand.filterWert);
+      }
+      return alle;
+    }
+
+    function erstelleKachel(eintrag, gruppenFarbe, index) {
+      const gewicht = [1, 2, 3].includes(Number(eintrag.gewicht)) ? Number(eintrag.gewicht) : 1;
+      const kachel = erstelleElement('button', `kachel kachel--gewicht-${gewicht} einblenden`);
+      kachel.type = 'button';
+      kachel.style.setProperty('--farbe', gruppenFarbe);
+      kachel.style.setProperty('--stagger', `${Math.min(index, 8) * 55}ms`);
+      kachel.dataset.eintragId = eintrag.id;
+
+      kachel.appendChild(erstelleBildRahmen(eintrag.bild, { fallbackAlt: eintrag.titel }));
+
+      const inhalt = erstelleElement('div', 'kachel-inhalt');
+      const meta = erstelleElement('div', 'kachel-meta');
+      const badges = erstelleElement('div', 'kachel-badges');
+
+      const artLabel = ART_BEZEICHNUNG[eintrag.art] || eintrag.art || '';
+      if (artLabel) {
+        badges.appendChild(erstelleElement('span', 'badge badge--art', artLabel));
+      }
+      if (eintrag.status === 'laufend') {
+        badges.appendChild(erstelleElement('span', 'badge badge--status', 'läuft'));
+      }
+      meta.appendChild(badges);
+      inhalt.appendChild(meta);
+
+      inhalt.appendChild(erstelleElement('h3', 'kachel-titel', eintrag.titel || ''));
+
+      const stichworte = Array.isArray(eintrag.stichworte) ? eintrag.stichworte.filter(Boolean) : [];
+      if (stichworte.length > 0) {
+        const chips = erstelleElement('div', 'kachel-chips');
+        stichworte.forEach((wort) => {
+          chips.appendChild(erstelleElement('span', 'chip', wort));
+        });
+        inhalt.appendChild(chips);
+      }
+
+      kachel.appendChild(inhalt);
+      kachel.addEventListener('click', () => oeffneDetail(eintrag.id, kachel));
+      return kachel;
+    }
+
+    function rendereGalerie(container, eintraege) {
+      if (eintraege.length === 0) {
+        container.appendChild(erstelleElement('div', 'leerzustand', 'Keine Einträge für diesen Filter vorhanden.'));
+        return;
+      }
+
+      const disziplinen = Array.isArray(zustand.daten.disziplinen) ? zustand.daten.disziplinen : [];
+      const gruppenMap = new Map();
+
+      // Reihenfolge exakt wie in daten.disziplinen
+      disziplinen.forEach((d) => {
+        if (d && d.id) gruppenMap.set(d.id, { disziplin: d, eintraege: [] });
+      });
+
+      eintraege.forEach((eintrag) => {
+        // Bei aktivem Disziplinfilter in genau dieser Disziplingruppe anzeigen;
+        // sonst in der Gruppe der ersten Disziplin des Eintrags.
+        const zielId =
+          zustand.filterTyp === 'disziplin'
+            ? zustand.filterWert
+            : (Array.isArray(eintrag.disziplinen) && eintrag.disziplinen[0]) || 'sonstige';
+
+        if (!gruppenMap.has(zielId)) {
+          gruppenMap.set(zielId, { disziplin: holeDisziplin(zielId), eintraege: [] });
+        }
+        gruppenMap.get(zielId).eintraege.push(eintrag);
+      });
+
+      let laufIndex = 0;
+      gruppenMap.forEach(({ disziplin, eintraege: gruppeEintraege }) => {
+        if (gruppeEintraege.length === 0) return;
+
+        const abschnitt = erstelleElement('section', 'disziplin-gruppe');
+        abschnitt.style.setProperty('--farbe', disziplin.farbe || '#475569');
+
+        const kopf = erstelleElement('div', 'gruppen-kopf');
+        const titelWrap = erstelleElement('div', 'gruppen-titel-wrap');
+        titelWrap.appendChild(erstelleElement('span', 'gruppen-balken'));
+        titelWrap.appendChild(erstelleElement('h2', 'gruppen-titel', disziplin.titel || disziplin.id));
+        if (disziplin.werkzeug) {
+          titelWrap.appendChild(erstelleElement('span', 'gruppen-werkzeug', disziplin.werkzeug));
+        }
+        kopf.appendChild(titelWrap);
+        kopf.appendChild(
+          erstelleElement(
+            'span',
+            'gruppen-anzahl',
+            gruppeEintraege.length === 1 ? '1 Eintrag' : `${gruppeEintraege.length} Einträge`
+          )
+        );
+        abschnitt.appendChild(kopf);
+
+        const raster = erstelleElement('div', 'bento-raster');
+        gruppeEintraege.forEach((eintrag) => {
+          raster.appendChild(erstelleKachel(eintrag, disziplin.farbe || '#475569', laufIndex));
+          laufIndex += 1;
+        });
+
+        abschnitt.appendChild(raster);
+        container.appendChild(abschnitt);
+      });
+    }
+
+    function sammleBilderAusEintraegen(eintraege) {
+      const ergebnis = [];
+      eintraege.forEach((eintrag) => {
+        const gesehen = new Set();
+        const disziplin =
+          zustand.filterTyp === 'disziplin'
+            ? holeDisziplin(zustand.filterWert)
+            : ersteDisziplinFuer(eintrag);
+
+        const merkeBild = (bildObj) => {
+          if (!bildObj || !bildObj.src) return;
+          if (gesehen.has(bildObj.src)) return;
+          gesehen.add(bildObj.src);
+          ergebnis.push({
+            bild: bildObj,
+            eintrag,
+            farbe: disziplin.farbe || '#475569'
+          });
+        };
+
+        if (eintrag.bild) merkeBild(eintrag.bild);
+        const bloecke = Array.isArray(eintrag.bloecke) ? eintrag.bloecke : [];
+        bloecke.forEach((b) => {
+          if (!b) return;
+          if (b.typ === 'bilder' && Array.isArray(b.bilder)) {
+            b.bilder.forEach(merkeBild);
+          } else if (b.typ === 'vergleich') {
+            if (b.a) merkeBild(b.a);
+            if (b.b) merkeBild(b.b);
+          } else if (b.typ === 'bildfolge' && Array.isArray(b.bilder)) {
+            b.bilder.forEach(merkeBild);
+          }
+        });
+      });
+      return ergebnis;
+    }
+
+    function rendereBilderwand(container, eintraege) {
+      const sammlung = sammleBilderAusEintraegen(eintraege);
+      if (sammlung.length === 0) {
+        container.appendChild(erstelleElement('div', 'leerzustand', 'Keine Bilder für diesen Filter vorhanden.'));
+        return;
+      }
+
+      const wand = erstelleElement('div', 'bilderwand');
+      sammlung.forEach((item, idx) => {
+        const karte = erstelleElement('button', 'bilderwand-karte einblenden');
+        karte.type = 'button';
+        karte.style.setProperty('--farbe', item.farbe);
+        karte.style.setProperty('--stagger', `${Math.min(idx, 10) * 35}ms`);
+        karte.appendChild(erstelleBildRahmen(item.bild, { fallbackAlt: item.eintrag.titel }));
+
+        const info = erstelleElement('div', 'bilderwand-info');
+        info.appendChild(
+          erstelleElement('span', 'bilderwand-unterschrift', item.bild.text || item.eintrag.titel)
+        );
+        const quelle = erstelleElement('span', 'bilderwand-quelle');
+        quelle.appendChild(erstelleElement('span', 'bilderwand-punkt'));
+        quelle.appendChild(erstelleElement('span', '', item.eintrag.titel));
+        info.appendChild(quelle);
+
+        karte.appendChild(info);
+        karte.addEventListener('click', () => oeffneDetail(item.eintrag.id, karte));
+        wand.appendChild(karte);
+      });
+
+      container.appendChild(wand);
+    }
+
+    function rendereAktiveAnsicht(sofortAnimieren = false) {
+      const container = document.getElementById('ansicht-flaeche');
+      container.replaceChildren();
+      const eintraege = gefilterteEintraege();
+
+      if (zustand.ansicht === 'bilder') {
+        rendereBilderwand(container, eintraege);
+      } else {
+        rendereGalerie(container, eintraege);
+      }
+
+      aktualisiereIcons(container);
+      beobachteEinblenden(container, sofortAnimieren);
+    }
+
+    function rendereKontaktUndFuss() {
+      const { person = {}, stand = '' } = zustand.daten;
+
+      const kontaktFlaeche = document.getElementById('kontakt-flaeche');
+      kontaktFlaeche.replaceChildren();
+      const karte = erstelleElement('div', 'kontakt-karte');
+
+      const info = erstelleElement('div', 'kontakt-info');
+      const titel = erstelleElement('h2', 'kontakt-titel', 'Kontakt');
+      titel.id = 'kontakt-titel';
+      info.appendChild(titel);
+      if (person.ziel) {
+        info.appendChild(erstelleElement('p', 'kontakt-ziel', person.ziel));
+      }
+      if (person.email) {
+        const mailText = erstelleElement('a', 'kontakt-mail-text', person.email);
+        mailText.href = `mailto:${person.email}`;
+        info.appendChild(mailText);
+      }
+      karte.appendChild(info);
+
+      const aktionen = erstelleElement('div', 'kontakt-aktionen');
+      if (person.email) {
+        const mailBtn = erstelleElement('a', 'knopf knopf--primaer');
+        mailBtn.href = `mailto:${person.email}`;
+        mailBtn.appendChild(erstelleIcon('mail'));
+        mailBtn.appendChild(erstelleElement('span', '', 'E-Mail schreiben'));
+        aktionen.appendChild(mailBtn);
+      }
+      if (person.linkedin && sichereExterneUrl(person.linkedin)) {
+        const liBtn = erstelleElement('a', 'knopf');
+        liBtn.href = sichereExterneUrl(person.linkedin);
+        liBtn.target = '_blank';
+        liBtn.rel = 'noopener noreferrer';
+        liBtn.appendChild(erstelleIcon('linkedin'));
+        liBtn.appendChild(erstelleElement('span', '', 'LinkedIn'));
+        aktionen.appendChild(liBtn);
+      }
+      if (person.pdf) {
+        const pdfBtn = erstelleElement('a', 'knopf');
+        pdfBtn.href = pfad(person.pdf);
+        pdfBtn.target = '_blank';
+        pdfBtn.rel = 'noopener noreferrer';
+        pdfBtn.appendChild(erstelleIcon('file-text'));
+        pdfBtn.appendChild(erstelleElement('span', '', 'Portfolio als PDF'));
+        aktionen.appendChild(pdfBtn);
+      }
+      karte.appendChild(aktionen);
+      kontaktFlaeche.appendChild(karte);
+
+      const fussFlaeche = document.getElementById('fuss-flaeche');
+      fussFlaeche.replaceChildren();
+      const links = erstelleElement('div', 'fuss-links');
+
+      const impressum = erstelleElement('a', 'fuss-link', 'Impressum');
+      impressum.href = pfad('impressum.html');
+      links.appendChild(impressum);
+
+      const datenschutz = erstelleElement('a', 'fuss-link', 'Datenschutz');
+      datenschutz.href = pfad('datenschutz.html');
+      links.appendChild(datenschutz);
+
+      fussFlaeche.appendChild(links);
+
+      const standText = formatiereDatum(stand);
+      if (standText) {
+        fussFlaeche.appendChild(erstelleElement('span', '', `Stand: ${standText}`));
+      }
+    }
+
+    /* =========================================================================
+       DETAILS
+       Detail-Overlay, Bausteine-Rendering, Verlauf (#id), Lightbox & Fokusfalle
+       ========================================================================= */
+    function raeumeDetailAuf() {
+      while (zustand.detailAufraeumen.length > 0) {
+        const fn = zustand.detailAufraeumen.pop();
+        try {
+          fn();
+        } catch (_) {
+          /* ignorieren */
+        }
+      }
+    }
+
+    function pausiereHero3D(pausieren) {
+      const heroViewer = document.getElementById('hero-model-viewer');
+      if (!heroViewer || zustand.bewegungReduziert) return;
+      if (pausieren) heroViewer.removeAttribute('auto-rotate');
+      else heroViewer.setAttribute('auto-rotate', '');
+    }
+
+    function setzeHintergrundGesperrt(el, gesperrt) {
+      if (!el) return;
+      if (gesperrt) {
+        el.setAttribute('aria-hidden', 'true');
+        if ('inert' in el) el.inert = true;
+      } else {
+        el.removeAttribute('aria-hidden');
+        if ('inert' in el) el.inert = false;
+      }
+    }
+
+    function schreibeVerlauf(id, ersetzen) {
+      const zielHash = id ? `#${encodeURIComponent(id)}` : '';
+      const basisUrl = window.location.pathname + window.location.search;
+      try {
+        if (ersetzen) {
+          history.replaceState(id ? { eintragId: id } : null, '', zielHash || basisUrl);
+        } else {
+          history.pushState(id ? { eintragId: id } : null, '', zielHash || basisUrl);
+        }
+      } catch (_) {
+        window.location.hash = zielHash;
+      }
+    }
+
+    function oeffneDetail(id, ausloeserEl = null, opts = {}) {
+      const eintrag = zustand.eintraegeMap.get(id);
+      if (!eintrag) return;
+
+      const warBereitsOffen = zustand.aktivesDetailId !== null;
+      if (!warBereitsOffen) {
+        zustand.detailAusloeser = ausloeserEl || (document.activeElement !== document.body ? document.activeElement : null);
+      }
+
+      raeumeDetailAuf();
+      zustand.aktivesDetailId = id;
+
+      const ebene = document.getElementById('detail-ebene');
+      const kopf = document.getElementById('detail-kopf');
+      const koerper = document.getElementById('detail-koerper');
+
+      kopf.replaceChildren();
+      koerper.replaceChildren();
+
+      const kopfInhalt = erstelleElement('div', 'detail-kopf-inhalt');
+      const badges = erstelleElement('div', 'detail-badges');
+
+      const disziplinIds = Array.isArray(eintrag.disziplinen) ? eintrag.disziplinen : [];
+      disziplinIds.forEach((dId) => {
+        const d = holeDisziplin(dId);
+        const b = erstelleElement('span', 'badge badge--art', d.titel || dId);
+        b.style.setProperty('--farbe', d.farbe || '#475569');
+        badges.appendChild(b);
+      });
+
+      const artText = ART_BEZEICHNUNG[eintrag.art] || eintrag.art;
+      if (artText) {
+        const bArt = erstelleElement('span', 'badge badge--art', artText);
+        bArt.style.setProperty('--farbe', ersteDisziplinFuer(eintrag).farbe);
+        badges.appendChild(bArt);
+      }
+
+      if (eintrag.status === 'laufend') {
+        badges.appendChild(erstelleElement('span', 'badge badge--status', 'läuft'));
+      }
+      kopfInhalt.appendChild(badges);
+
+      const titelEl = erstelleElement('h2', 'detail-titel', eintrag.titel || '');
+      titelEl.id = 'detail-titel';
+      kopfInhalt.appendChild(titelEl);
+
+      if (eintrag.untertitel) {
+        kopfInhalt.appendChild(erstelleElement('p', 'detail-untertitel', eintrag.untertitel));
+      }
+
+      if (eintrag.zeit || eintrag.kontext) {
+        const meta = erstelleElement('div', 'detail-meta-leiste');
+        if (eintrag.zeit) {
+          const item = erstelleElement('span', 'detail-meta-eintrag');
+          item.appendChild(erstelleIcon('calendar'));
+          item.appendChild(erstelleElement('span', '', eintrag.zeit));
+          meta.appendChild(item);
+        }
+        if (eintrag.kontext) {
+          const item = erstelleElement('span', 'detail-meta-eintrag');
+          item.appendChild(erstelleIcon('briefcase'));
+          item.appendChild(erstelleElement('span', '', eintrag.kontext));
+          meta.appendChild(item);
+        }
+        kopfInhalt.appendChild(meta);
+      }
+
+      const werkzeuge = Array.isArray(eintrag.werkzeuge) ? eintrag.werkzeuge.filter(Boolean) : [];
+      if (werkzeuge.length > 0) {
+        const wz = erstelleElement('div', 'detail-werkzeuge');
+        werkzeuge.forEach((w) => wz.appendChild(erstelleElement('span', 'chip', w)));
+        kopfInhalt.appendChild(wz);
+      }
+
+      kopf.appendChild(kopfInhalt);
+
+      const schliessenBtn = erstelleElement('button', 'schliessen-knopf');
+      schliessenBtn.type = 'button';
+      schliessenBtn.id = 'detail-schliessen';
+      schliessenBtn.setAttribute('aria-label', 'Detailansicht schließen');
+      schliessenBtn.appendChild(erstelleIcon('x'));
+      schliessenBtn.addEventListener('click', () => schliesseDetail({ ausBenutzer: true }));
+      kopf.appendChild(schliessenBtn);
+
+      // Bausteine in definierter Reihenfolge über das Register rendern
+      const bloecke = Array.isArray(eintrag.bloecke) ? eintrag.bloecke : [];
+      const kontext = { eintrag, aufraeumen: zustand.detailAufraeumen };
+      bloecke.forEach((block) => {
+        if (!block || typeof block.typ !== 'string') return;
+        const renderer = BAUSTEINE[block.typ];
+        if (typeof renderer !== 'function') return;
+        const knoten = renderer(block, kontext);
+        if (knoten) koerper.appendChild(knoten);
+      });
+
+      aktualisiereIcons(ebene);
+
+      ebene.hidden = false;
+      setzeHintergrundGesperrt(document.getElementById('app-rahmen'), true);
+      setzeHintergrundGesperrt(document.getElementById('theme-schalter'), true);
+      document.body.classList.add('scroll-gesperrt');
+      pausiereHero3D(true);
+      koerper.scrollTop = 0;
+
+      // URL-Hash aktualisieren
+      const zielHash = `#${encodeURIComponent(id)}`;
+      if (!opts.ausVerlauf) {
+        if (window.location.hash !== zielHash) {
+          if (opts.ersetzen) {
+            schreibeVerlauf(id, true);
+          } else {
+            schreibeVerlauf(id, false);
+            zustand.detailVerlaufTiefe += 1;
+          }
+        }
+      }
+
+      window.requestAnimationFrame(() => {
+        ebene.classList.add('ist-offen');
+        schliessenBtn.focus({ preventScroll: true });
+      });
+    }
+
+    function schliesseDetail(opts = {}) {
+      if (zustand.aktivesDetailId === null) return;
+      const geschlosseneId = zustand.aktivesDetailId;
+      if (zustand.lightboxBilder.length > 0) {
+        schliesseLightbox();
+      }
+
+      const ebene = document.getElementById('detail-ebene');
+      raeumeDetailAuf();
+      zustand.aktivesDetailId = null;
+      ebene.classList.remove('ist-offen');
+      setzeHintergrundGesperrt(document.getElementById('app-rahmen'), false);
+      setzeHintergrundGesperrt(document.getElementById('theme-schalter'), false);
+      document.body.classList.remove('scroll-gesperrt');
+      pausiereHero3D(false);
+
+      const verstecken = () => {
+        if (zustand.aktivesDetailId === null) {
+          ebene.hidden = true;
+        }
+      };
+
+      if (zustand.bewegungReduziert) {
+        verstecken();
+      } else {
+        window.setTimeout(verstecken, 260);
+      }
+
+      if (opts.ausBenutzer) {
+        const tiefe = zustand.detailVerlaufTiefe;
+        const warEinstieg = zustand.hatEinstiegHash;
+        zustand.detailVerlaufTiefe = 0;
+        zustand.hatEinstiegHash = false;
+        if (!warEinstieg && tiefe > 0) {
+          history.go(-tiefe);
+        } else if (window.location.hash) {
+          schreibeVerlauf('', true);
+        }
+      } else {
+        zustand.detailVerlaufTiefe = 0;
+        zustand.hatEinstiegHash = false;
+      }
+
+      let zielFokus = zustand.detailAusloeser;
+      if (!zielFokus || !document.contains(zielFokus)) {
+        zielFokus =
+          document.querySelector(`[data-eintrag-id="${CSS.escape(geschlosseneId)}"]`) ||
+          document.getElementById('kopf-marke');
+      }
+      if (zielFokus && typeof zielFokus.focus === 'function') {
+        zielFokus.focus({ preventScroll: true });
+      }
+      zustand.detailAusloeser = null;
+    }
+
+    /* --- Lightbox --- */
+    function aktualisiereLightboxAnsicht() {
+      const bilder = zustand.lightboxBilder;
+      if (bilder.length === 0) return;
+
+      const eintrag = bilder[zustand.lightboxIndex];
+      const buehne = document.getElementById('lightbox-buehne');
+      const img = document.getElementById('lightbox-bild');
+      const ersatz = document.getElementById('lightbox-ersatz');
+      const zaehler = document.getElementById('lightbox-zaehler');
+      const unterschrift = document.getElementById('lightbox-unterschrift');
+      const zoomBtn = document.getElementById('lightbox-zoom');
+      const zurueckBtn = document.getElementById('lightbox-zurueck');
+      const vorBtn = document.getElementById('lightbox-vor');
+
+      buehne.classList.remove('ist-fehler');
+      zustand.lightboxGezoomt = false;
+      img.classList.remove('ist-gezoomt');
+      zoomBtn.textContent = '100 %';
+      zoomBtn.setAttribute('aria-pressed', 'false');
+      zoomBtn.disabled = false;
+
+      const quelle = pfad(eintrag.src);
+      const text = eintrag.text || '';
+      ersatz.textContent = text || 'Abbildung nicht verfügbar';
+      unterschrift.textContent = text;
+      zaehler.textContent = `${zustand.lightboxIndex + 1} / ${bilder.length}`;
+
+      if (!quelle) {
+        buehne.classList.add('ist-fehler');
+        zoomBtn.disabled = true;
+      } else {
+        img.alt = text;
+        img.src = quelle;
+      }
+
+      const mehrere = bilder.length > 1;
+      zurueckBtn.disabled = !mehrere;
+      vorBtn.disabled = !mehrere;
+    }
+
+    function oeffneLightbox(bilder, startIndex, ausloeserEl) {
+      if (!Array.isArray(bilder) || bilder.length === 0) return;
+      zustand.lightboxBilder = bilder;
+      zustand.lightboxIndex = startIndex;
+      zustand.lightboxAusloeser = ausloeserEl || document.activeElement;
+
+      const box = document.getElementById('lightbox');
+      box.hidden = false;
+      setzeHintergrundGesperrt(document.getElementById('detail-ebene'), true);
+      aktualisiereLightboxAnsicht();
+
+      window.requestAnimationFrame(() => {
+        box.classList.add('ist-offen');
+        document.getElementById('lightbox-schliessen').focus({ preventScroll: true });
+      });
+    }
+
+    function schliesseLightbox() {
+      if (zustand.lightboxBilder.length === 0) return;
+      const box = document.getElementById('lightbox');
+      box.classList.remove('ist-offen');
+      setzeHintergrundGesperrt(document.getElementById('detail-ebene'), false);
+      zustand.lightboxBilder = [];
+      zustand.lightboxGezoomt = false;
+
+      const verstecken = () => {
+        if (zustand.lightboxBilder.length === 0) box.hidden = true;
+      };
+      if (zustand.bewegungReduziert) verstecken();
+      else window.setTimeout(verstecken, 180);
+
+      if (zustand.lightboxAusloeser && typeof zustand.lightboxAusloeser.focus === 'function') {
+        zustand.lightboxAusloeser.focus({ preventScroll: true });
+      }
+      zustand.lightboxAusloeser = null;
+    }
+
+    function schalteLightboxZoom(zielWert) {
+      const buehne = document.getElementById('lightbox-buehne');
+      if (buehne.classList.contains('ist-fehler')) return;
+      const img = document.getElementById('lightbox-bild');
+      const zoomBtn = document.getElementById('lightbox-zoom');
+      zustand.lightboxGezoomt = typeof zielWert === 'boolean' ? zielWert : !zustand.lightboxGezoomt;
+      img.classList.toggle('ist-gezoomt', zustand.lightboxGezoomt);
+      zoomBtn.textContent = zustand.lightboxGezoomt ? '200 %' : '100 %';
+      zoomBtn.setAttribute('aria-pressed', String(zustand.lightboxGezoomt));
+    }
+
+    function wechsleLightboxBild(delta) {
+      const anzahl = zustand.lightboxBilder.length;
+      if (anzahl <= 1) return;
+      zustand.lightboxIndex = (zustand.lightboxIndex + delta + anzahl) % anzahl;
+      aktualisiereLightboxAnsicht();
+    }
+
+    /* =========================================================================
+       INTERAKTION
+       Themes, Scroll-Animationen, Zähler, Tastatur, Fokusfalle, URL-Routing
+       ========================================================================= */
+    function setzeTheme(themeName) {
+      const gueltig = themeName === 'papier' ? 'papier' : 'studio';
+      document.documentElement.setAttribute('data-theme', gueltig);
+      const schalter = document.getElementById('theme-schalter');
+      schalter.querySelectorAll('.theme-knopf').forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.themeZiel === gueltig));
+      });
+    }
+
+    function initialisiereThemes() {
+      const einstellungen = zustand.daten.einstellungen || {};
+      const startTheme = einstellungen.theme === 'papier' ? 'papier' : 'studio';
+      const schalter = document.getElementById('theme-schalter');
+      schalter.replaceChildren();
+
+      if (einstellungen.theme_wahl) {
+        [
+          { id: 'studio', label: 'Studio', icon: 'moon' },
+          { id: 'papier', label: 'Papier', icon: 'sun' }
+        ].forEach((t) => {
+          const btn = erstelleElement('button', 'theme-knopf');
+          btn.type = 'button';
+          btn.dataset.themeZiel = t.id;
+          btn.appendChild(erstelleIcon(t.icon));
+          btn.appendChild(erstelleElement('span', '', t.label));
+          btn.addEventListener('click', () => setzeTheme(t.id));
+          schalter.appendChild(btn);
+        });
+        schalter.hidden = false;
+        aktualisiereIcons(schalter);
+      } else {
+        schalter.hidden = true;
+      }
+
+      setzeTheme(startTheme);
+    }
+
+    function starteZaehlerBeobachter(container) {
+      if (zustand.bewegungReduziert) return;
+      const zahlen = Array.from(container.querySelectorAll('[data-zielwert]'));
+      if (zahlen.length === 0) return;
+
+      const animiere = (el) => {
+        if (el.dataset.animiert === '1') return;
+        el.dataset.animiert = '1';
+        const ziel = Number(el.dataset.zielwert) || 0;
+        const dauer = 780;
+        const start = performance.now();
+
+        const schritt = (jetzt) => {
+          const t = Math.min(1, (jetzt - start) / dauer);
+          const kurve = 1 - Math.pow(1 - t, 3);
+          el.textContent = String(Math.round(ziel * kurve));
+          if (t < 1) window.requestAnimationFrame(schritt);
+          else el.textContent = String(ziel);
+        };
+        window.requestAnimationFrame(schritt);
+      };
+
+      if (!('IntersectionObserver' in window)) {
+        zahlen.forEach(animiere);
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              animiere(entry.target);
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+      zahlen.forEach((z) => observer.observe(z));
+    }
+
+    function beobachteEinblenden(container, sofort = false) {
+      const elemente = Array.from(container.querySelectorAll('.einblenden'));
+      if (zustand.scrollObserver) {
+        zustand.scrollObserver.disconnect();
+        zustand.scrollObserver = null;
+      }
+
+      if (zustand.bewegungReduziert || !('IntersectionObserver' in window)) {
+        elemente.forEach((el) => el.classList.add('ist-sichtbar'));
+        return;
+      }
+
+      if (sofort) {
+        window.requestAnimationFrame(() => {
+          elemente.forEach((el) => el.classList.add('ist-sichtbar'));
+        });
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('ist-sichtbar');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.01, rootMargin: '0px 0px 80px 0px' }
+      );
+
+      elemente.forEach((el) => observer.observe(el));
+      zustand.scrollObserver = observer;
+    }
+
+    function holeFokussierbareElemente(behaelter) {
+      const selektor = [
+        'a[href]',
+        'button:not([disabled])',
+        'input:not([disabled])',
+        'select:not([disabled])',
+        'textarea:not([disabled])',
+        'video[controls]',
+        'model-viewer',
+        '[tabindex]:not([tabindex="-1"])'
+      ].join(',');
+
+      return Array.from(behaelter.querySelectorAll(selektor)).filter((el) => {
+        if (el.hidden) return false;
+        const stil = window.getComputedStyle(el);
+        return stil.display !== 'none' && stil.visibility !== 'hidden';
+      });
+    }
+
+    function halteFokusIn(behaelter, ereignis) {
+      const liste = holeFokussierbareElemente(behaelter);
+      if (liste.length === 0) return;
+      const erstes = liste[0];
+      const letztes = liste[liste.length - 1];
+
+      if (ereignis.shiftKey) {
+        if (document.activeElement === erstes || !behaelter.contains(document.activeElement)) {
+          ereignis.preventDefault();
+          letztes.focus();
+        }
+      } else if (document.activeElement === letztes || !behaelter.contains(document.activeElement)) {
+        ereignis.preventDefault();
+        erstes.focus();
+      }
+    }
+
+    function leseIdAusHash() {
+      const roh = window.location.hash.replace(/^#/, '');
+      if (!roh) return '';
+      try {
+        return decodeURIComponent(roh);
+      } catch (_) {
+        return roh;
+      }
+    }
+
+    function synchronisiereMitHash(beimStart = false) {
+      const id = leseIdAusHash();
+      if (id && zustand.eintraegeMap.has(id)) {
+        if (zustand.aktivesDetailId !== id) {
+          if (beimStart) {
+            zustand.hatEinstiegHash = true;
+          } else if (zustand.detailVerlaufTiefe > 0) {
+            zustand.detailVerlaufTiefe = Math.max(0, zustand.detailVerlaufTiefe - 1);
+          }
+          oeffneDetail(id, null, { ausVerlauf: true, ersetzen: beimStart });
+        }
+      } else if (zustand.aktivesDetailId !== null) {
+        schliesseDetail({ ausBenutzer: false });
+      }
+    }
+
+    function bindeGlobaleEreignisse() {
+      // Detail-Hintergrund schließt Detail
+      document.getElementById('detail-hintergrund').addEventListener('click', () => {
+        schliesseDetail({ ausBenutzer: true });
+      });
+
+      // Lightbox-Bedienelemente
+      const lbSchliessen = document.getElementById('lightbox-schliessen');
+      const lbZurueck = document.getElementById('lightbox-zurueck');
+      const lbVor = document.getElementById('lightbox-vor');
+      const lbZoom = document.getElementById('lightbox-zoom');
+      const lbBild = document.getElementById('lightbox-bild');
+      const lbBuehne = document.getElementById('lightbox-buehne');
+
+      lbSchliessen.appendChild(erstelleIcon('x'));
+      lbZurueck.appendChild(erstelleIcon('chevron-left'));
+      lbVor.appendChild(erstelleIcon('chevron-right'));
+
+      lbSchliessen.addEventListener('click', schliesseLightbox);
+      lbZurueck.addEventListener('click', () => wechsleLightboxBild(-1));
+      lbVor.addEventListener('click', () => wechsleLightboxBild(1));
+      lbZoom.addEventListener('click', () => schalteLightboxZoom());
+      lbBild.addEventListener('click', () => schalteLightboxZoom());
+      lbBild.addEventListener('error', () => {
+        lbBuehne.classList.add('ist-fehler');
+        lbZoom.disabled = true;
+      });
+      lbBuehne.addEventListener('click', (e) => {
+        if (e.target === lbBuehne) schliesseLightbox();
+      });
+
+      // Tastatursteuerung global (Escape, Pfeile & Zoom in Lightbox, Fokusfalle)
+      document.addEventListener('keydown', (e) => {
+        const lightboxOffen = zustand.lightboxBilder.length > 0;
+        const detailOffen = zustand.aktivesDetailId !== null;
+
+        if (e.key === 'Escape') {
+          if (lightboxOffen) {
+            e.preventDefault();
+            schliesseLightbox();
+          } else if (detailOffen) {
+            e.preventDefault();
+            schliesseDetail({ ausBenutzer: true });
+          }
+          return;
+        }
+
+        if (lightboxOffen) {
+          if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            wechsleLightboxBild(-1);
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            wechsleLightboxBild(1);
+          } else if (e.key === '+' || e.key === '=') {
+            e.preventDefault();
+            schalteLightboxZoom(true);
+          } else if (e.key === '-' || e.key === '0') {
+            e.preventDefault();
+            schalteLightboxZoom(false);
+          } else if (e.key === 'Tab') {
+            halteFokusIn(document.getElementById('lightbox'), e);
+          }
+          return;
+        }
+
+        if (detailOffen && e.key === 'Tab') {
+          halteFokusIn(document.getElementById('detail-panel'), e);
+        }
+      });
+
+      // Zurück-Taste & Hash-Änderungen
+      window.addEventListener('popstate', () => synchronisiereMitHash(false));
+      window.addEventListener('hashchange', () => synchronisiereMitHash(false));
+
+      // System-Einstellung „Bewegung reduzieren“ live übernehmen
+      const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (typeof motionQuery.addEventListener === 'function') {
+        motionQuery.addEventListener('change', (e) => {
+          zustand.bewegungReduziert = e.matches;
+          pausiereHero3D(e.matches || zustand.aktivesDetailId !== null);
+        });
+      }
+    }
+
+    async function start() {
+      bindeGlobaleEreignisse();
+      const daten = await ladeDaten();
+      indiziereDaten(daten);
+      initialisiereThemes();
+      rendereKopfUndBuehne();
+      rendereSteuerleiste();
+      rendereAktiveAnsicht(false);
+      rendereKontaktUndFuss();
+      aktualisiereIcons(document);
+      synchronisiereMitHash(true);
+    }
+
+    document.addEventListener('DOMContentLoaded', start);
+  </script>
+</body>
+</html>

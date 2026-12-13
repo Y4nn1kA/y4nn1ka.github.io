@@ -1,0 +1,1734 @@
+{
+ "schema": 2,
+ "stand": "2026-12-13",
+ "einstellungen": {
+  "theme": "studio",
+  "theme_wahl": true
+ },
+ "person": {
+  "name": "Yannik Arnhold",
+  "zeile": "Technischer Produktdesigner (IHK) · Maschinenbau (B.Eng.), Hochschule Esslingen",
+  "ziel": "Konstruktion und Simulation · Raum Stuttgart",
+  "profil": "Ich bin Technischer Produktdesigner (IHK) und studiere Maschinenbau an der Hochschule Esslingen. Ich konstruiere in Creo vom Skelettmodell bis zur Freiformfläche. In der FEM prüfe ich Ergebnisse gegen Handrechnung und Modellvarianten.",
+  "email": "yannik.arnhold@gmx.de",
+  "linkedin": "https://www.linkedin.com/in/yannik-arnhold-0203b2234",
+  "pdf": "Portfolio_Yannik_Arnhold.pdf"
+ },
+ "werkzeuge": [
+  {
+   "name": "Creo Parametric",
+   "stufe": "sicher"
+  },
+  {
+   "name": "SolidWorks",
+   "stufe": "sicher"
+  },
+  {
+   "name": "ANSYS Workbench",
+   "stufe": "Studium"
+  },
+  {
+   "name": "Siemens NX",
+   "stufe": "Grundlagen"
+  },
+  {
+   "name": "MATLAB",
+   "stufe": "Grundlagen"
+  },
+  {
+   "name": "Excel und PowerPoint",
+   "stufe": "sehr gut"
+  }
+ ],
+ "disziplinen": [
+  {
+   "id": "cad",
+   "titel": "Konstruktion",
+   "werkzeug": "Creo Parametric",
+   "farbe": "#1F3A5F"
+  },
+  {
+   "id": "fem",
+   "titel": "Simulation",
+   "werkzeug": "ANSYS Workbench",
+   "farbe": "#0E7C7B"
+  }
+ ],
+ "eintraege": [
+  {
+   "id": "2026-fotobox",
+   "art": "projekt",
+   "titel": "Fotobox",
+   "untertitel": "Modular aus dem 3D-Drucker, Montage ohne Werkzeug",
+   "disziplinen": [
+    "cad"
+   ],
+   "stichworte": [
+    "Modulbauweise",
+    "3D-Druck",
+    "Montage ohne Werkzeug",
+    "8 Stellungen"
+   ],
+   "gewicht": 3,
+   "status": "fertig",
+   "bild": {
+    "src": "bilder/2026-fotobox/neukonstruktion.jpg",
+    "text": "Baugruppe in Creo"
+   },
+   "zeit": "11/2026",
+   "kontext": "Eigenes Projekt im Tutorium · Eigenes Projekt",
+   "werkzeuge": [
+    "Creo Parametric",
+    "3D-Druck"
+   ],
+   "bloecke": [
+    {
+     "typ": "3d",
+     "text": "Fotobox zum Drehen",
+     "src": "modelle/fotobox.glb",
+     "hinweise": [
+      {
+       "text": "Halter mit Achtkantfuß, 8 Stellungen",
+       "position": "0.142m 0.05m -0.115m",
+       "normale": "0m 1m 0m"
+      },
+      {
+       "text": "Pfosten steckt im Deckrahmen",
+       "position": "0.29m 0.37m -0.229m",
+       "normale": "0m 1m 0m"
+      },
+      {
+       "text": "Blechwand eingeschoben",
+       "position": "0.05m 0.25m 0.002m",
+       "normale": "0m 0m -1m"
+      }
+     ]
+    },
+    {
+     "typ": "fakten",
+     "eintraege": [
+      {
+       "name": "Grundplatte",
+       "wert": "288 × 244 × 14 mm"
+      },
+      {
+       "name": "Halter",
+       "wert": "Achtkant SW 40, 0,2 mm Spiel je Seite, 8 Stellungen à 45°"
+      }
+     ]
+    },
+    {
+     "typ": "text",
+     "titel": "Aufgabe",
+     "text": "Eine Fotobox für Produktfotos schwerer HSK63-Werkzeughalter bauen. Sie soll modular aufgebaut sein, die Teile kommen aus dem 3D-Drucker und werden ohne Werkzeug montiert."
+    },
+    {
+     "typ": "text",
+     "titel": "Vorgehen",
+     "text": "Rahmen aus Bodenrahmen, Eck- und Frontpfosten und Deckrahmen, die Wände aus Blech werden eingeschoben. Der Halter sitzt mit einem Achtkantfuß in der Grundplatte und lässt sich in acht Stellungen drehen."
+    },
+    {
+     "typ": "text",
+     "titel": "Mein Beitrag",
+     "text": "Eigenes Projekt von der Idee bis zum Druck, selbst in Creo konstruiert."
+    },
+    {
+     "typ": "bilder",
+     "bilder": [
+      {
+       "src": "bilder/2026-fotobox/neukonstruktion.jpg",
+       "text": "Baugruppe in Creo"
+      },
+      {
+       "src": "bilder/2026-fotobox/neukonstruktion-explosion.jpg",
+       "text": "Module als Explosion"
+      }
+     ]
+    },
+    {
+     "typ": "verweise",
+     "ziele": [
+      "cad-baugruppen",
+      "cad-additiv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-greifer",
+   "art": "projekt",
+   "titel": "Greifer mit Skelettmodell",
+   "untertitel": "Ein Skelettmodell steuert 14 Teile",
+   "disziplinen": [
+    "cad"
+   ],
+   "stichworte": [
+    "Skelettmodell",
+    "Winkelsteuerung",
+    "14 Teile",
+    "Unterbaugruppen"
+   ],
+   "gewicht": 2,
+   "status": "fertig",
+   "bild": {
+    "src": "bilder/2026-greifer/greifer.jpg",
+    "text": "Baugruppe"
+   },
+   "zeit": "SS 2026",
+   "kontext": "Design and Simulation, CAD-Übung 2 · Einzelarbeit",
+   "werkzeuge": [
+    "Creo Parametric"
+   ],
+   "bloecke": [
+    {
+     "typ": "vergleich",
+     "text": "Nur ein Maß im Skelett geändert, alle Teile folgen",
+     "a": {
+      "src": "bilder/2026-greifer/winkel-180.jpg",
+      "text": "180°"
+     },
+     "b": {
+      "src": "bilder/2026-greifer/winkel-110.jpg",
+      "text": "110°"
+     }
+    },
+    {
+     "typ": "fakten",
+     "eintraege": [
+      {
+       "name": "Umfang",
+       "wert": "14 Teile und Skelett, 2 Unterbaugruppen"
+      },
+      {
+       "name": "Steuernder Winkel",
+       "wert": "110° bis 180°"
+      },
+      {
+       "name": "Feder",
+       "wert": "d 0,9 mm, Dm 14 mm, L0 29 mm"
+      }
+     ]
+    },
+    {
+     "typ": "text",
+     "titel": "Aufgabe",
+     "text": "Einen Federgreifer so aufbauen, dass sich eine Änderung im Skelett auf alle Bauteile überträgt."
+    },
+    {
+     "typ": "text",
+     "titel": "Vorgehen",
+     "text": "Zentrales Skelettmodell mit dem steuernden Öffnungswinkel. Bauteile und die zwei Unterbaugruppen Gehäuse und Greifarme referenzieren nur das Skelett. Feder als Spiralzug mit angelegten Enden."
+    },
+    {
+     "typ": "text",
+     "titel": "Ergebnis",
+     "text": "Öffnungswinkel über das Skelett zwischen 110° und 180° verstellbar."
+    },
+    {
+     "typ": "text",
+     "titel": "Mein Beitrag",
+     "text": "Einzelarbeit, Modell vollständig selbst aufgebaut."
+    },
+    {
+     "typ": "bilder",
+     "bilder": [
+      {
+       "src": "bilder/2026-greifer/greifer.jpg",
+       "text": "Baugruppe"
+      },
+      {
+       "src": "bilder/2026-greifer/skelett.jpg",
+       "text": "Skelettmodell: Bezugsachsen und Kurven steuern alle Teile"
+      },
+      {
+       "src": "bilder/2026-greifer/winkel-110.jpg",
+       "text": "Öffnungswinkel 110°"
+      },
+      {
+       "src": "bilder/2026-greifer/winkel-180.jpg",
+       "text": "Öffnungswinkel 180°"
+      }
+     ]
+    },
+    {
+     "typ": "verweise",
+     "ziele": [
+      "cad-baugruppen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-torxgetriebe",
+   "art": "projekt",
+   "titel": "Torxgetriebe",
+   "untertitel": "Gegenrad aus der Bewegung erzeugt",
+   "disziplinen": [
+    "cad"
+   ],
+   "stichworte": [
+    "Kurvenscheibensynthese",
+    "Servomotoren",
+    "Kollisionsprüfung",
+    "i = 1"
+   ],
+   "gewicht": 2,
+   "status": "fertig",
+   "bild": {
+    "src": "bilder/2026-torxgetriebe/torxgetriebe.jpg",
+    "text": "Torxrad mit Gegenrad"
+   },
+   "zeit": "SS 2026",
+   "kontext": "Design and Simulation, CAD-Übung 3 · Einzelarbeit",
+   "werkzeuge": [
+    "Creo Parametric",
+    "Creo Mechanismus"
+   ],
+   "bloecke": [
+    {
+     "typ": "video",
+     "text": "Torxrad und Gegenrad in Bewegung, i = 1",
+     "src": "modelle/torxgetriebe.mp4",
+     "poster": "modelle/torxgetriebe-poster.jpg",
+     "schleife": true
+    },
+    {
+     "typ": "fakten",
+     "eintraege": [
+      {
+       "name": "Profil",
+       "wert": "Torx, A = 224 mm"
+      },
+      {
+       "name": "Achsabstand",
+       "wert": "200 mm"
+      },
+      {
+       "name": "Übersetzung",
+       "wert": "i = 1"
+      }
+     ]
+    },
+    {
+     "typ": "text",
+     "titel": "Aufgabe",
+     "text": "Zu einem 40-fach vergrößerten Torx-Profil das passende Gegenrad erzeugen und das Getriebe beweglich abgeben."
+    },
+    {
+     "typ": "text",
+     "titel": "Vorgehen",
+     "text": "Gegenrad per Kurvenscheibensynthese aus der Bewegung abgeleitet. Baugruppe mit Gelenken und zwei Servomotoren, Bewegungsanalyse und Kollisionsprüfung. In derselben Übung neun weitere bewegliche Baugruppen, etwa Scheibenwischer und Taumelscheibenpumpe."
+    },
+    {
+     "typ": "text",
+     "titel": "Mein Beitrag",
+     "text": "Einzelarbeit."
+    },
+    {
+     "typ": "bilder",
+     "bilder": [
+      {
+       "src": "bilder/2026-torxgetriebe/torxgetriebe.jpg",
+       "text": "Torxrad mit Gegenrad"
+      }
+     ]
+    },
+    {
+     "typ": "verweise",
+     "ziele": [
+      "cad-mechanismen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-rasierer",
+   "art": "projekt",
+   "titel": "Rasierer",
+   "untertitel": "Gehäuse aus Freiformflächen",
+   "disziplinen": [
+    "cad"
+   ],
+   "stichworte": [
+    "Freiformflächen",
+    "Style-Tool",
+    "Master-Modell",
+    "RAL-Renderings"
+   ],
+   "gewicht": 2,
+   "status": "fertig",
+   "bild": {
+    "src": "bilder/2026-rasierer/rendering-vorne.jpg",
+    "text": "Rendering vorne"
+   },
+   "zeit": "WS 2026/27",
+   "kontext": "Advanced Design and Simulation, CAD3 Thema 1 · Einzelarbeit",
+   "werkzeuge": [
+    "Creo Parametric",
+    "Creo Style",
+    "Creo Render"
+   ],
+   "bloecke": [
+    {
+     "typ": "fakten",
+     "eintraege": [
+      {
+       "name": "Baugruppe",
+       "wert": "Gehäuse oben und unten, Kopf, Trimmer, Motor, Platine"
+      },
+      {
+       "name": "Methode",
+       "wert": "Master-Modell, Teile abgeleitet"
+      },
+      {
+       "name": "Abgabe",
+       "wert": "10/2026"
+      }
+     ]
+    },
+    {
+     "typ": "text",
+     "titel": "Aufgabe",
+     "text": "Das Gehäuse eines elektrischen Rasierers mit Freiformflächen modellieren und rendern."
+    },
+    {
+     "typ": "text",
+     "titel": "Vorgehen",
+     "text": "Grundkörper mit dem Style Tool, Designrippen, Vertiefungsflächen und Scherkopfabdeckung. Aufteilung in Ober- und Unterschale über ein Master-Modell mit Skelett. Renderings in RAL-Farben."
+    },
+    {
+     "typ": "text",
+     "titel": "Mein Beitrag",
+     "text": "Einzelarbeit."
+    },
+    {
+     "typ": "bilder",
+     "bilder": [
+      {
+       "src": "bilder/2026-rasierer/rendering-vorne.jpg",
+       "text": "Rendering vorne"
+      },
+      {
+       "src": "bilder/2026-rasierer/rendering-hinten.jpg",
+       "text": "Rendering hinten"
+      },
+      {
+       "src": "bilder/2026-rasierer/rasierer-explosion.jpg",
+       "text": "Explosion"
+      }
+     ]
+    },
+    {
+     "typ": "verweise",
+     "ziele": [
+      "cad-design"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-fem-methodik",
+   "art": "projekt",
+   "titel": "FEM-Methodik in ANSYS",
+   "untertitel": "Ergebnisse gegen Handrechnung und Varianten prüfen",
+   "disziplinen": [
+    "fem"
+   ],
+   "stichworte": [
+    "Konvergenz",
+    "Handrechnung",
+    "Symmetrie",
+    "4 Lastvarianten"
+   ],
+   "gewicht": 2,
+   "status": "fertig",
+   "bild": {
+    "src": "bilder/2026-fem-methodik/rolle-gesamtmodell.jpg",
+    "text": "Schwerlastrolle Gesamtmodell"
+   },
+   "zeit": "SS 2026",
+   "kontext": "Design and Simulation, FEM-Übungen 1 bis 4 · Teamarbeit zu zweit",
+   "werkzeuge": [
+    "ANSYS Workbench"
+   ],
+   "bloecke": [
+    {
+     "typ": "vergleich",
+     "text": "Gleiche Verformung an der Referenzstelle, 57 % weniger Elemente",
+     "a": {
+      "src": "bilder/2026-fem-methodik/rolle-gesamtmodell.jpg",
+      "text": "Gesamtmodell"
+     },
+     "b": {
+      "src": "bilder/2026-fem-methodik/rolle-symmetriemodell.jpg",
+      "text": "Vereinfachtes Symmetriemodell"
+     }
+    },
+    {
+     "typ": "fakten",
+     "eintraege": [
+      {
+       "name": "Biegebalken",
+       "wert": "Hand 14,84 mm, FEM 14,896 mm"
+      },
+      {
+       "name": "Rolle Elemente",
+       "wert": "237 477 auf 101 121"
+      },
+      {
+       "name": "Rolle Rechenzeit",
+       "wert": "22,2 s auf 17,8 s"
+      },
+      {
+       "name": "Bolzen max. Spannung",
+       "wert": "31,7 bis 83,5 MPa je Variante"
+      }
+     ]
+    },
+    {
+     "typ": "text",
+     "titel": "Aufgabe",
+     "text": "Lineare Statik an Bauteilen sauber aufsetzen und jedes Ergebnis gegen eine Handrechnung oder eine zweite Modellvariante absichern."
+    },
+    {
+     "typ": "text",
+     "titel": "Vorgehen",
+     "text": "Biegebalken IPE 100 als Balken-, Schalen- und Volumenmodell gegen die Handrechnung. Spannung unter Punktlast als Singularität erkannt, Last verteilt eingeleitet. Schwerlastrolle als Gesamt-, Symmetrie- und vereinfachtes Symmetriemodell verglichen. Bei der Bolzenverbindung vier Arten der Lasteinleitung gerechnet und die Bolzenlast begründet gewählt."
+    },
+    {
+     "typ": "text",
+     "titel": "Ergebnis",
+     "text": "Das vereinfachte Modell der Rolle braucht 57 % weniger Elemente, die Verformung am Referenzpunkt bleibt bei 0,0195 mm."
+    },
+    {
+     "typ": "text",
+     "titel": "Mein Beitrag",
+     "text": "Teamarbeit zu zweit, gemeinsamer Bericht."
+    },
+    {
+     "typ": "bilder",
+     "bilder": [
+      {
+       "src": "bilder/2026-fem-methodik/rolle-gesamtmodell.jpg",
+       "text": "Schwerlastrolle Gesamtmodell"
+      },
+      {
+       "src": "bilder/2026-fem-methodik/rolle-symmetriemodell.jpg",
+       "text": "Vereinfachtes Symmetriemodell"
+      },
+      {
+       "src": "bilder/2026-fem-methodik/bolzen-variante-1.jpg",
+       "text": "Bolzen Variante 1"
+      },
+      {
+       "src": "bilder/2026-fem-methodik/bolzen-variante-2.jpg",
+       "text": "Bolzen Variante 2 (gewählt)"
+      }
+     ]
+    },
+    {
+     "typ": "verweise",
+     "ziele": [
+      "fem-modell",
+      "fem-netz",
+      "fem-randbedingungen",
+      "fem-pruefen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-portalfraesmaschine",
+   "art": "projekt",
+   "titel": "Portalfräsmaschine",
+   "untertitel": "Erste Eigenform liegt im Betriebsband",
+   "disziplinen": [
+    "fem"
+   ],
+   "stichworte": [
+    "Modalanalyse",
+    "Frequenzgang",
+    "50,5 Hz",
+    "V = 10,6"
+   ],
+   "gewicht": 2,
+   "status": "fertig",
+   "bild": {
+    "src": "bilder/2026-portalfraesmaschine/statik-verformung.jpg",
+    "text": "Statische Verformung"
+   },
+   "zeit": "WS 2026/27",
+   "kontext": "Advanced Design and Simulation, CAE2 Übung 3 · Einzelarbeit",
+   "werkzeuge": [
+    "ANSYS Workbench"
+   ],
+   "bloecke": [
+    {
+     "typ": "fakten",
+     "eintraege": [
+      {
+       "name": "Mode 1",
+       "wert": "50,5 Hz, kippt in z"
+      },
+      {
+       "name": "Statisch z",
+       "wert": "1,186 mm bei 1000 N"
+      },
+      {
+       "name": "Dynamisch z",
+       "wert": "12,56 mm bei 50,25 Hz"
+      },
+      {
+       "name": "Überhöhung",
+       "wert": "V = 10,6"
+      }
+     ]
+    },
+    {
+     "typ": "text",
+     "titel": "Aufgabe",
+     "text": "Prüfen, wie der Fräskopf auf eine periodische Kraft im Betriebsband 40 bis 55 Hz reagiert und welche Richtung kritisch ist."
+    },
+    {
+     "typ": "text",
+     "titel": "Vorgehen",
+     "text": "Statik bei 1000 N in x und z, Modalanalyse bis 200 Hz, harmonische Analyse mit modaler Superposition aus 20 Moden und 2 % Dämpfung. Netz mit 10 mm, SOLID186, Werkstoff S355."
+    },
+    {
+     "typ": "text",
+     "titel": "Ergebnis",
+     "text": "Die erste Eigenform liegt mitten im Betriebsband. Empfehlung: Betrieb nahe 50,5 Hz meiden und eine Abstützung in z als Variante prüfen."
+    },
+    {
+     "typ": "text",
+     "titel": "Mein Beitrag",
+     "text": "Einzelarbeit."
+    },
+    {
+     "typ": "bilder",
+     "bilder": [
+      {
+       "src": "bilder/2026-portalfraesmaschine/statik-verformung.jpg",
+       "text": "Statische Verformung"
+      },
+      {
+       "src": "bilder/2026-portalfraesmaschine/fe-netz.jpg",
+       "text": "FE-Netz 10 mm"
+      },
+      {
+       "src": "bilder/2026-portalfraesmaschine/frequenzgang-z.jpg",
+       "text": "Frequenzgang in z"
+      }
+     ]
+    },
+    {
+     "typ": "verweise",
+     "ziele": [
+      "fem-dynamik"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-schneckengetriebe-mbd",
+   "art": "projekt",
+   "titel": "Schneckengetriebe mit Model-Based Definition",
+   "untertitel": "Toleranzen direkt am 3D-Modell",
+   "disziplinen": [
+    "cad"
+   ],
+   "stichworte": [
+    "ISO GPS",
+    "PMI am 3D-Modell",
+    "Toleranzen",
+    "Passungen"
+   ],
+   "gewicht": 2,
+   "status": "laufend",
+   "bild": {
+    "src": "bilder/2026-schneckengetriebe-mbd/schneckengetriebe-unscharf.jpg",
+    "text": "Kursmodell, bewusst unscharf"
+   },
+   "zeit": "WS 2026/27, Abgabe 01/2027",
+   "kontext": "Advanced Design and Simulation, CAD3 Thema 4 · Einzelarbeit",
+   "werkzeuge": [
+    "Creo Parametric",
+    "Creo MBD"
+   ],
+   "bloecke": [
+    {
+     "typ": "text",
+     "titel": "Aufgabe",
+     "text": "Gehäuse und Schneckenwelle vollständig mit PMI nach ISO GPS beschreiben. Maße, Toleranzen und Passungen stehen direkt am 3D-Modell statt in einer Zeichnung."
+    },
+    {
+     "typ": "bilder",
+     "bilder": [
+      {
+       "src": "bilder/2026-schneckengetriebe-mbd/schneckengetriebe-unscharf.jpg",
+       "text": "Kursmodell, bewusst unscharf"
+      }
+     ]
+    },
+    {
+     "typ": "verweise",
+     "ziele": [
+      "cad-gps-mbd"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cad-bauteile",
+   "art": "faehigkeiten",
+   "titel": "Komplexe Bauteile",
+   "untertitel": "Zug-KEs, Beziehungen und Normgeometrie",
+   "disziplinen": [
+    "cad"
+   ],
+   "stichworte": [
+    "Federn aus Wickeldaten",
+    "Zug- und Zug-Verbund-KE",
+    "Querschnitte über Beziehungen",
+    "Bezugsgraphen",
+    "Normgewinde und Torx",
+    "Gleichungskurven"
+   ],
+   "gewicht": 1,
+   "status": "fertig",
+   "bild": {
+    "src": "bilder/kompetenzen/feder.jpg",
+    "text": "Druckfeder aus Wickeldaten"
+   },
+   "zeit": "",
+   "kontext": "DaS, CAD-Übung 1 und 4",
+   "werkzeuge": [],
+   "bloecke": [
+    {
+     "typ": "punkte",
+     "punkte": [
+      {
+       "kurz": "Federn aus Wickeldaten",
+       "text": "Federn aus Wickeldaten modellieren, mit angelegten und plangeschliffenen Enden",
+       "quelle": "DaS CAD Ü1, Aufgabe 1.1",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Zug- und Zug-Verbund-KE",
+       "text": "Rohr- und Profilverläufe als Zug-KE und Zug-Verbund-KE aus Skizzen aufbauen",
+       "quelle": "DaS CAD Ü1, Aufgaben 1.2 und 1.3",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Querschnitte über Beziehungen",
+       "text": "Querschnitte über Beziehungen steuern, etwa eine Wellenkontur mit sin(trajpar · 360 · 10)",
+       "quelle": "DaS CAD Ü1, Aufgabe 1.4",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Bezugsgraphen",
+       "text": "Konturen über einen Bezugsgraphen steuern, etwa die Nut eines Schaltnockens",
+       "quelle": "DaS CAD Ü1, Aufgabe 1.5",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Normgewinde und Torx",
+       "text": "Gewinde und Innensechsrund nach Norm modellieren, Senk-Blechschraube ISO 1478 ST 6,3 × 38",
+       "quelle": "DaS CAD Ü1, Aufgabe 1.8",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Gleichungskurven",
+       "text": "Kurven aus Gleichungen und krümmungsstetig durch Punkte erzeugen, etwa für eine Schlauchfeder",
+       "quelle": "DaS CAD Ü4, Aufgaben 4.5 und 4.6",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Verdrehen und Biegen",
+       "text": "Volumenkörper verdrehen und biegen, etwa ein Möbiusband mit umlaufend lesbarer Schrift",
+       "quelle": "DaS CAD Ü4, Aufgabe 4.10",
+       "status": "fertig"
+      }
+     ]
+    },
+    {
+     "typ": "bilder",
+     "bilder": [
+      {
+       "src": "bilder/kompetenzen/feder.jpg",
+       "text": "Druckfeder aus Wickeldaten"
+      },
+      {
+       "src": "bilder/kompetenzen/fahrradlenker.jpg",
+       "text": "Fahrradlenker als Zug-KE"
+      },
+      {
+       "src": "bilder/kompetenzen/stutzen.jpg",
+       "text": "Stutzen als Zug-Verbund"
+      },
+      {
+       "src": "bilder/kompetenzen/wellfederring.jpg",
+       "text": "Wellfederring über Beziehung"
+      },
+      {
+       "src": "bilder/kompetenzen/schaltnocken.jpg",
+       "text": "Schaltnocken über Bezugsgraph"
+      },
+      {
+       "src": "bilder/kompetenzen/torx-blechschraube.jpg",
+       "text": "Senk-Blechschraube mit Torx"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cad-flaechen",
+   "art": "faehigkeiten",
+   "titel": "Flächenmodellierung",
+   "untertitel": "Flächen aufbauen, verbinden und prüfen",
+   "disziplinen": [
+    "cad"
+   ],
+   "stichworte": [
+    "Flächen aufdicken",
+    "Berandungsverbund",
+    "Krümmungsanalyse",
+    "N-seitige Flächen"
+   ],
+   "gewicht": 1,
+   "status": "fertig",
+   "bild": {
+    "src": "bilder/kompetenzen/flasche.jpg",
+    "text": "Flasche aus Flächen"
+   },
+   "zeit": "",
+   "kontext": "DaS, CAD-Übung 1",
+   "werkzeuge": [],
+   "bloecke": [
+    {
+     "typ": "punkte",
+     "punkte": [
+      {
+       "kurz": "Flächen aufdicken",
+       "text": "Flächen erzeugen, verschmelzen und zu Volumen aufdicken, etwa eine Flasche rund und quadratisch",
+       "quelle": "DaS CAD Ü1, Aufgabe 1.6",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Berandungsverbund",
+       "text": "Bodenflächen mit ein- und zweidimensionaler Krümmung über Berandungsverbund formen",
+       "quelle": "DaS CAD Ü1, Aufgabe 1.7",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Krümmungsanalyse",
+       "text": "Flächenübergänge mit Randbedingungen festlegen und mit Krümmungs- und Reflexionsanalyse prüfen",
+       "quelle": "DaS CAD Ü1, Aufgabe 1.10",
+       "status": "fertig"
+      },
+      {
+       "kurz": "N-seitige Flächen",
+       "text": "Knoten aus Drehflächen und n-seitigen Flächen schließen, Radien aus Tangentialbedingungen",
+       "quelle": "DaS CAD Ü1, Aufgabe 1.11",
+       "status": "fertig"
+      }
+     ]
+    },
+    {
+     "typ": "bilder",
+     "bilder": [
+      {
+       "src": "bilder/kompetenzen/flasche.jpg",
+       "text": "Flasche aus Flächen"
+      },
+      {
+       "src": "bilder/kompetenzen/formeinsatz-1d.jpg",
+       "text": "Formeinsatz mit 1D-Krümmung"
+      },
+      {
+       "src": "bilder/kompetenzen/formeinsatz-2d.jpg",
+       "text": "Formeinsatz mit 2D-Krümmung"
+      },
+      {
+       "src": "bilder/kompetenzen/brausekopf.jpg",
+       "text": "Brausekopf mit elliptischen Übergängen"
+      },
+      {
+       "src": "bilder/kompetenzen/fachwerkknoten.jpg",
+       "text": "Fachwerkknoten aus Flächen"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cad-design",
+   "art": "faehigkeiten",
+   "titel": "Freiform und Design",
+   "untertitel": "Style-Tool, Stetigkeit, Master-Modell, Rendering",
+   "disziplinen": [
+    "cad"
+   ],
+   "stichworte": [
+    "Style-Tool (ISDX)",
+    "Stetigkeit G0 bis G3",
+    "Master-Modell",
+    "Logo auf Freiform",
+    "Rendering"
+   ],
+   "gewicht": 1,
+   "status": "fertig",
+   "bild": {
+    "src": "bilder/kompetenzen/rasierer.jpg",
+    "text": "Rasierer gerendert"
+   },
+   "zeit": "",
+   "kontext": "ADaS, CAD 3 Thema 1",
+   "werkzeuge": [],
+   "bloecke": [
+    {
+     "typ": "punkte",
+     "punkte": [
+      {
+       "kurz": "Style-Tool (ISDX)",
+       "text": "Gehäuseflächen mit dem Style-Tool (ISDX) frei modellieren",
+       "quelle": "ADaS CAD 3, Rasierer",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Stetigkeit G0 bis G3",
+       "text": "Stetigkeit von Kurven und Flächen festlegen (G0 bis G3) und mit der Verbindungsanalyse prüfen",
+       "quelle": "ADaS CAD 3, Rasierer",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Master-Modell",
+       "text": "Aus einem Master-Modell fünf Gehäuseteile ableiten, eines davon als Spiegelteil",
+       "quelle": "ADaS CAD 3, Rasierer",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Logo auf Freiform",
+       "text": "Logo und Designrippen auf Freiformflächen aufbringen",
+       "quelle": "ADaS CAD 3, Rasierer",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Rendering",
+       "text": "Produktbilder rendern, mit RAL-Farben, Materialwirkung und Studioszene",
+       "quelle": "ADaS CAD 3, Rasierer",
+       "status": "fertig"
+      }
+     ]
+    },
+    {
+     "typ": "bilder",
+     "bilder": [
+      {
+       "src": "bilder/kompetenzen/rasierer.jpg",
+       "text": "Rasierer gerendert"
+      }
+     ]
+    },
+    {
+     "typ": "verweise",
+     "ziele": [
+      "2026-rasierer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cad-baugruppen",
+   "art": "faehigkeiten",
+   "titel": "Baugruppen und Top-down",
+   "untertitel": "Skelettmodelle, Unterbaugruppen, flexible Teile",
+   "disziplinen": [
+    "cad"
+   ],
+   "stichworte": [
+    "Skelettmodelle",
+    "Winkelsteuerung",
+    "Austauschbare Unterbaugruppen",
+    "Flexible Teile",
+    "Schrumpfverpackung",
+    "Modulbauweise"
+   ],
+   "gewicht": 1,
+   "status": "fertig",
+   "bild": {
+    "src": "bilder/kompetenzen/greifer.jpg",
+    "text": "Greifer mit Skelettmodell"
+   },
+   "zeit": "",
+   "kontext": "DaS, CAD-Übung 2 · eigene Fotobox",
+   "werkzeuge": [],
+   "bloecke": [
+    {
+     "typ": "punkte",
+     "punkte": [
+      {
+       "kurz": "Skelettmodelle",
+       "text": "Baugruppen über ein Skelettmodell aufbauen, alle Teile nur auf das Skelett referenziert",
+       "quelle": "DaS CAD Ü2, Aufgaben 2.1 und 2.2",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Winkelsteuerung",
+       "text": "Eine Bewegung über einen steuernden Winkel im Skelett vorgeben, beim Greifer 110° bis 180°",
+       "quelle": "DaS CAD Ü2, Aufgabe 2.2",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Austauschbare Unterbaugruppen",
+       "text": "Unterbaugruppen so gliedern, dass jedes Teil einzeln austauschbar und unterdrückbar ist",
+       "quelle": "DaS CAD Ü2, Aufgabe 2.2",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Flexible Teile",
+       "text": "Flexible Teile einsetzen, etwa eine Feder, die sich in der Baugruppe auf Einbaulänge staucht",
+       "quelle": "DaS CAD Ü2, Druckfeder DIN 2098",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Schrumpfverpackung",
+       "text": "Schrumpfverpackungen mit Masseneigenschaften und Skelettachsen erzeugen",
+       "quelle": "DaS CAD Ü2, Aufgaben 2.3 und 2.4",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Modulbauweise",
+       "text": "Modular konstruieren, mit Rahmenmodulen, eingeschobenen Wänden und Montage ohne Werkzeug",
+       "quelle": "Eigenes Projekt Fotobox, 11/2026",
+       "status": "fertig"
+      }
+     ]
+    },
+    {
+     "typ": "bilder",
+     "bilder": [
+      {
+       "src": "bilder/kompetenzen/greifer.jpg",
+       "text": "Greifer mit Skelettmodell"
+      },
+      {
+       "src": "bilder/kompetenzen/fotobox.jpg",
+       "text": "Fotobox in Modulbauweise"
+      }
+     ]
+    },
+    {
+     "typ": "verweise",
+     "ziele": [
+      "2026-greifer",
+      "2026-fotobox"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cad-mechanismen",
+   "art": "faehigkeiten",
+   "titel": "Mechanismen und Kinematik",
+   "untertitel": "Gelenke, Antriebe, Bewegungsanalyse, Kurvenscheiben",
+   "disziplinen": [
+    "cad"
+   ],
+   "stichworte": [
+    "Gelenke und Kurvenführung",
+    "Servomotoren",
+    "Bewegungsanalyse",
+    "Getriebekopplungen",
+    "Kurvenscheibensynthese"
+   ],
+   "gewicht": 1,
+   "status": "fertig",
+   "bild": {
+    "src": "bilder/kompetenzen/torxgetriebe.jpg",
+    "text": "Torxrad mit Gegenrad"
+   },
+   "zeit": "",
+   "kontext": "DaS, CAD-Übung 3",
+   "werkzeuge": [],
+   "bloecke": [
+    {
+     "typ": "punkte",
+     "punkte": [
+      {
+       "kurz": "Gelenke und Kurvenführung",
+       "text": "Bewegliche Baugruppen mit Dreh-, Schub-, Zylinder- und Kugelgelenk sowie Kurvenführung aufbauen",
+       "quelle": "DaS CAD Ü3, Aufgaben 3.1 bis 3.4",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Servomotoren",
+       "text": "Antriebe als Servomotor definieren, auch mit stetigem Anfahrprofil (SKKB) und Sinushub",
+       "quelle": "DaS CAD Ü3, Aufgaben 3.5 und 3.6",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Bewegungsanalyse",
+       "text": "Weg, Geschwindigkeit und Beschleunigung auswerten, Spurkurven und Bewegungshüllen erzeugen, Kollisionen prüfen",
+       "quelle": "DaS CAD Ü3, Aufgaben 3.1 bis 3.4",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Getriebekopplungen",
+       "text": "Zahnrad-, Riemen-, Zahnstangen- und Kurvenscheibenkopplungen definieren",
+       "quelle": "DaS CAD Ü3, Aufgaben 3.5 bis 3.8",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Kurvenscheibensynthese",
+       "text": "Kurvenscheiben aus einer Bewegung erzeugen, etwa das Gegenrad zu einem Torx-Profil bei i = 1",
+       "quelle": "DaS CAD Ü3, Aufgaben 3.9 und 3.10",
+       "status": "fertig"
+      }
+     ]
+    },
+    {
+     "typ": "bilder",
+     "bilder": [
+      {
+       "src": "bilder/kompetenzen/torxgetriebe.jpg",
+       "text": "Torxrad mit Gegenrad"
+      }
+     ]
+    },
+    {
+     "typ": "verweise",
+     "ziele": [
+      "2026-torxgetriebe"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cad-parametrik",
+   "art": "faehigkeiten",
+   "titel": "Parametrik und Normteile",
+   "untertitel": "Parameter, Familientabellen, eigene Konstruktionselemente",
+   "disziplinen": [
+    "cad"
+   ],
+   "stichworte": [
+    "Familientabellen",
+    "Normteilreihen",
+    "Zahnräder aus Parametern",
+    "Eigene UDF",
+    "Komponentenschnittstellen"
+   ],
+   "gewicht": 1,
+   "status": "fertig",
+   "bild": {
+    "src": "bilder/kompetenzen/raendelmutter.jpg",
+    "text": "Rändelmutter aus Familientabelle"
+   },
+   "zeit": "",
+   "kontext": "DaS, CAD-Übung 4",
+   "werkzeuge": [],
+   "bloecke": [
+    {
+     "typ": "punkte",
+     "punkte": [
+      {
+       "kurz": "Familientabellen",
+       "text": "Varianten über Familientabellen anlegen, mit Maßen und ein- und ausschaltbaren Elementen",
+       "quelle": "DaS CAD Ü4, Aufgaben 4.1 und 4.2",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Normteilreihen",
+       "text": "Normteile in allen Normgrößen mit Normbezeichnung aufbauen, Federstecker DIN 11024 Form E und D",
+       "quelle": "DaS CAD Ü4, Aufgabe 4.3",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Zahnräder aus Parametern",
+       "text": "Zahnräder aus Modul, Zähnezahl und Breite ableiten, über Zahnstange und Ringbiegung",
+       "quelle": "DaS CAD Ü4, Aufgabe 4.4",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Eigene UDF",
+       "text": "Eigene Konstruktionselemente (UDF) mit Familientabelle bauen, etwa eine Zentrierbohrung DIN 332 Form A",
+       "quelle": "DaS CAD Ü4, Aufgaben 4.7 und 4.8",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Komponentenschnittstellen",
+       "text": "Komponentenschnittstellen anlegen, damit sich Normteile schnell einbauen lassen",
+       "quelle": "DaS CAD Ü4, Aufgabe 4.3",
+       "status": "fertig"
+      }
+     ]
+    },
+    {
+     "typ": "bilder",
+     "bilder": [
+      {
+       "src": "bilder/kompetenzen/raendelmutter.jpg",
+       "text": "Rändelmutter aus Familientabelle"
+      },
+      {
+       "src": "bilder/kompetenzen/federstecker.jpg",
+       "text": "Federstecker DIN 11024"
+      },
+      {
+       "src": "bilder/kompetenzen/zahnrad.jpg",
+       "text": "Zahnrad aus Parametern"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cad-analyse",
+   "art": "faehigkeiten",
+   "titel": "Analyse und Optimierung im CAD",
+   "untertitel": "Masse, Schwerpunkt, Studien, Wuchten",
+   "disziplinen": [
+    "cad"
+   ],
+   "stichworte": [
+    "Analyse-KE",
+    "Optimierungsstudien",
+    "Füllvolumen",
+    "Analysen entlang Leitkurve",
+    "Dynamisch auswuchten"
+   ],
+   "gewicht": 1,
+   "status": "fertig",
+   "bild": {
+    "src": "bilder/kompetenzen/kurbelwelle.jpg",
+    "text": "Kurbelwelle nach Optimierung"
+   },
+   "zeit": "",
+   "kontext": "DaS, CAD-Übung 2",
+   "werkzeuge": [],
+   "bloecke": [
+    {
+     "typ": "punkte",
+     "punkte": [
+      {
+       "kurz": "Analyse-KE",
+       "text": "Masse, Schwerpunkt und Volumen als Analyse-KE im Modell mitführen",
+       "quelle": "DaS CAD Ü2, Aufgaben 2.5 bis 2.7",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Optimierungsstudien",
+       "text": "Sensitivitäts-, Durchführbarkeits- und Optimierungsstudien rechnen, etwa eine Kurbelwelle mit minimaler Masse und Schwerpunkt auf der Achse",
+       "quelle": "DaS CAD Ü2, Aufgabe 2.5",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Füllvolumen",
+       "text": "Eine Füllhöhe für ein Sollvolumen bestimmen, beim Tank 0,25 l mit der Flüssigkeit als eigenem Körper",
+       "quelle": "DaS CAD Ü2, Aufgabe 2.6",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Analysen entlang Leitkurve",
+       "text": "Eigene Analysen entlang einer Leitkurve definieren und Geometrie daran koppeln, Bohrung immer am kleinsten Querschnitt",
+       "quelle": "DaS CAD Ü2, Aufgabe 2.4",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Dynamisch auswuchten",
+       "text": "Wellen im CAD dynamisch auswuchten, sodass Trägheitsachse und Drehachse zusammenfallen",
+       "quelle": "DaS CAD Ü2, Aufgabe 2.7",
+       "status": "fertig"
+      }
+     ]
+    },
+    {
+     "typ": "bilder",
+     "bilder": [
+      {
+       "src": "bilder/kompetenzen/kurbelwelle.jpg",
+       "text": "Kurbelwelle nach Optimierung"
+      },
+      {
+       "src": "bilder/kompetenzen/tank.jpg",
+       "text": "Tank mit Marke bei 0,25 l"
+      },
+      {
+       "src": "bilder/kompetenzen/hohlkoerper.jpg",
+       "text": "Bohrung am kleinsten Querschnitt"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cad-additiv",
+   "art": "faehigkeiten",
+   "titel": "Additive Fertigung und generatives Design",
+   "untertitel": "Multibody, Gitterstrukturen, generatives Design, 3D-Druck",
+   "disziplinen": [
+    "cad"
+   ],
+   "stichworte": [
+    "Multibody",
+    "Gitterstrukturen",
+    "Generatives Design",
+    "3D-Druck-gerecht"
+   ],
+   "gewicht": 1,
+   "status": "fertig",
+   "bild": {
+    "src": "bilder/kompetenzen/multimaterial-topf.jpg",
+    "text": "Topf aus zwei Körpern"
+   },
+   "zeit": "",
+   "kontext": "DaS, CAD-Übung 1 und 3 · eigene Fotobox",
+   "werkzeuge": [],
+   "bloecke": [
+    {
+     "typ": "punkte",
+     "punkte": [
+      {
+       "kurz": "Multibody",
+       "text": "Bauteile aus mehreren Körpern und Werkstoffen aufbauen (Multibody), etwa einen Stahltopf mit Titanschicht",
+       "quelle": "DaS CAD Ü1, Aufgabe 1.12",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Gitterstrukturen",
+       "text": "Gitterstrukturen in einen Hebel einbringen, mit konstanter Wandstärke und tangentialen Übergängen",
+       "quelle": "DaS CAD Ü1, Aufgabe 1.13",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Generatives Design",
+       "text": "Bauteile mit generativem Design aus Lasten, Lagerung und Bauraum erzeugen",
+       "quelle": "DaS CAD Ü3, Aufgabe 3.11",
+       "status": "fertig"
+      },
+      {
+       "kurz": "3D-Druck-gerecht",
+       "text": "Teile für den 3D-Druck auslegen, mit 0,2 mm Spiel je Seite und Montage ohne Werkzeug",
+       "quelle": "Eigenes Projekt Fotobox, 11/2026",
+       "status": "fertig"
+      }
+     ]
+    },
+    {
+     "typ": "bilder",
+     "bilder": [
+      {
+       "src": "bilder/kompetenzen/multimaterial-topf.jpg",
+       "text": "Topf aus zwei Körpern"
+      },
+      {
+       "src": "bilder/kompetenzen/gitterstruktur.jpg",
+       "text": "Hebel mit Gitterstruktur"
+      },
+      {
+       "src": "bilder/kompetenzen/generatives-design.jpg",
+       "text": "Bauteil aus generativem Design"
+      },
+      {
+       "src": "bilder/kompetenzen/fotobox.jpg",
+       "text": "Fotobox in Modulbauweise"
+      }
+     ]
+    },
+    {
+     "typ": "verweise",
+     "ziele": [
+      "2026-fotobox"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cad-gps-mbd",
+   "art": "faehigkeiten",
+   "titel": "Toleranzen und 3D-Produktdefinition",
+   "untertitel": "ISO GPS, Passungen, Model-Based Definition",
+   "disziplinen": [
+    "cad"
+   ],
+   "stichworte": [
+    "Bezugssysteme",
+    "Form- und Lagetoleranzen",
+    "Oberflächen und Kanten",
+    "Rohteil und Fertigteil",
+    "Semantische PMI, STEP AP242"
+   ],
+   "gewicht": 1,
+   "status": "laufend",
+   "bild": null,
+   "zeit": "",
+   "kontext": "ADaS, CAD 3 Thema 3 und 4 · MBD-Projekt Schneckengetriebe",
+   "werkzeuge": [],
+   "bloecke": [
+    {
+     "typ": "punkte",
+     "punkte": [
+      {
+       "kurz": "Bezugssysteme",
+       "text": "Bezugssysteme aus der Funktion ableiten, etwa die gemeinsame Achse A-B aus zwei Lagersitzen",
+       "quelle": "ADaS CAD 3, MBD-Projekt Schneckenwelle",
+       "status": "laufend"
+      },
+      {
+       "kurz": "Form- und Lagetoleranzen",
+       "text": "Form-, Lage- und Lauftoleranzen nach ISO 1101 und Passungen mit Hüllbedingung festlegen",
+       "quelle": "ADaS CAD 3, MBD-Projekt",
+       "status": "laufend"
+      },
+      {
+       "kurz": "Oberflächen und Kanten",
+       "text": "Oberflächen nach ISO 21920, Kanten nach ISO 13715 und Allgemeintoleranzen nach ISO 22081 angeben",
+       "quelle": "ADaS CAD 3, MBD-Projekt",
+       "status": "laufend"
+      },
+      {
+       "kurz": "Rohteil und Fertigteil",
+       "text": "Rohteil- und Fertigteilbezüge eines Gussgehäuses aufeinander abstimmen",
+       "quelle": "ADaS CAD 3, MBD-Projekt Gehäuse",
+       "status": "laufend"
+      },
+      {
+       "kurz": "Semantische PMI, STEP AP242",
+       "text": "3D-Anmerkungen semantisch an Flächen binden, in kombinierten Zuständen ordnen und als STEP AP242 ausgeben",
+       "quelle": "ADaS CAD 3, MBD nach ISO 16792",
+       "status": "laufend"
+      }
+     ]
+    },
+    {
+     "typ": "verweise",
+     "ziele": [
+      "2026-schneckengetriebe-mbd"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fem-modell",
+   "art": "faehigkeiten",
+   "titel": "FE-Modelle aufbauen",
+   "untertitel": "Geometrie aufbereiten, Elementtyp wählen",
+   "disziplinen": [
+    "fem"
+   ],
+   "stichworte": [
+    "Geometrie aufbereiten",
+    "Elementtypen",
+    "Balken gegen Stab"
+   ],
+   "gewicht": 1,
+   "status": "fertig",
+   "bild": {
+    "src": "bilder/kompetenzen/rolle.jpg",
+    "text": "Schwerlastrolle Gesamtmodell"
+   },
+   "zeit": "",
+   "kontext": "DaS, FEM-Übung 1 bis 4, Teamarbeit zu zweit",
+   "werkzeuge": [],
+   "bloecke": [
+    {
+     "typ": "punkte",
+     "punkte": [
+      {
+       "kurz": "Geometrie aufbereiten",
+       "text": "CAD-Geometrie in SpaceClaim aufbereiten, Teile entfernen, Modelle kürzen, Balken und Schalen aus dem Volumen ableiten",
+       "quelle": "DaS FEM Ü1, Ü3 und Ü4",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Elementtypen",
+       "text": "Den Elementtyp passend wählen, Balken, Stab, Schale oder Volumen, und den Unterschied im Ergebnis erklären",
+       "quelle": "DaS FEM Ü1 und Ü2",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Balken gegen Stab",
+       "text": "Ein Fachwerk als biegesteifes Balkenmodell und als gelenkiges Stabwerk rechnen und vergleichen",
+       "quelle": "DaS FEM Ü2",
+       "status": "fertig"
+      }
+     ]
+    },
+    {
+     "typ": "bilder",
+     "bilder": [
+      {
+       "src": "bilder/kompetenzen/rolle.jpg",
+       "text": "Schwerlastrolle Gesamtmodell"
+      }
+     ]
+    },
+    {
+     "typ": "verweise",
+     "ziele": [
+      "2026-fem-methodik"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fem-netz",
+   "art": "faehigkeiten",
+   "titel": "Netz und Konvergenz",
+   "untertitel": "Konvergenzstudie, lokale Verfeinerung, Singularitäten",
+   "disziplinen": [
+    "fem"
+   ],
+   "stichworte": [
+    "Konvergenzstudie",
+    "Lokale Netzverfeinerung",
+    "Singularitäten",
+    "Zwängungsspannungen"
+   ],
+   "gewicht": 1,
+   "status": "fertig",
+   "bild": null,
+   "zeit": "",
+   "kontext": "DaS, FEM-Übung 1 und 3",
+   "werkzeuge": [],
+   "bloecke": [
+    {
+     "typ": "punkte",
+     "punkte": [
+      {
+       "kurz": "Konvergenzstudie",
+       "text": "Konvergenzstudien mit fünf Netzen rechnen und bewerten",
+       "quelle": "DaS FEM Ü1",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Lokale Netzverfeinerung",
+       "text": "Netze lokal verfeinern und die Netzqualität an Bohrungen, Radien und Übergängen prüfen",
+       "quelle": "DaS FEM Ü1 und Ü3",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Singularitäten",
+       "text": "Spannungssingularitäten unter Punktlast erkennen und die Last verteilt einleiten",
+       "quelle": "DaS FEM Ü1",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Zwängungsspannungen",
+       "text": "Zwängungsspannungen an der Einspannung erkennen und die Lagerung nachgiebiger modellieren",
+       "quelle": "DaS FEM Ü1",
+       "status": "fertig"
+      }
+     ]
+    },
+    {
+     "typ": "verweise",
+     "ziele": [
+      "2026-fem-methodik"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fem-randbedingungen",
+   "art": "faehigkeiten",
+   "titel": "Kontakte, Lasten und Vereinfachung",
+   "untertitel": "Lasteinleitung, Kontakttypen, Symmetrie",
+   "disziplinen": [
+    "fem"
+   ],
+   "stichworte": [
+    "Lastvarianten",
+    "Kontaktarten",
+    "Symmetrie",
+    "Modellvereinfachung"
+   ],
+   "gewicht": 1,
+   "status": "fertig",
+   "bild": {
+    "src": "bilder/kompetenzen/bolzen.jpg",
+    "text": "Bolzenlast an der Lasche"
+   },
+   "zeit": "",
+   "kontext": "DaS, FEM-Übung 3 und 4",
+   "werkzeuge": [],
+   "bloecke": [
+    {
+     "typ": "punkte",
+     "punkte": [
+      {
+       "kurz": "Lastvarianten",
+       "text": "Die Lasteinleitung am Bolzen in vier Varianten rechnen und die passende begründet wählen",
+       "quelle": "DaS FEM Ü4",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Kontaktarten",
+       "text": "Kontakte als Verbund oder reibungsfrei setzen und ihren Einfluss auf Spannung und Verformung bewerten",
+       "quelle": "DaS FEM Ü3 und Ü4",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Symmetrie",
+       "text": "Symmetrie nutzen, mit Symmetrierandbedingung und halbierter Last",
+       "quelle": "DaS FEM Ü3",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Modellvereinfachung",
+       "text": "Modelle vereinfachen und belegen, dass das Ergebnis hält, 57 % weniger Elemente bei gleicher Verformung",
+       "quelle": "DaS FEM Ü3",
+       "status": "fertig"
+      }
+     ]
+    },
+    {
+     "typ": "bilder",
+     "bilder": [
+      {
+       "src": "bilder/kompetenzen/bolzen.jpg",
+       "text": "Bolzenlast an der Lasche"
+      },
+      {
+       "src": "bilder/kompetenzen/rolle-vereinfacht.jpg",
+       "text": "Vereinfachtes Symmetriemodell"
+      }
+     ]
+    },
+    {
+     "typ": "verweise",
+     "ziele": [
+      "2026-fem-methodik"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fem-pruefen",
+   "art": "faehigkeiten",
+   "titel": "Ergebnisse prüfen",
+   "untertitel": "Handrechnung, Plausibilität, Grenzen des Modells",
+   "disziplinen": [
+    "fem"
+   ],
+   "stichworte": [
+    "Handrechnung",
+    "Stabkräfte",
+    "Knicknachweis",
+    "Temperaturlasten"
+   ],
+   "gewicht": 1,
+   "status": "fertig",
+   "bild": null,
+   "zeit": "",
+   "kontext": "DaS, FEM-Übung 1 und 2",
+   "werkzeuge": [],
+   "bloecke": [
+    {
+     "typ": "punkte",
+     "punkte": [
+      {
+       "kurz": "Handrechnung",
+       "text": "FE-Ergebnisse mit einer Handrechnung abgleichen, Durchbiegung 14,84 mm von Hand gegen 14,896 mm im Balkenmodell",
+       "quelle": "DaS FEM Ü1",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Stabkräfte",
+       "text": "Stabkräfte von Hand bestimmen und mit Balken- und Stabwerkmodell vergleichen",
+       "quelle": "DaS FEM Ü2",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Knicknachweis",
+       "text": "Druckstäbe von Hand auf Knicken nachweisen und die zulässige Last bestimmen",
+       "quelle": "DaS FEM Ü2",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Temperaturlasten",
+       "text": "Temperaturlastfälle rechnen und die Zwängung bei zwei Festlagern erklären",
+       "quelle": "DaS FEM Ü2",
+       "status": "fertig"
+      }
+     ]
+    },
+    {
+     "typ": "verweise",
+     "ziele": [
+      "2026-fem-methodik"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fem-dynamik",
+   "art": "faehigkeiten",
+   "titel": "Strukturdynamik",
+   "untertitel": "Modal-, harmonische und transiente Analyse",
+   "disziplinen": [
+    "fem"
+   ],
+   "stichworte": [
+    "Modalanalyse",
+    "Frequenzgang",
+    "Maßnahmen ableiten"
+   ],
+   "gewicht": 1,
+   "status": "fertig",
+   "bild": {
+    "src": "bilder/kompetenzen/portal-netz.jpg",
+    "text": "FE-Netz Portalfräsmaschine"
+   },
+   "zeit": "",
+   "kontext": "ADaS, CAE 2 Übung 1 bis 4 · Maschinendynamik",
+   "werkzeuge": [],
+   "bloecke": [
+    {
+     "typ": "punkte",
+     "punkte": [
+      {
+       "kurz": "Modalanalyse",
+       "text": "Eigenfrequenzen und Eigenformen berechnen und über die effektive Masse einordnen",
+       "quelle": "ADaS CAE 2 Ü3, Portalfräsmaschine",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Frequenzgang",
+       "text": "Frequenzgänge per modaler Superposition rechnen und die dynamische Überhöhung bestimmen, V = 10,6 bei 50,25 Hz",
+       "quelle": "ADaS CAE 2 Ü3, Portalfräsmaschine",
+       "status": "fertig"
+      },
+      {
+       "kurz": "Maßnahmen ableiten",
+       "text": "Aus den Ergebnissen Maßnahmen ableiten, etwa den Betrieb nahe 50,5 Hz meiden oder eine Abstützung in z prüfen",
+       "quelle": "ADaS CAE 2 Ü3, Portalfräsmaschine",
+       "status": "fertig"
+      }
+     ]
+    },
+    {
+     "typ": "bilder",
+     "bilder": [
+      {
+       "src": "bilder/kompetenzen/portal-netz.jpg",
+       "text": "FE-Netz Portalfräsmaschine"
+      },
+      {
+       "src": "bilder/kompetenzen/portal-frequenzgang.jpg",
+       "text": "Frequenzgang in z"
+      }
+     ]
+    },
+    {
+     "typ": "verweise",
+     "ziele": [
+      "2026-portalfraesmaschine"
+     ]
+    }
+   ]
+  }
+ ]
+}
