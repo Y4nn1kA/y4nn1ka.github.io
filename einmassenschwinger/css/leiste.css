@@ -1,0 +1,103 @@
+/* Aufgeräumte Seitenleiste, Prüfstand-Fenster und Diagramm-Ansicht (Anpassung A1). */
+
+/* Einklappbare Gruppen: Pfeil wie in der Prüfliste */
+.klapp > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+.klapp > summary::-webkit-details-marker { display: none; }
+.klapp > summary::before {
+  content: "";
+  flex: none;
+  border: 4px solid transparent;
+  border-left: 6px solid var(--accent);
+  transition: transform 0.15s;
+}
+.klapp[open] > summary::before { transform: rotate(90deg); }
+.klapp > summary:hover .group-title { color: var(--ink-1); }
+.klapp > summary:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.klapp[open] { gap: 8px; }
+.klapp:not([open]) { gap: 0; }
+#lab-kurz[data-tone="crit"] { color: var(--crit); }
+
+/* Kennwerte: weitere Werte erst nach „mehr“ */
+.readouts:not(.zeigt-mehr) .is-mehr { display: none; }
+.btn.mehr { justify-self: start; }
+
+/* Hinweis „?“ an einer Überschrift */
+.group-title .hinweis {
+  font: inherit;
+  color: var(--ink-2);
+  background: none;
+  padding: 0;
+  cursor: help;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  width: 1.4em;
+  height: 1.4em;
+  display: inline-grid;
+  place-items: center;
+}
+
+/* Hand-Boden-Hinweise bleiben in der Leiste, nur sichtbar wenn nötig */
+.leiste-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.leiste-status:not(:has(> :not([hidden]))) { display: none; }
+
+/* Prüfbericht-Abzeichen in der Kopfleiste */
+.chip--knopf { cursor: pointer; font: inherit; }
+.chip--knopf:hover { border-color: var(--line-strong); color: var(--ink-1); }
+.chip--knopf:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+
+/* Prüfstand als Fenster */
+.pruef-dialog {
+  width: min(560px, calc(100vw - 32px));
+  max-height: min(80vh, 720px);
+  padding: 16px;
+  color: var(--ink-1);
+  background: var(--panel-solid);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6);
+}
+.pruef-dialog::backdrop { background: rgba(2, 8, 14, 0.7); }
+.pruef-dialog .group-title { padding-right: 90px; }
+.pruef-zu { position: absolute; top: 12px; right: 16px; }
+
+/* Ansicht: Leiste über den Diagrammen mit Vorlagen, Auswahl und Prüfbericht */
+.ansicht-leiste { grid-column: 1 / -1; position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ansicht-titel { font: 400 var(--t-micro) / 1.3 var(--font-display); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-2); margin-right: 4px; }
+.ansicht-leiste .div-note { order: 10; flex-basis: 100%; margin: 0; }
+.ansicht {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 20;
+  min-width: 240px;
+  padding: 12px;
+  background: var(--panel-solid);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6);
+}
+.ansicht[hidden] { display: none; }
+.ansicht-vorlagen { display: flex; gap: 6px; }
+.ansicht-vorlagen .btn[aria-pressed="true"] { border-color: var(--accent); color: var(--ink-1); background: var(--field); }
+.ansicht-liste { display: grid; gap: 6px; font-size: var(--t-small); color: var(--ink-2); }
+.ansicht-liste label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.ansicht-liste input { accent-color: var(--accent); }
+.scope > [hidden] { display: none; }
+.scope.gewaehlt { grid-template-rows: var(--zeilen); }
+.span-3 { grid-column: span 3; }
+@media (max-width: 1279px) {
+  .scope.gewaehlt { grid-template-rows: auto; align-content: start; }
+  .span-3 { grid-column: span 1; }
+}
+@media (max-width: 900px) {
+  .span-3 { grid-column: 1 / -1; }
+}
+
+/* Prüfstand-Fenster auf schmalen Bildschirmen einspaltig */
+@media (max-width: 520px) {
+  .pruef-dialog { padding: 12px; }
+  .pruef-dialog .readouts { grid-template-columns: minmax(0, 1fr); }
+  .pruef-dialog .pruef-liste .titel { white-space: normal; }
+  .pruef-dialog .pruef-liste > summary { flex-wrap: wrap; }
+  .pruef-dialog .pruef-liste > summary .tally { white-space: normal; }
+}

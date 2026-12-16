@@ -1,0 +1,159 @@
+/* ---- Stufe 1: Kräftebilanz, Labor, Prüfstand, Hand ---- */
+
+/* Die Farben der Terme entsprechen den Bauteilen in der Skizze. */
+.force-balance { display: grid; gap: 6px; min-width: 0; }
+.formula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px 0;
+  margin: 0;
+}
+.term {
+  --term: var(--ink-1);
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 4px 5px 3px;
+  border-radius: var(--radius);
+  cursor: default;
+}
+.term[data-term="inertia"] { --term: var(--series-2); }
+.term[data-term="damping"] { --term: var(--series-5); }
+.term[data-term="spring"] { --term: var(--accent); }
+.term[data-term="excitation"] { --term: var(--series-3); }
+.term-sym { font: italic 600 var(--t-mid) / 1.15 var(--font-ui); color: var(--ink-1); white-space: nowrap; }
+.term-sym sub, .term-sym sup { font-size: 0.68em; font-style: normal; }
+.term-val {
+  /* feste Box, Ziffern rechtsbündig: Vorzeichen und zusätzliche Stellen erscheinen links,
+     die Nachkommastellen bleiben stehen (Wert ändert sich 60-mal je Sekunde) */
+  min-width: 11ch;
+  font: 500 var(--t-small) / 1.2 var(--font-data);
+  color: var(--term);
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.term.is-active { background: color-mix(in srgb, var(--term) 12%, transparent); }
+.term:focus-visible { outline: 1px solid var(--accent); outline-offset: 0; }
+.op { padding: 4px 2px 0; font: 500 var(--t-mid) / 1.15 var(--font-ui); color: var(--ink-2); }
+.force-bars { position: relative; height: 82px; min-width: 0; }
+.force-bars canvas { position: absolute; inset: 0; display: block; }
+
+/* Verfahrenswahl, Parameter und Kennwerte. */
+.lab { display: grid; gap: 8px; }
+.lab .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lab .seg button {
+  padding: 0 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-left: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+}
+.lab .seg button:nth-child(3n + 1) { border-left: 0; }
+.lab .seg button:nth-child(-n + 3) { border-top: 0; }
+.lab .readouts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lab-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lab-status .footnote { flex: 1 1 14ch; }
+
+/* Prüfstand: Readouts (.readouts) + Status-Chips + aufklappbare, scrollbare Prüfliste */
+.pruef { display: grid; gap: 8px; }
+.pruef-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+/* Hinweis bei Abbruch der Simulation. */
+.div-note {
+  margin: 0;
+  padding: 6px 10px;
+  border-left: 2px solid var(--crit);
+  background: var(--field);
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  line-height: 1.45;
+}
+.div-note[data-tone="warn"] { border-left-color: var(--warn); }
+.pruef-liste { border: 1px solid var(--line); border-radius: var(--radius); background: var(--field); }
+.pruef-liste > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  list-style: none;
+  cursor: pointer;
+  font-size: var(--t-small);
+  color: var(--ink-2);
+}
+.pruef-liste > summary::-webkit-details-marker { display: none; }
+.pruef-liste > summary::before {
+  content: "";
+  flex: none;
+  width: 0;
+  height: 0;
+  border: 4px solid transparent;
+  border-left: 6px solid var(--accent);
+  transition: transform 0.15s;
+}
+.pruef-liste[open] > summary::before { transform: rotate(90deg); }
+.pruef-liste > summary b { color: var(--ink-1); font: 600 var(--t-small) / 1 var(--font-data); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pruef-liste > summary .tally { margin-left: auto; color: var(--ink-3); font: 500 var(--t-small) / 1 var(--font-data); white-space: nowrap; }
+.pruef-liste ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 200px;
+  overflow-y: auto;
+  border-top: 1px solid var(--line);
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+.pruef-liste li {
+  display: grid;
+  grid-template-columns: 14px auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px;
+  padding: 3px 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--t-small);
+  color: var(--ink-2);
+}
+.pruef-liste li:last-child { border-bottom: 0; }
+.pruef-liste .mark { font-weight: 700; text-align: center; }
+.pruef-liste li[data-status="ok"] .mark { color: var(--ok); }
+.pruef-liste li[data-status="fail"] .mark { color: var(--crit); }
+.pruef-liste .id { font: 500 var(--t-small) / 1.4 var(--font-data); color: var(--ink-3); white-space: nowrap; }
+.pruef-liste .titel { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Hand (Ziehen von Masse und Boden) und Sensor */
+.system-view canvas { touch-action: none; }
+.is-grabbable { cursor: grab; }
+.is-grabbing { cursor: grabbing; }
+.sensor-note {
+  margin: 0;
+  padding: 6px 10px;
+  border-left: 2px solid var(--series-5);
+  background: var(--field);
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  line-height: 1.45;
+}
+.sensor-note b { color: var(--ink-1); font-weight: 600; }
+.pruef-liste li[data-status="naeherung"] .mark { color: var(--ok); }
+
+/* Erregungsart (Kraft | Fußpunkt) als Segmentwahl neben dem Sensor-Knopf; Sensor-Achse darunter */
+.exc-mode { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.exc-mode .seg button { height: 26px; }
+.exc-mode .btn { height: 28px; padding: 0 10px; }
+.exc-mode .btn[aria-pressed="true"] { border-color: var(--series-5); color: var(--series-5); background: rgba(156, 149, 254, 0.1); }
+.exc-mode .exc-label { color: var(--ink-3); font-size: var(--t-small); }
+.lab .footnote { flex-basis: 100%; }
+.chip sub { font-size: 0.75em; line-height: 0; }
+
+/* Bei schmalem Fenster die Kennwerte untereinander anordnen. */
+@container console (max-width: 520px) {
+  .lab .readouts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container console (max-width: 400px) {
+  .lab .readouts { grid-template-columns: minmax(0, 1fr); }
+  .term-val { min-width: 9.5ch; }    /* Formelzeile bleibt am Handy einzeilig */
+}

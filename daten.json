@@ -1,0 +1,3638 @@
+{
+ "schema": 3,
+ "stand": "2026-12-16",
+ "sprachen": [
+  "de",
+  "en"
+ ],
+ "einstellungen": {
+  "theme": "studio",
+  "theme_wahl": true,
+  "highlight_ab": 4
+ },
+ "person": {
+  "name": "Yannik Arnhold",
+  "titel": {
+   "de": "Projektportfolio",
+   "en": "Project portfolio"
+  },
+  "email": "yannik.arnhold@gmx.de",
+  "linkedin": "https://www.linkedin.com/in/yannik-arnhold-0203b2234",
+  "github": "https://github.com/Y4nn1kA",
+  "pdf": "Portfolio_Yannik_Arnhold.pdf",
+  "url": "https://y4nn1ka.github.io"
+ },
+ "kategorien": [
+  {
+   "id": "disziplin",
+   "titel": {
+    "de": "Bereich",
+    "en": "Field"
+   }
+  },
+  {
+   "id": "faehigkeit",
+   "titel": {
+    "de": "Fähigkeiten",
+    "en": "Skills"
+   }
+  },
+  {
+   "id": "programm",
+   "titel": {
+    "de": "Programme",
+    "en": "Software"
+   }
+  },
+  {
+   "id": "kontext",
+   "titel": {
+    "de": "Rahmen",
+    "en": "Context"
+   }
+  }
+ ],
+ "labels": [
+  {
+   "id": "cad",
+   "kategorie": "disziplin",
+   "text": {
+    "de": "Konstruktion",
+    "en": "Mechanical design"
+   },
+   "farbe": "#1F3A5F"
+  },
+  {
+   "id": "fem",
+   "kategorie": "disziplin",
+   "text": {
+    "de": "Simulation",
+    "en": "Simulation"
+   },
+   "farbe": "#0E7C7B"
+  },
+  {
+   "id": "labor",
+   "kategorie": "disziplin",
+   "text": {
+    "de": "Labor und Versuch",
+    "en": "Lab and testing"
+   },
+   "farbe": "#8A5A12"
+  },
+  {
+   "id": "skelettmodell",
+   "kategorie": "faehigkeit",
+   "text": {
+    "de": "Skelettmodelle",
+    "en": "Skeleton models"
+   }
+  },
+  {
+   "id": "baugruppen",
+   "kategorie": "faehigkeit",
+   "text": {
+    "de": "Baugruppen und Top-down",
+    "en": "Assemblies and top-down design"
+   }
+  },
+  {
+   "id": "kinematik",
+   "kategorie": "faehigkeit",
+   "text": {
+    "de": "Mechanismen und Kinematik",
+    "en": "Mechanisms and kinematics"
+   }
+  },
+  {
+   "id": "additiv",
+   "kategorie": "faehigkeit",
+   "text": {
+    "de": "3D-Druck-gerecht konstruieren",
+    "en": "Design for 3D printing"
+   }
+  },
+  {
+   "id": "freiform",
+   "kategorie": "faehigkeit",
+   "text": {
+    "de": "Freiformflächen",
+    "en": "Freeform surfaces"
+   }
+  },
+  {
+   "id": "toleranzen",
+   "kategorie": "faehigkeit",
+   "text": {
+    "de": "Toleranzen und MBD",
+    "en": "Tolerancing and MBD"
+   }
+  },
+  {
+   "id": "parametrik",
+   "kategorie": "faehigkeit",
+   "text": {
+    "de": "Parametrik und Familientabellen",
+    "en": "Parametrics and family tables"
+   }
+  },
+  {
+   "id": "fe-modelle",
+   "kategorie": "faehigkeit",
+   "text": {
+    "de": "FE-Modelle aufbauen",
+    "en": "FE modelling"
+   }
+  },
+  {
+   "id": "strukturdynamik",
+   "kategorie": "faehigkeit",
+   "text": {
+    "de": "Strukturdynamik",
+    "en": "Structural dynamics"
+   }
+  },
+  {
+   "id": "ergebnisse-pruefen",
+   "kategorie": "faehigkeit",
+   "text": {
+    "de": "Ergebnisse prüfen",
+    "en": "Result verification"
+   }
+  },
+  {
+   "id": "komplexe-bauteile",
+   "kategorie": "faehigkeit",
+   "text": {
+    "de": "Komplexe Bauteile",
+    "en": "Complex parts"
+   }
+  },
+  {
+   "id": "flaechen",
+   "kategorie": "faehigkeit",
+   "text": {
+    "de": "Flächenmodellierung",
+    "en": "Surface modelling"
+   }
+  },
+  {
+   "id": "cad-analyse",
+   "kategorie": "faehigkeit",
+   "text": {
+    "de": "Analyse und Optimierung im CAD",
+    "en": "Analysis and optimisation in CAD"
+   }
+  },
+  {
+   "id": "zeichnung",
+   "kategorie": "faehigkeit",
+   "text": {
+    "de": "Technische Zeichnung",
+    "en": "Technical drawing"
+   }
+  },
+  {
+   "id": "mechatronik",
+   "kategorie": "faehigkeit",
+   "text": {
+    "de": "Mechatronik",
+    "en": "Mechatronics"
+   }
+  },
+  {
+   "id": "messen",
+   "kategorie": "faehigkeit",
+   "text": {
+    "de": "Messen und Auswerten",
+    "en": "Measurement and evaluation"
+   }
+  },
+  {
+   "id": "steuerung",
+   "kategorie": "faehigkeit",
+   "text": {
+    "de": "Steuerungstechnik",
+    "en": "Control engineering"
+   }
+  },
+  {
+   "id": "creo",
+   "kategorie": "programm",
+   "text": "Creo Parametric"
+  },
+  {
+   "id": "creo-mechanismus",
+   "kategorie": "programm",
+   "text": {
+    "de": "Creo Mechanismus",
+    "en": "Creo Mechanism"
+   }
+  },
+  {
+   "id": "ansys",
+   "kategorie": "programm",
+   "text": "ANSYS Workbench"
+  },
+  {
+   "id": "python",
+   "kategorie": "programm",
+   "text": "Python"
+  },
+  {
+   "id": "solidworks",
+   "kategorie": "programm",
+   "text": "SolidWorks"
+  },
+  {
+   "id": "simulink",
+   "kategorie": "programm",
+   "text": "Simulink und Stateflow"
+  },
+  {
+   "id": "kuka-sim",
+   "kategorie": "programm",
+   "text": "KUKA Sim Pro"
+  },
+  {
+   "id": "matlab",
+   "kategorie": "programm",
+   "text": "MATLAB"
+  },
+  {
+   "id": "studium",
+   "kategorie": "kontext",
+   "text": {
+    "de": "Studium",
+    "en": "University"
+   }
+  },
+  {
+   "id": "eigenes-projekt",
+   "kategorie": "kontext",
+   "text": {
+    "de": "Eigenes Projekt",
+    "en": "Personal project"
+   }
+  }
+ ],
+ "projekte": [
+  {
+   "id": "2024-t1000-kardanfehler",
+   "titel": {
+    "de": "Demonstrator für den Kardanfehler",
+    "en": "Demonstrator for the cardan error"
+   },
+   "untertitel": {
+    "de": "Mobile Vorrichtung, entworfen und gebaut",
+    "en": "Mobile rig, designed and built"
+   },
+   "relevanz": 5,
+   "status": "fertig",
+   "zeitraum": {
+    "de": "2024/25",
+    "en": "2024/25"
+   },
+   "rahmen": {
+    "de": "Praxisprojekt T1000, DHBW, bei Elbe",
+    "en": "Industry project T1000, DHBW, at Elbe"
+   },
+   "art": {
+    "de": "Einzelarbeit",
+    "en": "Individual work"
+   },
+   "labels": [
+    "cad",
+    "baugruppen",
+    "mechatronik",
+    "messen",
+    "solidworks"
+   ],
+   "kachel": "bilder/2024-t1000-kardanfehler/vorrichtung.jpg",
+   "medien": [
+    {
+     "typ": "bild",
+     "src": "bilder/2024-t1000-kardanfehler/vorrichtung.jpg",
+     "text": {
+      "de": "Vorrichtung mit Schutzhaube und Anzeige",
+      "en": "Rig with protective cover and display"
+     }
+    },
+    {
+     "typ": "bild",
+     "src": "bilder/2024-t1000-kardanfehler/messstation-motor.jpg",
+     "text": {
+      "de": "Messstation mit Antrieb und Drehgeber",
+      "en": "Measuring station with drive and encoder"
+     }
+    },
+    {
+     "typ": "bild",
+     "src": "bilder/2024-t1000-kardanfehler/messstation.jpg",
+     "text": {
+      "de": "Messstation mit Drehgeber",
+      "en": "Measuring station with encoder"
+     }
+    },
+    {
+     "typ": "bild",
+     "src": "bilder/2024-t1000-kardanfehler/kardanfehler-diagramm.jpg",
+     "text": {
+      "de": "Kardanfehler für Beugewinkel 0° bis 45°",
+      "en": "Cardan error for joint angles 0° to 45°"
+     }
+    }
+   ],
+   "steckbrief": {
+    "worum": {
+     "de": "Eine mobile Vorrichtung, die den Kardanfehler bei verschiedenen Beugewinkeln sichtbar macht. Praxisprojekt bei Elbe.",
+     "en": "A mobile rig that makes the cardan error visible at different joint angles. Industry project at Elbe."
+    },
+    "ziel": {
+     "de": "Die ungleichförmige Drehung eines Kreuzgelenks messbar und sichtbar machen.",
+     "en": "Make the non-uniform rotation of a universal joint measurable and visible."
+    },
+    "besonderheiten": {
+     "de": [
+      "Drei Messstationen mit Drehgebern (2000 Impulse je Umdrehung)",
+      "Antrieb über Zahnriemen, Gleitlagerung, Schutzhaube",
+      "Soll- und Ist-Abweichung der Winkelgeschwindigkeit auf drei Displays",
+      "Spätere Fassung mit drei ESP32, die per Funk verbunden sind",
+      "Lösungen mit Hall-Sensor, Drehgeber und Gyroskop bewertet"
+     ],
+     "en": [
+      "Three measuring stations with rotary encoders (2000 pulses per revolution)",
+      "Toothed belt drive, plain bearings, protective cover",
+      "Deviation of the angular velocity, target and actual, on three displays",
+      "Later version with three ESP32 linked by radio",
+      "Hall sensor, encoder and gyroscope solutions evaluated"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-betriebswuchten",
+   "titel": {
+    "de": "Betriebswuchtsimulation",
+    "en": "Field balancing simulator"
+   },
+   "untertitel": {
+    "de": "Einen Rotor im Betrieb auswuchten, Schritt für Schritt",
+    "en": "Balancing a rotor in operation, step by step"
+   },
+   "relevanz": 4,
+   "status": "fertig",
+   "zeitraum": {
+    "de": "WS 2026/27",
+    "en": "Winter 2026/27"
+   },
+   "rahmen": {
+    "de": "Projekt 2 Betriebswuchten",
+    "en": "Project 2, field balancing"
+   },
+   "labels": [
+    "fem",
+    "strukturdynamik",
+    "messen",
+    "studium"
+   ],
+   "kachel": "bilder/2026-betriebswuchten/betriebswuchtsimulation.jpg",
+   "medien": [
+    {
+     "typ": "demo",
+     "extern": true,
+     "url": "https://y4nn1ka.github.io/betriebswuchtsimulation/",
+     "vorschau": "bilder/2026-betriebswuchten/betriebswuchtsimulation.jpg",
+     "text": {
+      "de": "Die interaktive Seite: Ausgangsmessung, Probelauf, Ausgleich und Kontrolllauf an Lager A und B",
+      "en": "The interactive page: initial run, trial run, correction and check run at bearings A and B"
+     }
+    }
+   ],
+   "steckbrief": {
+    "worum": {
+     "de": "Ein starrer Rotor auf zwei Lagern wird im Betrieb ausgewuchtet, so wie ein Wuchttechniker vor Ort.",
+     "en": "A rigid rotor on two bearings is balanced in operation, the way a field balancing technician does it on site."
+    },
+    "ziel": {
+     "de": "Das Einflusskoeffizientenverfahren selbst durchspielen und jeden Rechenschritt nachvollziehen.",
+     "en": "Work through the influence coefficient method and follow every calculation step."
+    },
+    "besonderheiten": {
+     "de": [
+      "Ein bis drei Ausgleichsebenen, Wuchtgüte und Drehzahl wählbar",
+      {
+       "Jeder Schritt selbst gemacht": "Gewichte setzen, messen, nachkorrigieren"
+      },
+      "Wuchtbericht mit dem ganzen Rechenweg",
+      "Code mit KI-Unterstützung, Rechenkern gegen eine Python-Referenz getestet"
+     ],
+     "en": [
+      "One to three correction planes, balance quality grade and speed selectable",
+      {
+       "Every step done by hand": "place weights, measure, correct"
+      },
+      "Balancing report with the full calculation",
+      "Code written with AI support, core tested against a Python reference"
+     ]
+    }
+   },
+   "seitenleiste": [
+    {
+     "typ": "links",
+     "titel": {
+      "de": "Ansehen",
+      "en": "View"
+     },
+     "eintraege": [
+      {
+       "url": "https://y4nn1ka.github.io/betriebswuchtsimulation/",
+       "text": {
+        "de": "Interaktive Seite öffnen",
+        "en": "Open interactive page"
+       }
+      },
+      {
+       "url": "https://github.com/Y4nn1kA/betriebswuchtsimulation",
+       "text": {
+        "de": "Code auf GitHub",
+        "en": "Code on GitHub"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-creo-brausekopf",
+   "titel": {
+    "de": "Brausekopf mit glatten Übergängen",
+    "en": "Shower head with smooth transitions"
+   },
+   "untertitel": {
+    "de": "Flächen mit Krümmungsanalyse geprüft",
+    "en": "Surfaces checked with curvature analysis"
+   },
+   "relevanz": 1,
+   "status": "fertig",
+   "zeitraum": {
+    "de": "SS 2026",
+    "en": "Summer 2026"
+   },
+   "rahmen": {
+    "de": "Design and Simulation, CAD-Übung 1, Aufgabe 1.10",
+    "en": "Design and Simulation, CAD exercise 1, task 1.10"
+   },
+   "art": {
+    "de": "Einzelarbeit",
+    "en": "Individual work"
+   },
+   "labels": [
+    "cad",
+    "flaechen",
+    "creo",
+    "studium"
+   ],
+   "kachel": "bilder/2026-creo-brausekopf/brausekopf.jpg",
+   "medien": [
+    {
+     "typ": "bild",
+     "src": "bilder/2026-creo-brausekopf/brausekopf.jpg",
+     "text": {
+      "de": "Brausekopf mit elliptischen Übergängen",
+      "en": "Shower head with elliptical transitions"
+     }
+    },
+    {
+     "typ": "3d",
+     "src": "modelle/brausekopf.glb",
+     "vorschau": "bilder/2026-creo-brausekopf/brausekopf.jpg",
+     "text": {
+      "de": "Zum Drehen ziehen",
+      "en": "Drag to rotate"
+     }
+    }
+   ],
+   "steckbrief": {
+    "worum": {
+     "de": "Ein Brausekopf aus Flächen mit elliptischen Übergängen.",
+     "en": "A shower head from surfaces with elliptical transitions."
+    },
+    "ziel": {
+     "de": "Flächenübergänge über Randbedingungen festlegen und prüfen.",
+     "en": "Define surface transitions by boundary conditions and check them."
+    },
+    "besonderheiten": {
+     "de": [
+      "Übergänge über Randbedingungen festgelegt",
+      "Geprüft mit Krümmungs- und Reflexionsanalyse"
+     ],
+     "en": [
+      "Transitions defined by boundary conditions",
+      "Checked with curvature and reflection analysis"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-creo-druckfeder",
+   "titel": {
+    "de": "Druckfeder aus Wickeldaten",
+    "en": "Compression spring from winding data"
+   },
+   "untertitel": {
+    "de": "Steigung und Enden genau nach Vorgabe",
+    "en": "Pitch and ends exactly as specified"
+   },
+   "relevanz": 1,
+   "status": "fertig",
+   "zeitraum": {
+    "de": "SS 2026",
+    "en": "Summer 2026"
+   },
+   "rahmen": {
+    "de": "Design and Simulation, CAD-Übung 1, Aufgabe 1.1",
+    "en": "Design and Simulation, CAD exercise 1, task 1.1"
+   },
+   "art": {
+    "de": "Einzelarbeit",
+    "en": "Individual work"
+   },
+   "labels": [
+    "cad",
+    "komplexe-bauteile",
+    "creo",
+    "studium"
+   ],
+   "kachel": "bilder/2026-creo-druckfeder/feder.jpg",
+   "medien": [
+    {
+     "typ": "bild",
+     "src": "bilder/2026-creo-druckfeder/feder.jpg",
+     "text": {
+      "de": "Druckfeder aus Wickeldaten",
+      "en": "Compression spring from winding data"
+     }
+    },
+    {
+     "typ": "3d",
+     "src": "modelle/feder.glb",
+     "vorschau": "bilder/2026-creo-druckfeder/feder.jpg",
+     "text": {
+      "de": "Zum Drehen ziehen",
+      "en": "Drag to rotate"
+     }
+    }
+   ],
+   "steckbrief": {
+    "worum": {
+     "de": "Eine Druckfeder in Creo aus Wickeldaten modelliert.",
+     "en": "A compression spring modelled in Creo from winding data."
+    },
+    "ziel": {
+     "de": "Die Feder so aufbauen, wie sie gewickelt und geschliffen wird.",
+     "en": "Build the spring the way it is wound and ground."
+    },
+    "besonderheiten": {
+     "de": [
+      "Windungen aus den Wickeldaten",
+      "Enden angelegt und plangeschliffen"
+     ],
+     "en": [
+      "Coils from the winding data",
+      "Closed and ground ends"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-creo-fachwerkknoten",
+   "titel": {
+    "de": "Fachwerkknoten aus Flächen",
+    "en": "Truss node from surfaces"
+   },
+   "untertitel": {
+    "de": "Knoten aus Dreh- und n-seitigen Flächen",
+    "en": "Node from revolved and n-sided surfaces"
+   },
+   "relevanz": 1,
+   "status": "fertig",
+   "zeitraum": {
+    "de": "SS 2026",
+    "en": "Summer 2026"
+   },
+   "rahmen": {
+    "de": "Design and Simulation, CAD-Übung 1, Aufgabe 1.11",
+    "en": "Design and Simulation, CAD exercise 1, task 1.11"
+   },
+   "art": {
+    "de": "Einzelarbeit",
+    "en": "Individual work"
+   },
+   "labels": [
+    "cad",
+    "flaechen",
+    "creo",
+    "studium"
+   ],
+   "kachel": "bilder/2026-creo-fachwerkknoten/fachwerkknoten.jpg",
+   "medien": [
+    {
+     "typ": "bild",
+     "src": "bilder/2026-creo-fachwerkknoten/fachwerkknoten.jpg",
+     "text": {
+      "de": "Fachwerkknoten aus Flächen",
+      "en": "Truss node from surfaces"
+     }
+    },
+    {
+     "typ": "3d",
+     "src": "modelle/fachwerkknoten.glb",
+     "vorschau": "bilder/2026-creo-fachwerkknoten/fachwerkknoten.jpg",
+     "text": {
+      "de": "Zum Drehen ziehen",
+      "en": "Drag to rotate"
+     }
+    }
+   ],
+   "steckbrief": {
+    "worum": {
+     "de": "Ein Fachwerkknoten aus Drehflächen, geschlossen mit n-seitigen Flächen.",
+     "en": "A truss node from revolved surfaces, closed with n-sided patches."
+    },
+    "ziel": {
+     "de": "Mehrere Rohre glatt in einem Knoten zusammenführen.",
+     "en": "Join several tubes smoothly in one node."
+    },
+    "besonderheiten": {
+     "de": [
+      "Knoten mit n-seitigen Flächen geschlossen",
+      "Radien aus Tangentialbedingungen"
+     ],
+     "en": [
+      "Node closed with n-sided patches",
+      "Radii from tangency conditions"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-creo-fahrradlenker",
+   "titel": {
+    "de": "Fahrradlenker als Zug-KE",
+    "en": "Bicycle handlebar as a sweep"
+   },
+   "untertitel": {
+    "de": "Rohrverlauf aus einer Skizze",
+    "en": "Tube path from a sketch"
+   },
+   "relevanz": 1,
+   "status": "fertig",
+   "zeitraum": {
+    "de": "SS 2026",
+    "en": "Summer 2026"
+   },
+   "rahmen": {
+    "de": "Design and Simulation, CAD-Übung 1, Aufgabe 1.2",
+    "en": "Design and Simulation, CAD exercise 1, task 1.2"
+   },
+   "art": {
+    "de": "Einzelarbeit",
+    "en": "Individual work"
+   },
+   "labels": [
+    "cad",
+    "komplexe-bauteile",
+    "creo",
+    "studium"
+   ],
+   "kachel": "bilder/2026-creo-fahrradlenker/fahrradlenker.jpg",
+   "medien": [
+    {
+     "typ": "bild",
+     "src": "bilder/2026-creo-fahrradlenker/fahrradlenker.jpg",
+     "text": {
+      "de": "Fahrradlenker als Zug-KE",
+      "en": "Bicycle handlebar as a sweep"
+     }
+    },
+    {
+     "typ": "3d",
+     "src": "modelle/fahrradlenker.glb",
+     "vorschau": "bilder/2026-creo-fahrradlenker/fahrradlenker.jpg",
+     "text": {
+      "de": "Zum Drehen ziehen",
+      "en": "Drag to rotate"
+     }
+    }
+   ],
+   "steckbrief": {
+    "worum": {
+     "de": "Ein Fahrradlenker als Zug-KE entlang einer Skizze.",
+     "en": "A bicycle handlebar as a sweep along a sketch."
+    },
+    "ziel": {
+     "de": "Rohrverläufe aus Skizzen aufbauen.",
+     "en": "Build tube paths from sketches."
+    },
+    "besonderheiten": {
+     "de": [
+      "Rohrprofil entlang einer Leitkurve gezogen"
+     ],
+     "en": [
+      "Tube profile swept along a trajectory"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-creo-federstecker",
+   "titel": {
+    "de": "Federstecker DIN 11024",
+    "en": "Spring cotter pin DIN 11024"
+   },
+   "untertitel": {
+    "de": "Ganze Normreihe in einem Modell",
+    "en": "Full standard series in one model"
+   },
+   "relevanz": 1,
+   "status": "fertig",
+   "zeitraum": {
+    "de": "SS 2026",
+    "en": "Summer 2026"
+   },
+   "rahmen": {
+    "de": "Design and Simulation, CAD-Übung 4, Aufgabe 4.3",
+    "en": "Design and Simulation, CAD exercise 4, task 4.3"
+   },
+   "art": {
+    "de": "Einzelarbeit",
+    "en": "Individual work"
+   },
+   "labels": [
+    "cad",
+    "parametrik",
+    "creo",
+    "studium"
+   ],
+   "kachel": "bilder/2026-creo-federstecker/federstecker.jpg",
+   "medien": [
+    {
+     "typ": "bild",
+     "src": "bilder/2026-creo-federstecker/federstecker.jpg",
+     "text": {
+      "de": "Federstecker DIN 11024",
+      "en": "Spring cotter pin DIN 11024"
+     }
+    },
+    {
+     "typ": "3d",
+     "src": "modelle/federstecker.glb",
+     "vorschau": "bilder/2026-creo-federstecker/federstecker.jpg",
+     "text": {
+      "de": "Zum Drehen ziehen",
+      "en": "Drag to rotate"
+     }
+    }
+   ],
+   "steckbrief": {
+    "worum": {
+     "de": "Federstecker nach DIN 11024 Form E und D in allen Normgrößen.",
+     "en": "Spring cotter pins to DIN 11024 forms E and D in all standard sizes."
+    },
+    "ziel": {
+     "de": "Normteile so anlegen, dass jede Größe mit Normbezeichnung abrufbar ist.",
+     "en": "Set up standard parts so every size is available with its designation."
+    },
+    "besonderheiten": {
+     "de": [
+      "Alle Normgrößen mit Normbezeichnung",
+      "Komponentenschnittstelle für schnellen Einbau"
+     ],
+     "en": [
+      "All standard sizes with designation",
+      "Component interface for quick assembly"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-creo-flasche",
+   "titel": {
+    "de": "Flasche aus Flächen",
+    "en": "Bottle from surfaces"
+   },
+   "untertitel": {
+    "de": "Rund und quadratisch, aus Flächen",
+    "en": "Round and square, built from surfaces"
+   },
+   "relevanz": 1,
+   "status": "fertig",
+   "zeitraum": {
+    "de": "SS 2026",
+    "en": "Summer 2026"
+   },
+   "rahmen": {
+    "de": "Design and Simulation, CAD-Übung 1, Aufgabe 1.6",
+    "en": "Design and Simulation, CAD exercise 1, task 1.6"
+   },
+   "art": {
+    "de": "Einzelarbeit",
+    "en": "Individual work"
+   },
+   "labels": [
+    "cad",
+    "flaechen",
+    "creo",
+    "studium"
+   ],
+   "kachel": "bilder/2026-creo-flasche/flasche.jpg",
+   "medien": [
+    {
+     "typ": "bild",
+     "src": "bilder/2026-creo-flasche/flasche.jpg",
+     "text": {
+      "de": "Flasche aus Flächen",
+      "en": "Bottle from surfaces"
+     }
+    },
+    {
+     "typ": "3d",
+     "src": "modelle/flasche.glb",
+     "vorschau": "bilder/2026-creo-flasche/flasche.jpg",
+     "text": {
+      "de": "Zum Drehen ziehen",
+      "en": "Drag to rotate"
+     }
+    }
+   ],
+   "steckbrief": {
+    "worum": {
+     "de": "Eine Flasche aus Flächen aufgebaut und zu einem Volumen aufgedickt.",
+     "en": "A bottle built from surfaces and thickened into a solid."
+    },
+    "ziel": {
+     "de": "Flächen erzeugen, verschmelzen und aufdicken.",
+     "en": "Create, merge and thicken surfaces."
+    },
+    "besonderheiten": {
+     "de": [
+      "Flasche rund und quadratisch",
+      "Flächen verschmolzen und aufgedickt"
+     ],
+     "en": [
+      "Bottle in round and square form",
+      "Surfaces merged and thickened"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-creo-formeinsaetze",
+   "titel": {
+    "de": "Formeinsätze mit gekrümmtem Boden",
+    "en": "Mould inserts with curved bottom surfaces"
+   },
+   "untertitel": {
+    "de": "Berandungsverbund in 1D und 2D",
+    "en": "Boundary blends in 1D and 2D"
+   },
+   "relevanz": 1,
+   "status": "fertig",
+   "zeitraum": {
+    "de": "SS 2026",
+    "en": "Summer 2026"
+   },
+   "rahmen": {
+    "de": "Design and Simulation, CAD-Übung 1, Aufgabe 1.7",
+    "en": "Design and Simulation, CAD exercise 1, task 1.7"
+   },
+   "art": {
+    "de": "Einzelarbeit",
+    "en": "Individual work"
+   },
+   "labels": [
+    "cad",
+    "flaechen",
+    "creo",
+    "studium"
+   ],
+   "kachel": "bilder/2026-creo-formeinsaetze/formeinsatz-1d.jpg",
+   "medien": [
+    {
+     "typ": "bild",
+     "src": "bilder/2026-creo-formeinsaetze/formeinsatz-1d.jpg",
+     "text": {
+      "de": "Formeinsatz mit 1D-Krümmung",
+      "en": "Mould insert, 1D curvature"
+     }
+    },
+    {
+     "typ": "3d",
+     "src": "modelle/formeinsatz-1d.glb",
+     "vorschau": "bilder/2026-creo-formeinsaetze/formeinsatz-1d.jpg",
+     "text": {
+      "de": "1D-Krümmung, zum Drehen ziehen",
+      "en": "1D curvature, drag to rotate"
+     }
+    },
+    {
+     "typ": "bild",
+     "src": "bilder/2026-creo-formeinsaetze/formeinsatz-2d.jpg",
+     "text": {
+      "de": "Formeinsatz mit 2D-Krümmung",
+      "en": "Mould insert, 2D curvature"
+     }
+    },
+    {
+     "typ": "3d",
+     "src": "modelle/formeinsatz-2d.glb",
+     "vorschau": "bilder/2026-creo-formeinsaetze/formeinsatz-2d.jpg",
+     "text": {
+      "de": "2D-Krümmung, zum Drehen ziehen",
+      "en": "2D curvature, drag to rotate"
+     }
+    }
+   ],
+   "steckbrief": {
+    "worum": {
+     "de": "Zwei Formeinsätze, deren Bodenflächen über Berandungsverbund geformt sind.",
+     "en": "Two mould inserts whose bottom surfaces are shaped with boundary blends."
+    },
+    "ziel": {
+     "de": "Flächen mit ein- und zweidimensionaler Krümmung formen.",
+     "en": "Shape surfaces with one- and two-directional curvature."
+    },
+    "besonderheiten": {
+     "de": [
+      "Boden mit eindimensionaler Krümmung",
+      "Boden mit zweidimensionaler Krümmung"
+     ],
+     "en": [
+      "Bottom surface curved in one direction",
+      "Bottom surface curved in two directions"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-creo-generatives-design",
+   "titel": {
+    "de": "Bauteil aus generativem Design",
+    "en": "Part from generative design"
+   },
+   "untertitel": {
+    "de": "Form aus Lasten, Lagerung und Bauraum",
+    "en": "Shape from loads, supports and design space"
+   },
+   "relevanz": 1,
+   "status": "fertig",
+   "zeitraum": {
+    "de": "SS 2026",
+    "en": "Summer 2026"
+   },
+   "rahmen": {
+    "de": "Design and Simulation, CAD-Übung 3, Aufgabe 3.11",
+    "en": "Design and Simulation, CAD exercise 3, task 3.11"
+   },
+   "art": {
+    "de": "Einzelarbeit",
+    "en": "Individual work"
+   },
+   "labels": [
+    "cad",
+    "additiv",
+    "creo",
+    "studium"
+   ],
+   "kachel": "bilder/2026-creo-generatives-design/generatives-design.jpg",
+   "medien": [
+    {
+     "typ": "bild",
+     "src": "bilder/2026-creo-generatives-design/generatives-design.jpg",
+     "text": {
+      "de": "Bauteil aus generativem Design",
+      "en": "Part from generative design"
+     }
+    }
+   ],
+   "steckbrief": {
+    "worum": {
+     "de": "Ein Bauteil, das Creo per generativem Design erzeugt hat.",
+     "en": "A part generated in Creo with generative design."
+    },
+    "ziel": {
+     "de": "Aus Lasten, Lagerung und Bauraum eine leichte Form ableiten.",
+     "en": "Derive a light shape from loads, supports and design space."
+    },
+    "besonderheiten": {
+     "de": [
+      "Vorgaben: Lasten, Lagerung, Bauraum"
+     ],
+     "en": [
+      "Inputs: loads, supports, design space"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-creo-gitterstruktur",
+   "titel": {
+    "de": "Hebel mit Gitterstruktur",
+    "en": "Lever with lattice structure"
+   },
+   "untertitel": {
+    "de": "Gitter mit konstanter Wandstärke",
+    "en": "Lattice with constant wall thickness"
+   },
+   "relevanz": 1,
+   "status": "fertig",
+   "zeitraum": {
+    "de": "SS 2026",
+    "en": "Summer 2026"
+   },
+   "rahmen": {
+    "de": "Design and Simulation, CAD-Übung 1, Aufgabe 1.13",
+    "en": "Design and Simulation, CAD exercise 1, task 1.13"
+   },
+   "art": {
+    "de": "Einzelarbeit",
+    "en": "Individual work"
+   },
+   "labels": [
+    "cad",
+    "additiv",
+    "creo",
+    "studium"
+   ],
+   "kachel": "bilder/2026-creo-gitterstruktur/gitterstruktur.jpg",
+   "medien": [
+    {
+     "typ": "bild",
+     "src": "bilder/2026-creo-gitterstruktur/gitterstruktur.jpg",
+     "text": {
+      "de": "Hebel mit Gitterstruktur",
+      "en": "Lever with lattice structure"
+     }
+    }
+   ],
+   "steckbrief": {
+    "worum": {
+     "de": "Ein Hebel, in den eine Gitterstruktur eingebracht ist.",
+     "en": "A lever with an embedded lattice structure."
+    },
+    "ziel": {
+     "de": "Eine Gitterstruktur sauber in ein Bauteil einbringen.",
+     "en": "Embed a lattice structure cleanly in a part."
+    },
+    "besonderheiten": {
+     "de": [
+      "Konstante Wandstärke um das Gitter",
+      "Tangentiale Übergänge"
+     ],
+     "en": [
+      "Constant wall thickness around the lattice",
+      "Tangential transitions"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-creo-hohlkoerper",
+   "titel": {
+    "de": "Bohrung am kleinsten Querschnitt",
+    "en": "Hole at the smallest cross-section"
+   },
+   "untertitel": {
+    "de": "Geometrie folgt einer Analyse",
+    "en": "Geometry follows an analysis"
+   },
+   "relevanz": 2,
+   "status": "fertig",
+   "zeitraum": {
+    "de": "SS 2026",
+    "en": "Summer 2026"
+   },
+   "rahmen": {
+    "de": "Design and Simulation, CAD-Übung 2, Aufgabe 2.4",
+    "en": "Design and Simulation, CAD exercise 2, task 2.4"
+   },
+   "art": {
+    "de": "Einzelarbeit",
+    "en": "Individual work"
+   },
+   "labels": [
+    "cad",
+    "cad-analyse",
+    "creo",
+    "studium"
+   ],
+   "kachel": "bilder/2026-creo-hohlkoerper/hohlkoerper.jpg",
+   "medien": [
+    {
+     "typ": "bild",
+     "src": "bilder/2026-creo-hohlkoerper/hohlkoerper.jpg",
+     "text": {
+      "de": "Bohrung am kleinsten Querschnitt",
+      "en": "Hole at the smallest cross-section"
+     }
+    },
+    {
+     "typ": "3d",
+     "src": "modelle/hohlkoerper.glb",
+     "vorschau": "bilder/2026-creo-hohlkoerper/hohlkoerper.jpg",
+     "text": {
+      "de": "Zum Drehen ziehen",
+      "en": "Drag to rotate"
+     }
+    }
+   ],
+   "steckbrief": {
+    "worum": {
+     "de": "Ein Hohlkörper, dessen Bohrung immer am kleinsten Querschnitt sitzt.",
+     "en": "A hollow body whose hole always sits at the smallest cross-section."
+    },
+    "ziel": {
+     "de": "Eigene Analysen entlang einer Leitkurve definieren und Geometrie daran koppeln.",
+     "en": "Define custom analyses along a trajectory and couple geometry to them."
+    },
+    "besonderheiten": {
+     "de": [
+      "Analyse entlang der Leitkurve",
+      "Bohrung wandert mit, wenn sich die Form ändert"
+     ],
+     "en": [
+      "Analysis along the trajectory",
+      "The hole moves when the shape changes"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-creo-kurbelwelle",
+   "titel": {
+    "de": "Kurbelwelle mit minimaler Masse",
+    "en": "Crankshaft with minimum mass"
+   },
+   "untertitel": {
+    "de": "Optimierungsstudie im CAD",
+    "en": "Optimisation study in CAD"
+   },
+   "relevanz": 2,
+   "status": "fertig",
+   "zeitraum": {
+    "de": "SS 2026",
+    "en": "Summer 2026"
+   },
+   "rahmen": {
+    "de": "Design and Simulation, CAD-Übung 2, Aufgabe 2.5",
+    "en": "Design and Simulation, CAD exercise 2, task 2.5"
+   },
+   "art": {
+    "de": "Einzelarbeit",
+    "en": "Individual work"
+   },
+   "labels": [
+    "cad",
+    "cad-analyse",
+    "creo",
+    "studium"
+   ],
+   "kachel": "bilder/2026-creo-kurbelwelle/kurbelwelle.jpg",
+   "medien": [
+    {
+     "typ": "bild",
+     "src": "bilder/2026-creo-kurbelwelle/kurbelwelle.jpg",
+     "text": {
+      "de": "Kurbelwelle nach Optimierung",
+      "en": "Crankshaft after optimisation"
+     }
+    },
+    {
+     "typ": "3d",
+     "src": "modelle/kurbelwelle.glb",
+     "vorschau": "bilder/2026-creo-kurbelwelle/kurbelwelle.jpg",
+     "text": {
+      "de": "Zum Drehen ziehen",
+      "en": "Drag to rotate"
+     }
+    }
+   ],
+   "steckbrief": {
+    "worum": {
+     "de": "Eine Kurbelwelle, deren Masse in Creo per Optimierungsstudie minimiert wurde.",
+     "en": "A crankshaft whose mass was minimised in Creo with an optimisation study."
+    },
+    "ziel": {
+     "de": "Minimale Masse mit dem Schwerpunkt auf der Drehachse.",
+     "en": "Minimum mass with the centre of gravity on the axis of rotation."
+    },
+    "besonderheiten": {
+     "de": [
+      "Masse und Schwerpunkt als Analyse-KE im Modell",
+      "Sensitivitäts-, Durchführbarkeits- und Optimierungsstudie"
+     ],
+     "en": [
+      "Mass and centre of gravity as analysis features in the model",
+      "Sensitivity, feasibility and optimisation study"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-creo-mechanismen",
+   "titel": {
+    "de": "Mechanismen und Bewegungsanalyse",
+    "en": "Mechanisms and motion analysis"
+   },
+   "untertitel": {
+    "de": "Gelenke, Antriebe und Kopplungen in Creo",
+    "en": "Joints, drives and connections in Creo"
+   },
+   "relevanz": 2,
+   "status": "fertig",
+   "zeitraum": {
+    "de": "SS 2026",
+    "en": "Summer 2026"
+   },
+   "rahmen": {
+    "de": "Design and Simulation, CAD-Übung 3, Aufgaben 3.1 bis 3.8",
+    "en": "Design and Simulation, CAD exercise 3, tasks 3.1 to 3.8"
+   },
+   "art": {
+    "de": "Einzelarbeit",
+    "en": "Individual work"
+   },
+   "labels": [
+    "cad",
+    "kinematik",
+    "creo-mechanismus",
+    "studium"
+   ],
+   "kachel": null,
+   "medien": [],
+   "steckbrief": {
+    "worum": {
+     "de": "Bewegliche Baugruppen in Creo Mechanismus aufgebaut, angetrieben und ausgewertet.",
+     "en": "Moving assemblies built, driven and evaluated in Creo Mechanism."
+    },
+    "ziel": {
+     "de": "Bewegungen simulieren und Kollisionen vor dem Bau finden.",
+     "en": "Simulate motion and find collisions before building."
+    },
+    "besonderheiten": {
+     "de": [
+      "Dreh-, Schub-, Zylinder- und Kugelgelenk sowie Kurvenführung",
+      "Servomotoren mit stetigem Anfahrprofil und Sinushub",
+      "Weg, Geschwindigkeit, Beschleunigung, Spurkurven, Bewegungshüllen und Kollisionen",
+      "Zahnrad-, Riemen-, Zahnstangen- und Kurvenscheibenkopplungen"
+     ],
+     "en": [
+      "Pin, slider, cylinder and ball joints plus slot connection",
+      "Servo motors with smooth start profile and sine stroke",
+      "Displacement, velocity, acceleration, trace curves, motion envelopes and collisions",
+      "Gear, belt, rack-and-pinion and cam connections"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-creo-multimaterial-topf",
+   "titel": {
+    "de": "Topf aus zwei Werkstoffen",
+    "en": "Pot made of two materials"
+   },
+   "untertitel": {
+    "de": "Stahltopf mit Titanschicht als Multibody",
+    "en": "Steel pot with titanium layer as multibody"
+   },
+   "relevanz": 1,
+   "status": "fertig",
+   "zeitraum": {
+    "de": "SS 2026",
+    "en": "Summer 2026"
+   },
+   "rahmen": {
+    "de": "Design and Simulation, CAD-Übung 1, Aufgabe 1.12",
+    "en": "Design and Simulation, CAD exercise 1, task 1.12"
+   },
+   "art": {
+    "de": "Einzelarbeit",
+    "en": "Individual work"
+   },
+   "labels": [
+    "cad",
+    "additiv",
+    "creo",
+    "studium"
+   ],
+   "kachel": "bilder/2026-creo-multimaterial-topf/multimaterial-topf.jpg",
+   "medien": [
+    {
+     "typ": "bild",
+     "src": "bilder/2026-creo-multimaterial-topf/multimaterial-topf.jpg",
+     "text": {
+      "de": "Topf aus zwei Körpern",
+      "en": "Pot made of two bodies"
+     }
+    },
+    {
+     "typ": "3d",
+     "src": "modelle/multimaterial-topf.glb",
+     "vorschau": "bilder/2026-creo-multimaterial-topf/multimaterial-topf.jpg",
+     "text": {
+      "de": "Zum Drehen ziehen",
+      "en": "Drag to rotate"
+     }
+    }
+   ],
+   "steckbrief": {
+    "worum": {
+     "de": "Ein Topf aus zwei Körpern mit eigenem Werkstoff je Körper.",
+     "en": "A pot made of two bodies, each with its own material."
+    },
+    "ziel": {
+     "de": "Bauteile aus mehreren Körpern und Werkstoffen aufbauen.",
+     "en": "Build parts from several bodies and materials."
+    },
+    "besonderheiten": {
+     "de": [
+      "Stahltopf mit Titanschicht",
+      "Zwei Körper in einem Bauteil (Multibody)"
+     ],
+     "en": [
+      "Steel pot with titanium layer",
+      "Two bodies in one part (multibody)"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-creo-raendelmutter",
+   "titel": {
+    "de": "Rändelmutter aus einer Familientabelle",
+    "en": "Knurled nut from a family table"
+   },
+   "untertitel": {
+    "de": "Varianten aus einem Modell",
+    "en": "Variants from one model"
+   },
+   "relevanz": 1,
+   "status": "fertig",
+   "zeitraum": {
+    "de": "SS 2026",
+    "en": "Summer 2026"
+   },
+   "rahmen": {
+    "de": "Design and Simulation, CAD-Übung 4, Aufgaben 4.1 und 4.2",
+    "en": "Design and Simulation, CAD exercise 4, tasks 4.1 and 4.2"
+   },
+   "art": {
+    "de": "Einzelarbeit",
+    "en": "Individual work"
+   },
+   "labels": [
+    "cad",
+    "parametrik",
+    "creo",
+    "studium"
+   ],
+   "kachel": "bilder/2026-creo-raendelmutter/raendelmutter.jpg",
+   "medien": [
+    {
+     "typ": "bild",
+     "src": "bilder/2026-creo-raendelmutter/raendelmutter.jpg",
+     "text": {
+      "de": "Rändelmutter aus Familientabelle",
+      "en": "Knurled nut from a family table"
+     }
+    },
+    {
+     "typ": "3d",
+     "src": "modelle/raendelmutter.glb",
+     "vorschau": "bilder/2026-creo-raendelmutter/raendelmutter.jpg",
+     "text": {
+      "de": "Zum Drehen ziehen",
+      "en": "Drag to rotate"
+     }
+    }
+   ],
+   "steckbrief": {
+    "worum": {
+     "de": "Eine Rändelmutter mit allen Varianten in einer Familientabelle.",
+     "en": "A knurled nut with all variants in a family table."
+    },
+    "ziel": {
+     "de": "Varianten über eine Tabelle statt über einzelne Modelle anlegen.",
+     "en": "Create variants through a table instead of separate models."
+    },
+    "besonderheiten": {
+     "de": [
+      "Maße je Variante in der Tabelle",
+      "Elemente je Variante ein- und ausschaltbar"
+     ],
+     "en": [
+      "Dimensions per variant in the table",
+      "Features switched on or off per variant"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-creo-schaltnocken",
+   "titel": {
+    "de": "Schaltnocken über einen Bezugsgraphen",
+    "en": "Shift cam driven by a datum graph"
+   },
+   "untertitel": {
+    "de": "Nutverlauf aus einer Kurve",
+    "en": "Groove path from a graph"
+   },
+   "relevanz": 1,
+   "status": "fertig",
+   "zeitraum": {
+    "de": "SS 2026",
+    "en": "Summer 2026"
+   },
+   "rahmen": {
+    "de": "Design and Simulation, CAD-Übung 1, Aufgabe 1.5",
+    "en": "Design and Simulation, CAD exercise 1, task 1.5"
+   },
+   "art": {
+    "de": "Einzelarbeit",
+    "en": "Individual work"
+   },
+   "labels": [
+    "cad",
+    "komplexe-bauteile",
+    "parametrik",
+    "creo",
+    "studium"
+   ],
+   "kachel": "bilder/2026-creo-schaltnocken/schaltnocken.jpg",
+   "medien": [
+    {
+     "typ": "bild",
+     "src": "bilder/2026-creo-schaltnocken/schaltnocken.jpg",
+     "text": {
+      "de": "Schaltnocken über Bezugsgraph",
+      "en": "Shift cam driven by a datum graph"
+     }
+    }
+   ],
+   "steckbrief": {
+    "worum": {
+     "de": "Ein Schaltnocken, dessen Nut über einen Bezugsgraphen gesteuert wird.",
+     "en": "A shift cam whose groove is driven by a datum graph."
+    },
+    "ziel": {
+     "de": "Konturen über einen Bezugsgraphen steuern.",
+     "en": "Drive contours by a datum graph."
+    },
+    "besonderheiten": {
+     "de": [
+      "Nutverlauf über den Bezugsgraphen änderbar"
+     ],
+     "en": [
+      "Groove path editable through the datum graph"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-creo-schlauchfeder",
+   "titel": {
+    "de": "Schlauchfeder aus Gleichungskurven",
+    "en": "Garter spring from equation curves"
+   },
+   "untertitel": {
+    "de": "Kurven aus Gleichungen und durch Punkte",
+    "en": "Curves from equations and through points"
+   },
+   "relevanz": 1,
+   "status": "fertig",
+   "zeitraum": {
+    "de": "SS 2026",
+    "en": "Summer 2026"
+   },
+   "rahmen": {
+    "de": "Design and Simulation, CAD-Übung 4, Aufgaben 4.5 und 4.6",
+    "en": "Design and Simulation, CAD exercise 4, tasks 4.5 and 4.6"
+   },
+   "art": {
+    "de": "Einzelarbeit",
+    "en": "Individual work"
+   },
+   "labels": [
+    "cad",
+    "komplexe-bauteile",
+    "creo",
+    "studium"
+   ],
+   "kachel": null,
+   "medien": [],
+   "steckbrief": {
+    "worum": {
+     "de": "Eine Schlauchfeder, deren Verlauf aus Gleichungskurven entsteht.",
+     "en": "A garter spring whose path comes from equation curves."
+    },
+    "ziel": {
+     "de": "Kurven aus Gleichungen und krümmungsstetig durch Punkte erzeugen.",
+     "en": "Create curves from equations and curvature-continuous through points."
+    },
+    "besonderheiten": {
+     "de": [
+      "Kurve aus einer Gleichung",
+      "Krümmungsstetig durch Punkte"
+     ],
+     "en": [
+      "Curve from an equation",
+      "Curvature-continuous through points"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-creo-stutzen",
+   "titel": {
+    "de": "Stutzen als Zug-Verbund-KE",
+    "en": "Nozzle as a swept blend"
+   },
+   "untertitel": {
+    "de": "Querschnitt wechselt entlang der Leitkurve",
+    "en": "Cross-section changes along the trajectory"
+   },
+   "relevanz": 1,
+   "status": "fertig",
+   "zeitraum": {
+    "de": "SS 2026",
+    "en": "Summer 2026"
+   },
+   "rahmen": {
+    "de": "Design and Simulation, CAD-Übung 1, Aufgabe 1.3",
+    "en": "Design and Simulation, CAD exercise 1, task 1.3"
+   },
+   "art": {
+    "de": "Einzelarbeit",
+    "en": "Individual work"
+   },
+   "labels": [
+    "cad",
+    "komplexe-bauteile",
+    "creo",
+    "studium"
+   ],
+   "kachel": "bilder/2026-creo-stutzen/stutzen.jpg",
+   "medien": [
+    {
+     "typ": "bild",
+     "src": "bilder/2026-creo-stutzen/stutzen.jpg",
+     "text": {
+      "de": "Stutzen als Zug-Verbund-KE",
+      "en": "Nozzle as a swept blend"
+     }
+    },
+    {
+     "typ": "3d",
+     "src": "modelle/stutzen.glb",
+     "vorschau": "bilder/2026-creo-stutzen/stutzen.jpg",
+     "text": {
+      "de": "Zum Drehen ziehen",
+      "en": "Drag to rotate"
+     }
+    }
+   ],
+   "steckbrief": {
+    "worum": {
+     "de": "Ein Stutzen als Zug-Verbund-KE aus mehreren Querschnitten.",
+     "en": "A nozzle as a swept blend from several sections."
+    },
+    "ziel": {
+     "de": "Profilverläufe mit wechselndem Querschnitt aufbauen.",
+     "en": "Build profiles with changing cross-sections."
+    },
+    "besonderheiten": {
+     "de": [
+      "Querschnitte entlang einer Leitkurve verbunden"
+     ],
+     "en": [
+      "Sections blended along a trajectory"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-creo-tank",
+   "titel": {
+    "de": "Tank mit Füllmarke bei 0,25 l",
+    "en": "Tank with fill mark at 0.25 l"
+   },
+   "untertitel": {
+    "de": "Füllhöhe aus dem Sollvolumen",
+    "en": "Fill height from the target volume"
+   },
+   "relevanz": 2,
+   "status": "fertig",
+   "zeitraum": {
+    "de": "SS 2026",
+    "en": "Summer 2026"
+   },
+   "rahmen": {
+    "de": "Design and Simulation, CAD-Übung 2, Aufgabe 2.6",
+    "en": "Design and Simulation, CAD exercise 2, task 2.6"
+   },
+   "art": {
+    "de": "Einzelarbeit",
+    "en": "Individual work"
+   },
+   "labels": [
+    "cad",
+    "cad-analyse",
+    "creo",
+    "studium"
+   ],
+   "kachel": "bilder/2026-creo-tank/tank.jpg",
+   "medien": [
+    {
+     "typ": "bild",
+     "src": "bilder/2026-creo-tank/tank.jpg",
+     "text": {
+      "de": "Tank mit Marke bei 0,25 l",
+      "en": "Tank with mark at 0.25 l"
+     }
+    },
+    {
+     "typ": "3d",
+     "src": "modelle/tank.glb",
+     "vorschau": "bilder/2026-creo-tank/tank.jpg",
+     "text": {
+      "de": "Zum Drehen ziehen",
+      "en": "Drag to rotate"
+     }
+    }
+   ],
+   "steckbrief": {
+    "worum": {
+     "de": "Ein Tank, bei dem Creo die Füllhöhe für 0,25 l bestimmt.",
+     "en": "A tank where Creo finds the fill height for 0.25 l."
+    },
+    "ziel": {
+     "de": "Eine Füllhöhe für ein Sollvolumen bestimmen.",
+     "en": "Find the fill height for a target volume."
+    },
+    "besonderheiten": {
+     "de": [
+      "Flüssigkeit als eigener Körper",
+      "Marke sitzt genau bei 0,25 l"
+     ],
+     "en": [
+      "Liquid modelled as its own body",
+      "Mark sits exactly at 0.25 l"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-creo-torx-blechschraube",
+   "titel": {
+    "de": "Senk-Blechschraube mit Torx",
+    "en": "Countersunk tapping screw with Torx"
+   },
+   "untertitel": {
+    "de": "Gewinde und Antrieb nach Norm",
+    "en": "Thread and drive to standard"
+   },
+   "relevanz": 1,
+   "status": "fertig",
+   "zeitraum": {
+    "de": "SS 2026",
+    "en": "Summer 2026"
+   },
+   "rahmen": {
+    "de": "Design and Simulation, CAD-Übung 1, Aufgabe 1.8",
+    "en": "Design and Simulation, CAD exercise 1, task 1.8"
+   },
+   "art": {
+    "de": "Einzelarbeit",
+    "en": "Individual work"
+   },
+   "labels": [
+    "cad",
+    "komplexe-bauteile",
+    "creo",
+    "studium"
+   ],
+   "kachel": "bilder/2026-creo-torx-blechschraube/torx-blechschraube.jpg",
+   "medien": [
+    {
+     "typ": "bild",
+     "src": "bilder/2026-creo-torx-blechschraube/torx-blechschraube.jpg",
+     "text": {
+      "de": "Senk-Blechschraube mit Torx",
+      "en": "Countersunk tapping screw with Torx"
+     }
+    },
+    {
+     "typ": "3d",
+     "src": "modelle/torx-blechschraube.glb",
+     "vorschau": "bilder/2026-creo-torx-blechschraube/torx-blechschraube.jpg",
+     "text": {
+      "de": "Zum Drehen ziehen",
+      "en": "Drag to rotate"
+     }
+    }
+   ],
+   "steckbrief": {
+    "worum": {
+     "de": "Eine Senk-Blechschraube ISO 1478 ST 6,3 × 38 mit Innensechsrund.",
+     "en": "A countersunk tapping screw ISO 1478 ST 6.3 × 38 with hexalobular socket."
+    },
+    "ziel": {
+     "de": "Gewinde und Innensechsrund normgerecht modellieren.",
+     "en": "Model thread and hexalobular socket to standard."
+    },
+    "besonderheiten": {
+     "de": [
+      "Blechschraubengewinde ISO 1478",
+      "Innensechsrund (Torx)"
+     ],
+     "en": [
+      "Tapping screw thread ISO 1478",
+      "Hexalobular socket (Torx)"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-creo-wellfederring",
+   "titel": {
+    "de": "Wellfederring über eine Beziehung",
+    "en": "Wave spring washer driven by a relation"
+   },
+   "untertitel": {
+    "de": "Wellenkontur aus einer Gleichung",
+    "en": "Wave contour from an equation"
+   },
+   "relevanz": 1,
+   "status": "fertig",
+   "zeitraum": {
+    "de": "SS 2026",
+    "en": "Summer 2026"
+   },
+   "rahmen": {
+    "de": "Design and Simulation, CAD-Übung 1, Aufgabe 1.4",
+    "en": "Design and Simulation, CAD exercise 1, task 1.4"
+   },
+   "art": {
+    "de": "Einzelarbeit",
+    "en": "Individual work"
+   },
+   "labels": [
+    "cad",
+    "komplexe-bauteile",
+    "parametrik",
+    "creo",
+    "studium"
+   ],
+   "kachel": "bilder/2026-creo-wellfederring/wellfederring.jpg",
+   "medien": [
+    {
+     "typ": "bild",
+     "src": "bilder/2026-creo-wellfederring/wellfederring.jpg",
+     "text": {
+      "de": "Wellfederring über Beziehung",
+      "en": "Wave spring washer driven by a relation"
+     }
+    },
+    {
+     "typ": "3d",
+     "src": "modelle/wellfederring.glb",
+     "vorschau": "bilder/2026-creo-wellfederring/wellfederring.jpg",
+     "text": {
+      "de": "Zum Drehen ziehen",
+      "en": "Drag to rotate"
+     }
+    }
+   ],
+   "steckbrief": {
+    "worum": {
+     "de": "Ein Wellfederring, dessen Querschnitt über eine Beziehung gesteuert wird.",
+     "en": "A wave spring washer whose section is driven by a relation."
+    },
+    "ziel": {
+     "de": "Geometrie über Gleichungen statt über feste Maße steuern.",
+     "en": "Drive geometry by equations instead of fixed dimensions."
+    },
+    "besonderheiten": {
+     "de": [
+      "Wellenkontur mit sin(trajpar · 360 · 10)"
+     ],
+     "en": [
+      "Wave contour with sin(trajpar · 360 · 10)"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-creo-zahnrad",
+   "titel": {
+    "de": "Zahnrad aus Parametern",
+    "en": "Gear from parameters"
+   },
+   "untertitel": {
+    "de": "Modul, Zähnezahl und Breite steuern alles",
+    "en": "Module, tooth count and width drive everything"
+   },
+   "relevanz": 1,
+   "status": "fertig",
+   "zeitraum": {
+    "de": "SS 2026",
+    "en": "Summer 2026"
+   },
+   "rahmen": {
+    "de": "Design and Simulation, CAD-Übung 4, Aufgabe 4.4",
+    "en": "Design and Simulation, CAD exercise 4, task 4.4"
+   },
+   "art": {
+    "de": "Einzelarbeit",
+    "en": "Individual work"
+   },
+   "labels": [
+    "cad",
+    "parametrik",
+    "creo",
+    "studium"
+   ],
+   "kachel": "bilder/2026-creo-zahnrad/zahnrad.jpg",
+   "medien": [
+    {
+     "typ": "bild",
+     "src": "bilder/2026-creo-zahnrad/zahnrad.jpg",
+     "text": {
+      "de": "Zahnrad aus Parametern",
+      "en": "Gear from parameters"
+     }
+    },
+    {
+     "typ": "3d",
+     "src": "modelle/zahnrad.glb",
+     "vorschau": "bilder/2026-creo-zahnrad/zahnrad.jpg",
+     "text": {
+      "de": "Zum Drehen ziehen",
+      "en": "Drag to rotate"
+     }
+    }
+   ],
+   "steckbrief": {
+    "worum": {
+     "de": "Ein Zahnrad, das sich aus Modul, Zähnezahl und Breite aufbaut.",
+     "en": "A gear built from module, tooth count and width."
+    },
+    "ziel": {
+     "de": "Ein Zahnrad über wenige Parameter ändern können.",
+     "en": "Change a gear through a few parameters."
+    },
+    "besonderheiten": {
+     "de": [
+      "Aufbau über Zahnstange und Ringbiegung",
+      "Im Bild mit Modul m = 10"
+     ],
+     "en": [
+      "Built via rack and toroidal bend",
+      "Shown with module m = 10"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-einmassenschwinger",
+   "titel": {
+    "de": "Einmassenschwinger",
+    "en": "Single-degree-of-freedom oscillator"
+   },
+   "untertitel": {
+    "de": "Gedämpfte Schwingung zum Ausprobieren",
+    "en": "Damped oscillation, interactive"
+   },
+   "relevanz": 3,
+   "status": "fertig",
+   "zeitraum": {
+    "de": "WS 2026/27",
+    "en": "Winter 2026/27"
+   },
+   "rahmen": {
+    "de": "Advanced Design and Simulation, CAE 2 Übung 1",
+    "en": "Advanced Design and Simulation, CAE 2 exercise 1"
+   },
+   "labels": [
+    "fem",
+    "strukturdynamik",
+    "python",
+    "studium"
+   ],
+   "kachel": "bilder/2026-einmassenschwinger/schwingungswarte.jpg",
+   "medien": [
+    {
+     "typ": "demo",
+     "extern": true,
+     "url": "https://y4nn1ka.github.io/einmassenschwinger/",
+     "vorschau": "bilder/2026-einmassenschwinger/schwingungswarte.jpg",
+     "text": {
+      "de": "Die interaktive Seite: Zeitverlauf, Phasenporträt, Dämpfungsfälle und Vergrößerungsfunktion",
+      "en": "The interactive page: time response, phase portrait, damping cases and magnification function"
+     }
+    }
+   ],
+   "steckbrief": {
+    "worum": {
+     "de": "Ein gedämpfter Einmassenschwinger, numerisch untersucht und als eigene Seite zum Ausprobieren.",
+     "en": "A damped single-degree-of-freedom oscillator, studied numerically and published as an interactive page."
+    },
+    "ziel": {
+     "de": "Amplituden- und Phasengang verstehen und deuten.",
+     "en": "Understand and interpret amplitude and phase response."
+    },
+    "besonderheiten": {
+     "de": [
+      "Amplituden- und Phasengang",
+      "Code mit KI-Unterstützung, von Yannik nachgerechnet"
+     ],
+     "en": [
+      "Amplitude and phase response",
+      "Code written with AI support, checked by Yannik"
+     ]
+    }
+   },
+   "seitenleiste": [
+    {
+     "typ": "links",
+     "titel": {
+      "de": "Ansehen",
+      "en": "View"
+     },
+     "eintraege": [
+      {
+       "url": "https://y4nn1ka.github.io/einmassenschwinger/",
+       "text": {
+        "de": "Interaktive Seite öffnen",
+        "en": "Open interactive page"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-fem-handrechnung",
+   "titel": {
+    "de": "Balken und Fachwerk gegen Handrechnung",
+    "en": "Beam and truss versus hand calculation"
+   },
+   "untertitel": {
+    "de": "Jedes FE-Ergebnis unabhängig nachgerechnet",
+    "en": "Every FE result checked independently"
+   },
+   "relevanz": 2,
+   "status": "fertig",
+   "zeitraum": {
+    "de": "SS 2026",
+    "en": "Summer 2026"
+   },
+   "rahmen": {
+    "de": "Design and Simulation, FEM-Übung 1 und 2",
+    "en": "Design and Simulation, FEA exercises 1 and 2"
+   },
+   "labels": [
+    "fem",
+    "ergebnisse-pruefen",
+    "fe-modelle",
+    "ansys",
+    "studium"
+   ],
+   "kachel": null,
+   "medien": [],
+   "steckbrief": {
+    "worum": {
+     "de": "Biegebalken und Fachwerk in ANSYS gerechnet und von Hand nachgeprüft.",
+     "en": "Bending beam and truss solved in ANSYS and checked by hand."
+    },
+    "ziel": {
+     "de": "Jedes FE-Ergebnis mit einer unabhängigen Rechnung absichern.",
+     "en": "Back up every FE result with an independent calculation."
+    },
+    "besonderheiten": {
+     "de": [
+      "Durchbiegung von Hand 14,84 mm, im Balkenmodell 14,896 mm",
+      "Stabkräfte von Hand gegen Balken- und Stabwerkmodell",
+      "Knicknachweis der Druckstäbe und Temperaturlastfälle"
+     ],
+     "en": [
+      "Deflection by hand 14.84 mm, beam model 14.896 mm",
+      "Member forces by hand versus beam and truss model",
+      "Buckling check of compression members and thermal load cases"
+     ]
+    }
+   },
+   "seitenleiste": [
+    {
+     "typ": "liste",
+     "titel": {
+      "de": "Geprüft",
+      "en": "Checked"
+     },
+     "punkte": {
+      "de": [
+       "Durchbiegung",
+       "Stabkräfte",
+       "Knicken",
+       "Temperaturlasten"
+      ],
+      "en": [
+       "Deflection",
+       "Member forces",
+       "Buckling",
+       "Thermal loads"
+      ]
+     }
+    }
+   ],
+   "art": {
+    "de": "Teamarbeit zu zweit",
+    "en": "Team of two"
+   }
+  },
+  {
+   "id": "2026-fem-methodik",
+   "titel": {
+    "de": "Schwerlastrolle und Bolzen",
+    "en": "Heavy-duty roller and pin joint"
+   },
+   "untertitel": {
+    "de": "Modell vereinfachen, Lasteinleitung begründen",
+    "en": "Simplify the model, justify the load introduction"
+   },
+   "relevanz": 3,
+   "status": "fertig",
+   "zeitraum": {
+    "de": "SS 2026",
+    "en": "Summer 2026"
+   },
+   "rahmen": {
+    "de": "Design and Simulation, FEM-Übungen 3 und 4",
+    "en": "Design and Simulation, FEA exercises 3 and 4"
+   },
+   "art": {
+    "de": "Teamarbeit zu zweit",
+    "en": "Team of two"
+   },
+   "labels": [
+    "fem",
+    "fe-modelle",
+    "ergebnisse-pruefen",
+    "ansys",
+    "studium"
+   ],
+   "kachel": "bilder/2026-fem-methodik/rolle-symmetriemodell.jpg",
+   "medien": [
+    {
+     "typ": "vergleich",
+     "a": {
+      "src": "bilder/2026-fem-methodik/rolle-gesamtmodell.jpg",
+      "text": {
+       "de": "Gesamtmodell",
+       "en": "Full model"
+      }
+     },
+     "b": {
+      "src": "bilder/2026-fem-methodik/rolle-symmetriemodell.jpg",
+      "text": {
+       "de": "Symmetriemodell",
+       "en": "Symmetry model"
+      }
+     },
+     "text": {
+      "de": "Gleiche Verformung an der Referenzstelle, 57 % weniger Elemente",
+      "en": "Same deformation at the reference point, 57 % fewer elements"
+     }
+    },
+    {
+     "typ": "bild",
+     "src": "bilder/2026-fem-methodik/bolzen-variante-1.jpg",
+     "text": {
+      "de": "Bolzen, Variante 1",
+      "en": "Pin joint, variant 1"
+     }
+    },
+    {
+     "typ": "bild",
+     "src": "bilder/2026-fem-methodik/bolzen-variante-2.jpg",
+     "text": {
+      "de": "Bolzen, Variante 2 (gewählt)",
+      "en": "Pin joint, variant 2 (chosen)"
+     }
+    }
+   ],
+   "steckbrief": {
+    "worum": {
+     "de": "Eine Schwerlastrolle und eine Bolzenverbindung in linearer Statik.",
+     "en": "A heavy-duty roller and a pin joint in linear statics."
+    },
+    "ziel": {
+     "de": "Rechenaufwand senken, ohne das Ergebnis zu verfälschen, und die Lasteinleitung begründet wählen.",
+     "en": "Cut computing effort without distorting the result, and choose the load introduction with a reason."
+    },
+    "besonderheiten": {
+     "de": [
+      "Rolle als Gesamt-, Symmetrie- und vereinfachtes Symmetriemodell verglichen",
+      "Vier Arten der Lasteinleitung am Bolzen gerechnet",
+      "Spannung unter Punktlast als Singularität erkannt, Last verteilt eingeleitet"
+     ],
+     "en": [
+      "Roller compared as full, symmetry and simplified symmetry model",
+      "Four ways of introducing the load on the pin computed",
+      "Stress under a point load identified as a singularity, load applied over an area"
+     ]
+    }
+   },
+   "seitenleiste": [
+    {
+     "typ": "tabelle",
+     "titel": {
+      "de": "Ergebnisse",
+      "en": "Results"
+     },
+     "zeilen": [
+      [
+       {
+        "de": "Elemente Rolle",
+        "en": "Roller elements"
+       },
+       {
+        "de": "237 477 → 101 121",
+        "en": "237,477 → 101,121"
+       }
+      ],
+      [
+       {
+        "de": "Rechenzeit",
+        "en": "Solve time"
+       },
+       {
+        "de": "22,2 s → 17,8 s",
+        "en": "22.2 s → 17.8 s"
+       }
+      ],
+      [
+       {
+        "de": "Verformung Referenz",
+        "en": "Reference deformation"
+       },
+       {
+        "de": "0,0195 mm in beiden Modellen",
+        "en": "0.0195 mm in both models"
+       }
+      ],
+      [
+       {
+        "de": "Bolzen max. Spannung",
+        "en": "Pin max. stress"
+       },
+       {
+        "de": "31,7 bis 83,5 MPa je Variante",
+        "en": "31.7 to 83.5 MPa per variant"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-fotobox",
+   "titel": {
+    "de": "Fotobox",
+    "en": "Photo box"
+   },
+   "untertitel": {
+    "de": "Modular aus dem 3D-Drucker, Montage ohne Werkzeug",
+    "en": "Modular, 3D-printed, assembled without tools"
+   },
+   "relevanz": 2,
+   "status": "fertig",
+   "zeitraum": "11/2026",
+   "rahmen": {
+    "de": "Tutorium",
+    "en": "Tutorial"
+   },
+   "art": {
+    "de": "Eigenes Projekt",
+    "en": "Personal project"
+   },
+   "labels": [
+    "cad",
+    "baugruppen",
+    "additiv",
+    "creo",
+    "eigenes-projekt"
+   ],
+   "kachel": "bilder/2026-fotobox/neukonstruktion.jpg",
+   "medien": [
+    {
+     "typ": "bild",
+     "src": "bilder/2026-fotobox/neukonstruktion.jpg",
+     "text": {
+      "de": "Baugruppe in Creo",
+      "en": "Assembly in Creo"
+     }
+    },
+    {
+     "typ": "3d",
+     "src": "modelle/fotobox.glb",
+     "vorschau": "bilder/2026-fotobox/neukonstruktion.jpg",
+     "text": {
+      "de": "Zum Drehen ziehen",
+      "en": "Drag to rotate"
+     },
+     "hinweise": [
+      {
+       "text": {
+        "de": "Halter mit Achtkantfuß, 8 Stellungen",
+        "en": "Holder with octagonal base, 8 positions"
+       },
+       "position": "0.142m 0.05m -0.115m",
+       "normale": "0m 1m 0m"
+      },
+      {
+       "text": {
+        "de": "Pfosten steckt im Deckrahmen",
+        "en": "Post plugs into the top frame"
+       },
+       "position": "0.29m 0.37m -0.229m",
+       "normale": "0m 1m 0m"
+      },
+      {
+       "text": {
+        "de": "Blechwand eingeschoben",
+        "en": "Sheet metal wall slides in"
+       },
+       "position": "0.05m 0.25m 0.002m",
+       "normale": "0m 0m -1m"
+      }
+     ]
+    }
+   ],
+   "steckbrief": {
+    "worum": {
+     "de": "Eine Fotobox für Produktfotos schwerer HSK63-Werkzeughalter.",
+     "en": "A photo box for product photos of heavy HSK63 tool holders."
+    },
+    "ziel": {
+     "de": "Modular aufbauen, alle Teile aus dem 3D-Drucker, Montage ohne Werkzeug.",
+     "en": "Modular design, all parts 3D-printed, assembly without tools."
+    },
+    "besonderheiten": {
+     "de": [
+      "Rahmen aus Bodenrahmen, Pfosten und Deckrahmen, Blechwände eingeschoben",
+      "Halter mit Achtkantfuß, in acht Stellungen à 45° drehbar",
+      "0,2 mm Spiel je Seite am Achtkant"
+     ],
+     "en": [
+      "Frame of base frame, posts and top frame with slide-in sheet metal walls",
+      "Holder with octagonal base, rotatable in eight 45° steps",
+      "0.2 mm clearance per side on the octagon"
+     ]
+    }
+   },
+   "seitenleiste": [
+    {
+     "typ": "tabelle",
+     "titel": {
+      "de": "Technische Daten",
+      "en": "Technical data"
+     },
+     "zeilen": [
+      [
+       {
+        "de": "Grundplatte",
+        "en": "Base plate"
+       },
+       "288 × 244 × 14 mm"
+      ],
+      [
+       {
+        "de": "Halter",
+        "en": "Holder"
+       },
+       {
+        "de": "Achtkant SW 40",
+        "en": "Octagon, 40 mm across flats"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-greifer",
+   "titel": {
+    "de": "Greifer mit Skelettmodell",
+    "en": "Gripper driven by a skeleton model"
+   },
+   "untertitel": {
+    "de": "Ein Skelettmodell steuert 14 Teile",
+    "en": "One skeleton model drives 14 parts"
+   },
+   "relevanz": 4,
+   "status": "fertig",
+   "zeitraum": {
+    "de": "SS 2026",
+    "en": "Summer 2026"
+   },
+   "rahmen": {
+    "de": "Design and Simulation, CAD-Übung 2",
+    "en": "Design and Simulation, CAD exercise 2"
+   },
+   "art": {
+    "de": "Einzelarbeit",
+    "en": "Individual work"
+   },
+   "labels": [
+    "cad",
+    "skelettmodell",
+    "baugruppen",
+    "creo",
+    "studium"
+   ],
+   "kachel": "bilder/2026-greifer/greifer.jpg",
+   "medien": [
+    {
+     "typ": "bild",
+     "src": "bilder/2026-greifer/greifer.jpg",
+     "text": {
+      "de": "Baugruppe",
+      "en": "Assembly"
+     }
+    },
+    {
+     "typ": "3d",
+     "src": "modelle/greifer.glb",
+     "vorschau": "bilder/2026-greifer/greifer.jpg",
+     "text": {
+      "de": "Zum Drehen ziehen",
+      "en": "Drag to rotate"
+     }
+    },
+    {
+     "typ": "vergleich",
+     "a": {
+      "src": "bilder/2026-greifer/winkel-180.jpg",
+      "text": "180°"
+     },
+     "b": {
+      "src": "bilder/2026-greifer/winkel-110.jpg",
+      "text": "110°"
+     },
+     "text": {
+      "de": "Nur ein Maß im Skelett geändert, alle Teile folgen",
+      "en": "Only one dimension changed in the skeleton, all parts follow"
+     }
+    },
+    {
+     "typ": "bild",
+     "src": "bilder/2026-greifer/skelett.jpg",
+     "text": {
+      "de": "Skelettmodell mit Bezugsachsen und Kurven",
+      "en": "Skeleton model with datum axes and curves"
+     }
+    }
+   ],
+   "steckbrief": {
+    "worum": {
+     "de": "Ein Federgreifer aus 14 Teilen und zwei Unterbaugruppen.",
+     "en": "A spring gripper made of 14 parts and two subassemblies."
+    },
+    "ziel": {
+     "de": "Eine Änderung im Skelett soll sich ohne Nacharbeit auf alle Bauteile übertragen.",
+     "en": "A change in the skeleton should carry over to all parts without rework."
+    },
+    "besonderheiten": {
+     "de": [
+      "Zentrales Skelettmodell mit dem steuernden Öffnungswinkel",
+      "Bauteile und Unterbaugruppen referenzieren nur das Skelett",
+      "Feder als Spiralzug mit angelegten Enden"
+     ],
+     "en": [
+      "Central skeleton model holding the controlling opening angle",
+      "Parts and subassemblies reference only the skeleton",
+      "Spring modelled as a helical sweep with closed ends"
+     ]
+    }
+   },
+   "seitenleiste": [
+    {
+     "typ": "tabelle",
+     "titel": {
+      "de": "Kennzahlen",
+      "en": "Key figures"
+     },
+     "zeilen": [
+      [
+       {
+        "de": "Umfang",
+        "en": "Scope"
+       },
+       {
+        "de": "14 Teile, Skelett, 2 Unterbaugruppen",
+        "en": "14 parts, skeleton, 2 subassemblies"
+       }
+      ],
+      [
+       {
+        "de": "Steuernder Winkel",
+        "en": "Controlling angle"
+       },
+       "110° … 180°"
+      ],
+      [
+       {
+        "de": "Feder",
+        "en": "Spring"
+       },
+       {
+        "de": "d 0,9 mm · Dm 14 mm · L0 29 mm",
+        "en": "d 0.9 mm · Dm 14 mm · L0 29 mm"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-labelhalter-aufnahme",
+   "titel": {
+    "de": "Magnetische Labelhalter-Aufnahme",
+    "en": "Magnetic label holder mount"
+   },
+   "untertitel": {
+    "de": "Eigene Konstruktion für die Werkzeugverwaltung im Labor",
+    "en": "My own design for tool management in the lab"
+   },
+   "relevanz": 3,
+   "status": "fertig",
+   "zeitraum": {
+    "de": "SS 2026",
+    "en": "Summer 2026"
+   },
+   "rahmen": {
+    "de": "Projekt 1 „Make Chipping Easy“",
+    "en": "Project 1 \"Make Chipping Easy\""
+   },
+   "art": {
+    "de": "Eigene Konstruktion im Team zu dritt",
+    "en": "My own design in a team of three"
+   },
+   "labels": [
+    "cad",
+    "studium"
+   ],
+   "kachel": "bilder/2026-labelhalter-aufnahme/aufnahme.jpg",
+   "medien": [
+    {
+     "typ": "bild",
+     "src": "bilder/2026-labelhalter-aufnahme/aufnahme.jpg",
+     "text": {
+      "de": "Labelhalter-Aufnahme im CAD",
+      "en": "Label holder mount in CAD"
+     }
+    }
+   ],
+   "steckbrief": {
+    "worum": {
+     "de": "Eine magnetische Aufnahme für Labelhalter an der Grob G550T, entstanden im Teamprojekt „Make Chipping Easy“ zur Werkzeugverwaltung im Zerspanungslabor.",
+     "en": "A magnetic mount for label holders on the Grob G550T, created in the team project \"Make Chipping Easy\" on tool management in the machining lab."
+    },
+    "ziel": {
+     "de": "Labelhalter direkt an der Maschine aufnehmen.",
+     "en": "Hold label holders directly on the machine."
+    },
+    "besonderheiten": {
+     "de": [
+      "Eigene Konstruktion im Teamprojekt",
+      "Magnetisch befestigt an der Maschine",
+      "Im Projekt Projektleiter"
+     ],
+     "en": [
+      "My own design within the team project",
+      "Magnetically attached to the machine",
+      "Project lead"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-labor-werkzeugmaschinen",
+   "titel": {
+    "de": "Schwingungen an Werkzeugmaschinen",
+    "en": "Vibrations in machine tools"
+   },
+   "untertitel": {
+    "de": "Messdiagramme ausgewertet, Hilfsmassedämpfer",
+    "en": "Measurement plots evaluated, auxiliary mass damper"
+   },
+   "relevanz": 1,
+   "status": "fertig",
+   "zeitraum": {
+    "de": "WS 2026/27",
+    "en": "Winter 2026/27"
+   },
+   "rahmen": {
+    "de": "Werkzeugmaschinen, Labor",
+    "en": "Machine tools, lab"
+   },
+   "art": {
+    "de": "Eigener Bericht",
+    "en": "Own report"
+   },
+   "labels": [
+    "labor",
+    "messen",
+    "studium"
+   ],
+   "kachel": "bilder/2026-labor-werkzeugmaschinen/konsolfraesmaschine.jpg",
+   "medien": [
+    {
+     "typ": "bild",
+     "src": "bilder/2026-labor-werkzeugmaschinen/konsolfraesmaschine.jpg",
+     "text": {
+      "de": "Konsolfräsmaschine im Labor, am Ausleger der blaue Hilfsmassedämpfer",
+      "en": "Knee-type milling machine in the lab, blue auxiliary mass damper on the overarm"
+     }
+    },
+    {
+     "typ": "bild",
+     "src": "bilder/2026-labor-werkzeugmaschinen/messpunkte.jpg",
+     "text": {
+      "de": "Messpunkte B1 bis B3 am Ausleger und am Frästisch, eigene Skizze",
+      "en": "Measuring points B1 to B3 on overarm and table, my own sketch"
+     }
+    },
+    {
+     "typ": "bild",
+     "src": "bilder/2026-labor-werkzeugmaschinen/schwingform-67hz.jpg",
+     "text": {
+      "de": "Gedeutete Schwingform bei ca. 67 Hz",
+      "en": "Inferred mode shape at about 67 Hz"
+     }
+    },
+    {
+     "typ": "bild",
+     "src": "bilder/2026-labor-werkzeugmaschinen/hilfsmassendaempfer.jpg",
+     "text": {
+      "de": "Aufbau des Hilfsmassedämpfers",
+      "en": "Design of the auxiliary mass damper"
+     }
+    }
+   ],
+   "steckbrief": {
+    "worum": {
+     "de": "Auswertung von Schwingungsmessungen an Werkzeugmaschinen.",
+     "en": "Evaluation of vibration measurements on machine tools."
+    },
+    "ziel": {
+     "de": "Schwingungen deuten und eine Gegenmaßnahme bewerten.",
+     "en": "Interpret vibrations and assess a countermeasure."
+    },
+    "besonderheiten": {
+     "de": [
+      "Eigenfrequenzen aus Sweep und FFT: ca. 67, 97 und 109 Hz",
+      "Schwingform des Auslegers aus drei Beschleunigungssensoren gedeutet",
+      "Vorgegebene Messdiagramme ausgewertet",
+      "Fräsversuch in den Diagrammen: Spitzen mit Hilfsmassedämpfer ca. 40 statt 300 m/s²"
+     ],
+     "en": [
+      "Natural frequencies from sweep and FFT: about 67, 97 and 109 Hz",
+      "Mode shape of the overarm interpreted from three accelerometers",
+      "Evaluation of given measurement plots",
+      "Milling test in the plots: peaks with auxiliary mass damper about 40 instead of 300 m/s²"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-portalfraesmaschine",
+   "titel": {
+    "de": "Portalfräsmaschine",
+    "en": "Gantry milling machine"
+   },
+   "untertitel": {
+    "de": "Erste Eigenform liegt im Betriebsband",
+    "en": "First natural frequency lies in the operating band"
+   },
+   "relevanz": 4,
+   "status": "fertig",
+   "zeitraum": {
+    "de": "WS 2026/27",
+    "en": "Winter 2026/27"
+   },
+   "rahmen": {
+    "de": "Advanced Design and Simulation, CAE 2 Übung 3",
+    "en": "Advanced Design and Simulation, CAE 2 exercise 3"
+   },
+   "art": {
+    "de": "Einzelarbeit",
+    "en": "Individual work"
+   },
+   "labels": [
+    "fem",
+    "strukturdynamik",
+    "fe-modelle",
+    "ansys",
+    "studium"
+   ],
+   "kachel": "bilder/2026-portalfraesmaschine/statik-verformung.jpg",
+   "medien": [
+    {
+     "typ": "bild",
+     "src": "bilder/2026-portalfraesmaschine/statik-verformung.jpg",
+     "text": {
+      "de": "Statische Verformung",
+      "en": "Static deformation"
+     }
+    },
+    {
+     "typ": "bild",
+     "src": "bilder/2026-portalfraesmaschine/frequenzgang-z.jpg",
+     "text": {
+      "de": "Frequenzgang in z",
+      "en": "Frequency response in z"
+     }
+    },
+    {
+     "typ": "bild",
+     "src": "bilder/2026-portalfraesmaschine/fe-netz.jpg",
+     "text": {
+      "de": "FE-Netz, 10 mm",
+      "en": "FE mesh, 10 mm"
+     }
+    }
+   ],
+   "steckbrief": {
+    "worum": {
+     "de": "Schwingungsverhalten eines Maschinenportals mit Fräskopf unter periodischer Last.",
+     "en": "Vibration behaviour of a machine gantry with milling head under periodic load."
+    },
+    "ziel": {
+     "de": "Prüfen, wie der Fräskopf im Betriebsband 40 bis 55 Hz reagiert und welche Richtung kritisch ist.",
+     "en": "Check how the milling head responds in the 40 to 55 Hz operating band and which direction is critical."
+    },
+    "besonderheiten": {
+     "de": [
+      "Statik, Modalanalyse bis 200 Hz und harmonische Analyse mit modaler Superposition",
+      "20 Moden, 2 % Dämpfung, Netz 10 mm mit SOLID186, Werkstoff S355",
+      "Empfehlung: Betrieb nahe 50,5 Hz meiden, Abstützung in z prüfen"
+     ],
+     "en": [
+      "Static analysis, modal analysis up to 200 Hz and harmonic analysis by modal superposition",
+      "20 modes, 2 % damping, 10 mm mesh with SOLID186, steel S355",
+      "Recommendation: avoid operation near 50.5 Hz and check a support in z"
+     ]
+    }
+   },
+   "seitenleiste": [
+    {
+     "typ": "tabelle",
+     "titel": {
+      "de": "Ergebnisse",
+      "en": "Results"
+     },
+     "zeilen": [
+      [
+       "Mode 1",
+       {
+        "de": "50,5 Hz, kippt in z",
+        "en": "50.5 Hz, tilting in z"
+       }
+      ],
+      [
+       {
+        "de": "Statisch z",
+        "en": "Static z"
+       },
+       {
+        "de": "1,186 mm bei 1000 N",
+        "en": "1.186 mm at 1000 N"
+       }
+      ],
+      [
+       {
+        "de": "Dynamisch z",
+        "en": "Dynamic z"
+       },
+       {
+        "de": "12,56 mm bei 50,25 Hz",
+        "en": "12.56 mm at 50.25 Hz"
+       }
+      ],
+      [
+       {
+        "de": "Überhöhung",
+        "en": "Amplification"
+       },
+       {
+        "de": "V = 10,6",
+        "en": "V = 10.6"
+       }
+      ]
+     ]
+    },
+    {
+     "typ": "kasten",
+     "stil": "ergebnis",
+     "titel": {
+      "de": "Kernaussage",
+      "en": "Key finding"
+     },
+     "text": {
+      "de": "Die erste Eigenform liegt mitten im Betriebsband.",
+      "en": "The first natural frequency lies right in the operating band."
+     }
+    }
+   ],
+   "text_html": {
+    "de": "<h2>Modell</h2>\n<p>Das Portal wurde mit 10 mm Elementgröße und quadratischen Volumenelementen (SOLID186) vernetzt, Werkstoff S355.</p>\n<div class=\"bildreihe\">\n<figure><img src=\"bilder/2026-portalfraesmaschine/fe-netz.jpg\" alt=\"FE-Netz\"><figcaption>FE-Netz, 10 mm</figcaption></figure>\n<figure><img src=\"bilder/2026-portalfraesmaschine/statik-verformung.jpg\" alt=\"Statische Verformung\"><figcaption>Statische Verformung</figcaption></figure>\n</div>\n<h2>Vorgehen</h2>\n<ol>\n<li>Statik bei 1000 N in x und z</li>\n<li>Modalanalyse bis 200 Hz</li>\n<li>Harmonische Analyse mit modaler Superposition aus 20 Moden und 2 % Dämpfung</li>\n</ol>\n<div class=\"callout\" data-typ=\"wichtig\"><div class=\"callout-titel\">Empfehlung</div><div class=\"callout-inhalt\"><p>Betrieb nahe 50,5 Hz meiden und eine Abstützung in z als Variante prüfen.</p></div></div>",
+    "en": "<h2>Model</h2>\n<p>The gantry was meshed with a 10 mm element size and quadratic solid elements (SOLID186), steel S355.</p>\n<div class=\"bildreihe\">\n<figure><img src=\"bilder/2026-portalfraesmaschine/fe-netz.jpg\" alt=\"FE mesh\"><figcaption>FE mesh, 10 mm</figcaption></figure>\n<figure><img src=\"bilder/2026-portalfraesmaschine/statik-verformung.jpg\" alt=\"Static deformation\"><figcaption>Static deformation</figcaption></figure>\n</div>\n<h2>Approach</h2>\n<ol>\n<li>Static analysis at 1000 N in x and z</li>\n<li>Modal analysis up to 200 Hz</li>\n<li>Harmonic analysis by modal superposition of 20 modes with 2 % damping</li>\n</ol>\n<div class=\"callout\" data-typ=\"wichtig\"><div class=\"callout-titel\">Recommendation</div><div class=\"callout-inhalt\"><p>Avoid operation near 50.5 Hz and check a support in z as a design variant.</p></div></div>"
+   }
+  },
+  {
+   "id": "2026-rasierer",
+   "titel": {
+    "de": "Rasierer",
+    "en": "Electric shaver"
+   },
+   "untertitel": {
+    "de": "Gehäuse aus Freiformflächen",
+    "en": "Housing built from freeform surfaces"
+   },
+   "relevanz": 3,
+   "status": "fertig",
+   "zeitraum": {
+    "de": "WS 2026/27",
+    "en": "Winter 2026/27"
+   },
+   "rahmen": {
+    "de": "Advanced Design and Simulation, CAD 3 Thema 1",
+    "en": "Advanced Design and Simulation, CAD 3 topic 1"
+   },
+   "art": {
+    "de": "Einzelarbeit",
+    "en": "Individual work"
+   },
+   "labels": [
+    "cad",
+    "freiform",
+    "skelettmodell",
+    "baugruppen",
+    "creo",
+    "studium"
+   ],
+   "kachel": "bilder/2026-rasierer/rendering-vorne.jpg",
+   "medien": [
+    {
+     "typ": "bild",
+     "src": "bilder/2026-rasierer/rendering-vorne.jpg",
+     "text": {
+      "de": "Rendering vorne",
+      "en": "Front rendering"
+     }
+    },
+    {
+     "typ": "3d",
+     "src": "modelle/rasierer.glb",
+     "vorschau": "bilder/2026-rasierer/rendering-vorne.jpg",
+     "text": {
+      "de": "Zum Drehen ziehen",
+      "en": "Drag to rotate"
+     }
+    },
+    {
+     "typ": "bild",
+     "src": "bilder/2026-rasierer/rendering-hinten.jpg",
+     "text": {
+      "de": "Rendering hinten",
+      "en": "Rear rendering"
+     }
+    },
+    {
+     "typ": "bild",
+     "src": "bilder/2026-rasierer/rasierer-explosion.jpg",
+     "text": {
+      "de": "Explosion",
+      "en": "Exploded view"
+     }
+    }
+   ],
+   "steckbrief": {
+    "worum": {
+     "de": "Das Gehäuse eines elektrischen Rasierers, modelliert mit Freiformflächen und gerendert.",
+     "en": "The housing of an electric shaver, modelled with freeform surfaces and rendered."
+    },
+    "ziel": {
+     "de": "Eine durchgehend glatte Form, die sich in Ober- und Unterschale teilen lässt.",
+     "en": "A smooth overall shape that can be split into an upper and a lower shell."
+    },
+    "besonderheiten": {
+     "de": [
+      "Grundkörper mit dem Style Tool, dazu Designrippen und Vertiefungsflächen",
+      "Ober- und Unterschale aus einem Master-Modell mit Skelett abgeleitet",
+      "Renderings in RAL-Farben"
+     ],
+     "en": [
+      "Base body in the Style tool, plus design ribs and recessed surfaces",
+      "Upper and lower shell derived from a master model with skeleton",
+      "Renderings in RAL colours"
+     ]
+    }
+   },
+   "seitenleiste": [
+    {
+     "typ": "tabelle",
+     "titel": {
+      "de": "Kennzahlen",
+      "en": "Key figures"
+     },
+     "zeilen": [
+      [
+       {
+        "de": "Baugruppe",
+        "en": "Assembly"
+       },
+       {
+        "de": "Gehäuse oben und unten, Kopf, Trimmer, Motor, Platine",
+        "en": "Upper and lower housing, head, trimmer, motor, circuit board"
+       }
+      ],
+      [
+       {
+        "de": "Methode",
+        "en": "Method"
+       },
+       {
+        "de": "Master-Modell, Teile abgeleitet",
+        "en": "Master model, parts derived"
+       }
+      ],
+      [
+       {
+        "de": "Programme",
+        "en": "Software"
+       },
+       "Creo Parametric, Style, Render"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-schneckengetriebe-mbd",
+   "titel": {
+    "de": "Schneckengetriebe mit MBD",
+    "en": "Worm gearbox with MBD"
+   },
+   "untertitel": {
+    "de": "Toleranzen direkt am 3D-Modell",
+    "en": "Tolerances defined directly on the 3D model"
+   },
+   "relevanz": 3,
+   "status": "laufend",
+   "zeitraum": {
+    "de": "WS 2026/27, Abgabe 01/2027",
+    "en": "Winter 2026/27, due 01/2027"
+   },
+   "rahmen": {
+    "de": "Advanced Design and Simulation, CAD 3 Thema 4",
+    "en": "Advanced Design and Simulation, CAD 3 topic 4"
+   },
+   "art": {
+    "de": "Einzelarbeit",
+    "en": "Individual work"
+   },
+   "labels": [
+    "cad",
+    "toleranzen",
+    "creo",
+    "studium"
+   ],
+   "kachel": "bilder/2026-schneckengetriebe-mbd/schneckengetriebe-unscharf.jpg",
+   "medien": [
+    {
+     "typ": "bild",
+     "src": "bilder/2026-schneckengetriebe-mbd/schneckengetriebe-unscharf.jpg",
+     "text": {
+      "de": "Kursmodell, bewusst unscharf",
+      "en": "Course model, intentionally blurred"
+     }
+    }
+   ],
+   "steckbrief": {
+    "worum": {
+     "de": "Gehäuse und Schneckenwelle eines Schneckengetriebes ohne Zeichnung beschreiben.",
+     "en": "Describe the housing and worm shaft of a worm gearbox without a drawing."
+    },
+    "ziel": {
+     "de": "Maße, Toleranzen und Passungen nach ISO GPS als PMI direkt am 3D-Modell.",
+     "en": "Dimensions, tolerances and fits according to ISO GPS as PMI directly on the 3D model."
+    },
+    "besonderheiten": {
+     "de": [
+      "Läuft bis zum Testat im Januar 2027",
+      "Das Modell stellt der Kurs, deshalb nur unscharf gezeigt"
+     ],
+     "en": [
+      "In progress until the review in January 2027",
+      "The model is provided by the course, so it is shown blurred"
+     ]
+    }
+   },
+   "seitenleiste": []
+  },
+  {
+   "id": "2026-torxgetriebe",
+   "titel": {
+    "de": "Torxgetriebe",
+    "en": "Torx gear pair"
+   },
+   "untertitel": {
+    "de": "Gegenrad aus der Bewegung erzeugt",
+    "en": "Mating gear generated from the motion"
+   },
+   "relevanz": 5,
+   "status": "fertig",
+   "zeitraum": {
+    "de": "SS 2026",
+    "en": "Summer 2026"
+   },
+   "rahmen": {
+    "de": "Design and Simulation, CAD-Übung 3",
+    "en": "Design and Simulation, CAD exercise 3"
+   },
+   "art": {
+    "de": "Einzelarbeit",
+    "en": "Individual work"
+   },
+   "labels": [
+    "cad",
+    "kinematik",
+    "creo",
+    "creo-mechanismus",
+    "studium"
+   ],
+   "kachel": "bilder/2026-torxgetriebe/torxgetriebe.jpg",
+   "medien": [
+    {
+     "typ": "video",
+     "src": "modelle/torxgetriebe.mp4",
+     "vorschau": "modelle/torxgetriebe-poster.jpg",
+     "schleife": true,
+     "text": {
+      "de": "Bewegungsanalyse in Creo: zwei Servomotoren mit je 36 °/s",
+      "en": "Motion analysis in Creo: two servo motors at 36 °/s each"
+     }
+    },
+    {
+     "typ": "3d",
+     "src": "modelle/torxgetriebe.glb",
+     "vorschau": "modelle/torxgetriebe-poster.jpg",
+     "text": {
+      "de": "Zum Drehen ziehen",
+      "en": "Drag to rotate"
+     }
+    },
+    {
+     "typ": "bild",
+     "src": "bilder/2026-torxgetriebe/torxgetriebe.jpg",
+     "text": {
+      "de": "Torxrad mit Gegenrad",
+      "en": "Torx wheel with mating gear"
+     }
+    }
+   ],
+   "steckbrief": {
+    "worum": {
+     "de": "Ein Getriebe aus einem 40-fach vergrößerten Torx-Profil und einem passenden Gegenrad.",
+     "en": "A gear pair made of a Torx profile scaled up 40 times and a matching mating gear."
+    },
+    "ziel": {
+     "de": "Das Gegenrad so erzeugen, dass beide Räder abrollen, und das Getriebe beweglich abgeben.",
+     "en": "Generate the mating gear so that both wheels roll on each other, and deliver the gear pair as a working mechanism."
+    },
+    "besonderheiten": {
+     "de": [
+      "Gegenrad per Kurvenscheibensynthese aus der Bewegung abgeleitet, nicht frei gezeichnet",
+      "Baugruppe mit Gelenken und zwei Servomotoren",
+      "In derselben Übung neun weitere bewegliche Baugruppen, etwa Scheibenwischer und Taumelscheibenpumpe"
+     ],
+     "en": [
+      "Mating gear derived from the motion by cam synthesis instead of being drawn freehand",
+      "Assembly with joints and two servo motors",
+      "Nine further moving assemblies in the same exercise, such as a windscreen wiper and a swash plate pump"
+     ]
+    }
+   },
+   "seitenleiste": [
+    {
+     "typ": "tabelle",
+     "titel": {
+      "de": "Technische Daten",
+      "en": "Technical data"
+     },
+     "zeilen": [
+      [
+       {
+        "de": "Profil",
+        "en": "Profile"
+       },
+       {
+        "de": "Torx, 40-fach vergrößert",
+        "en": "Torx, scaled up 40×"
+       }
+      ],
+      [
+       {
+        "de": "Achsabstand",
+        "en": "Centre distance"
+       },
+       "200 mm"
+      ],
+      [
+       {
+        "de": "Übersetzung",
+        "en": "Gear ratio"
+       },
+       "i = 1"
+      ],
+      [
+       {
+        "de": "Analyse",
+        "en": "Analysis"
+       },
+       {
+        "de": "10 s, 101 Schritte",
+        "en": "10 s, 101 steps"
+       }
+      ]
+     ]
+    }
+   ],
+   "text_html": {
+    "de": "<h2>Vorgehen</h2>\n<p>Das Gegenrad wurde nicht frei gezeichnet. Es entstand per Kurvenscheibensynthese aus der Relativbewegung beider Räder, dadurch passt seine Kontur zum Torx-Profil.</p>\n<ul>\n<li><strong>Gelenke:</strong> zwei Drehgelenke am Gestell</li>\n<li><strong>Antrieb:</strong> zwei Servomotoren mit konstanter Winkelgeschwindigkeit</li>\n<li><strong>Analyse:</strong> Positionsanalyse über 10 s, also eine volle Umdrehung</li>\n</ul>\n<div class=\"callout\" data-typ=\"ergebnis\"><div class=\"callout-titel\">Ergebnis</div><div class=\"callout-inhalt\"><p>Das Getriebe läuft über eine volle Umdrehung, das Video oben zeigt die Analyse.</p></div></div>\n<hr>\n<h3>Analyse in Zahlen</h3>\n<div class=\"tabelle\"><table><thead><tr><th>Größe</th><th>Wert</th></tr></thead><tbody>\n<tr><td>Dauer</td><td>10 s</td></tr>\n<tr><td>Berechnete Schritte</td><td>101</td></tr>\n<tr><td>Winkelgeschwindigkeit</td><td>36 °/s je Motor</td></tr>\n</tbody></table></div>\n<div class=\"bildreihe\">\n<figure><img src=\"modelle/torxgetriebe-poster.jpg\" alt=\"Startstellung der Analyse\"><figcaption>Startstellung der Analyse</figcaption></figure>\n<figure><img src=\"bilder/2026-torxgetriebe/torxgetriebe.jpg\" alt=\"Torxrad mit Gegenrad\"><figcaption>Torxrad mit Gegenrad</figcaption></figure>\n</div>\n<div class=\"callout\" data-typ=\"info\"><div class=\"callout-titel\">Rahmen</div><div class=\"callout-inhalt\"><p>Teil der Übung „Mechanismen“ im Modul Design and Simulation.</p></div></div>",
+    "en": "<h2>Approach</h2>\n<p>The mating gear was not drawn freehand. It was generated by cam synthesis from the relative motion of both wheels, so its contour matches the Torx profile.</p>\n<ul>\n<li><strong>Joints:</strong> two pin joints on the frame</li>\n<li><strong>Drive:</strong> two servo motors at constant angular velocity</li>\n<li><strong>Analysis:</strong> position analysis over 10 s, i.e. one full revolution</li>\n</ul>\n<div class=\"callout\" data-typ=\"ergebnis\"><div class=\"callout-titel\">Result</div><div class=\"callout-inhalt\"><p>The gear pair runs through a full revolution; the video above shows the analysis.</p></div></div>\n<hr>\n<h3>Analysis in numbers</h3>\n<div class=\"tabelle\"><table><thead><tr><th>Quantity</th><th>Value</th></tr></thead><tbody>\n<tr><td>Duration</td><td>10 s</td></tr>\n<tr><td>Computed steps</td><td>101</td></tr>\n<tr><td>Angular velocity</td><td>36 °/s per motor</td></tr>\n</tbody></table></div>\n<div class=\"bildreihe\">\n<figure><img src=\"modelle/torxgetriebe-poster.jpg\" alt=\"Start position of the analysis\"><figcaption>Start position of the analysis</figcaption></figure>\n<figure><img src=\"bilder/2026-torxgetriebe/torxgetriebe.jpg\" alt=\"Torx wheel with mating gear\"><figcaption>Torx wheel with mating gear</figcaption></figure>\n</div>\n<div class=\"callout\" data-typ=\"info\"><div class=\"callout-titel\">Context</div><div class=\"callout-inhalt\"><p>Part of the “Mechanisms” exercise in the Design and Simulation module.</p></div></div>"
+   }
+  },
+  {
+   "id": "aufzugsteuerung",
+   "titel": {
+    "de": "Aufzugsteuerung als Zustandsautomat",
+    "en": "Elevator control as a state machine"
+   },
+   "untertitel": {
+    "de": "Animiert in Stateflow und Simulink",
+    "en": "Animated in Stateflow and Simulink"
+   },
+   "relevanz": 2,
+   "status": "fertig",
+   "rahmen": {
+    "de": "Steuerungstechnik 1, Heimlabor",
+    "en": "Control engineering 1, home lab"
+   },
+   "art": {
+    "de": "Einzelarbeit",
+    "en": "Individual work"
+   },
+   "labels": [
+    "labor",
+    "steuerung",
+    "simulink",
+    "studium"
+   ],
+   "kachel": null,
+   "medien": [],
+   "steckbrief": {
+    "worum": {
+     "de": "Die Steuerung eines Aufzugs als Zustandsautomat mit Bedienoberfläche.",
+     "en": "The control of an elevator as a state machine with a user interface."
+    },
+    "ziel": {
+     "de": "Eine Ablaufsteuerung sauber als Zustände und Übergänge aufbauen.",
+     "en": "Build a sequence control cleanly as states and transitions."
+    },
+    "besonderheiten": {
+     "de": [
+      "Zustandsautomat in Stateflow",
+      "Bedienoberfläche mit Animation"
+     ],
+     "en": [
+      "State machine in Stateflow",
+      "User interface with animation"
+     ]
+    }
+   }
+  },
+  {
+   "id": "brikettpresse",
+   "titel": {
+    "de": "Brikettpresse mit Hydraulikzylinder",
+    "en": "Briquette press with hydraulic cylinder"
+   },
+   "untertitel": {
+    "de": "Konstruktionsauftrag vom Entwurf bis zur Zeichnung",
+    "en": "Design assignment from sketch to drawing"
+   },
+   "relevanz": 3,
+   "status": "fertig",
+   "rahmen": {
+    "de": "Konstruktion 2, Konstruktionsauftrag",
+    "en": "Machine design 2, design assignment"
+   },
+   "art": {
+    "de": "Einzelarbeit",
+    "en": "Individual work"
+   },
+   "labels": [
+    "cad",
+    "baugruppen",
+    "zeichnung",
+    "solidworks",
+    "studium"
+   ],
+   "kachel": "bilder/brikettpresse/baugruppe.jpg",
+   "medien": [
+    {
+     "typ": "bild",
+     "src": "bilder/brikettpresse/baugruppe.jpg",
+     "text": {
+      "de": "Baugruppe in SolidWorks",
+      "en": "Assembly in SolidWorks"
+     }
+    },
+    {
+     "typ": "bild",
+     "src": "bilder/brikettpresse/zeichnung.jpg",
+     "text": {
+      "de": "Zusammenbauzeichnung mit Schnitt und Einzelheiten",
+      "en": "Assembly drawing with section and details"
+     }
+    },
+    {
+     "typ": "bild",
+     "src": "bilder/brikettpresse/freihandzeichnung.jpg",
+     "text": {
+      "de": "Freihandzeichnung als Entwurf",
+      "en": "Freehand sketch as concept"
+     }
+    },
+    {
+     "typ": "bild",
+     "src": "bilder/brikettpresse/trichter.jpg",
+     "text": {
+      "de": "Trichter",
+      "en": "Hopper"
+     }
+    },
+    {
+     "typ": "bild",
+     "src": "bilder/brikettpresse/verdichtungszylinder.jpg",
+     "text": {
+      "de": "Verdichtungszylinder",
+      "en": "Compaction cylinder"
+     }
+    }
+   ],
+   "steckbrief": {
+    "worum": {
+     "de": "Eine Presse mit Hydraulikzylinder, Trichter und Verdichtungszylinder, konstruiert in SolidWorks.",
+     "en": "A press with hydraulic cylinder, hopper and compaction cylinder, designed in SolidWorks."
+    },
+    "ziel": {
+     "de": "Eine funktionsfähige Presse als Baugruppe mit Zeichnung ausarbeiten.",
+     "en": "Work out a functional press as an assembly with drawing."
+    },
+    "besonderheiten": {
+     "de": [
+      "Baugruppe in SolidWorks",
+      "Technische Zeichnung",
+      "Zwei Freihandzeichnungen als Entwurf"
+     ],
+     "en": [
+      "Assembly in SolidWorks",
+      "Technical drawing",
+      "Two freehand sketches as concept"
+     ]
+    }
+   }
+  },
+  {
+   "id": "labore-festigkeitslehre",
+   "titel": {
+    "de": "Experimentelle Festigkeitslehre",
+    "en": "Experimental strength of materials"
+   },
+   "untertitel": {
+    "de": "Zug, Torsion, Knicken und Dehnmessstreifen",
+    "en": "Tension, torsion, buckling and strain gauges"
+   },
+   "relevanz": 2,
+   "status": "fertig",
+   "zeitraum": {
+    "de": "SS 2025 und WS 2025/26",
+    "en": "Summer 2025 and winter 2025/26"
+   },
+   "rahmen": {
+    "de": "Festigkeitslehre 1 und 2, Labor",
+    "en": "Strength of materials 1 and 2, lab"
+   },
+   "art": {
+    "de": "Teamarbeit zu zweit bis viert",
+    "en": "Teamwork, two to four people"
+   },
+   "labels": [
+    "labor",
+    "messen",
+    "studium"
+   ],
+   "kachel": "bilder/labore-festigkeitslehre/torsionspruefstand.jpg",
+   "medien": [
+    {
+     "typ": "bild",
+     "src": "bilder/labore-festigkeitslehre/torsionspruefstand.jpg",
+     "text": {
+      "de": "Torsionsprüfstand mit eingespannter Probe",
+      "en": "Torsion test rig with clamped specimen"
+     }
+    },
+    {
+     "typ": "bild",
+     "src": "bilder/labore-festigkeitslehre/spannung-dehnung-s235.jpg",
+     "text": {
+      "de": "Spannungs-Dehnungs-Diagramm von S235 aus dem Zugversuch",
+      "en": "Stress-strain curve of S235 from the tensile test"
+     }
+    },
+    {
+     "typ": "bild",
+     "src": "bilder/labore-festigkeitslehre/moment-drehwinkel.jpg",
+     "text": {
+      "de": "Torsion: zäher Stahl S235 gegen spröden Grauguss EN-GJL-250",
+      "en": "Torsion: ductile steel S235 versus brittle grey cast iron EN-GJL-250"
+     }
+    },
+    {
+     "typ": "bild",
+     "src": "bilder/labore-festigkeitslehre/knickversuch-pruefmaschine.jpg",
+     "text": {
+      "de": "Prüfmaschine für den Knickversuch",
+      "en": "Testing machine for the buckling test"
+     }
+    }
+   ],
+   "steckbrief": {
+    "worum": {
+     "de": "Klassische Versuche zu Zug, Torsion, Knicken und Dehnmessung, dazu ein Schwingfestigkeitsversuch.",
+     "en": "Classic tests on tension, torsion, buckling and strain measurement, plus a fatigue test."
+    },
+    "ziel": {
+     "de": "Messwerte mit der Theorie vergleichen und Abweichungen erklären.",
+     "en": "Compare measurements with theory and explain deviations."
+    },
+    "besonderheiten": {
+     "de": [
+      "Zugversuch S235: obere Streckgrenze 416 N/mm², Zugfestigkeit 459 N/mm²",
+      "Torsion an Stahl und Grauguss verglichen",
+      "Knickversuch: Abweichungen im plastischen Bereich (λ ≈ 50 bis 100) erklärt",
+      "Dehnmessstreifen, auch als Labor zu Hause",
+      "Schwingfestigkeitsversuch (Wöhler) mit Deutung der Bruchbilder"
+     ],
+     "en": [
+      "Tensile test S235: upper yield strength 416 N/mm², tensile strength 459 N/mm²",
+      "Torsion of steel and cast iron compared",
+      "Buckling test: deviations in the inelastic range (λ ≈ 50 to 100) explained",
+      "Strain gauges, also as a home lab",
+      "Fatigue test (S-N curve) with assessment of fracture surfaces"
+     ]
+    }
+   }
+  },
+  {
+   "id": "labore-kerbspannung",
+   "titel": {
+    "de": "Kerbspannung am Lochblech",
+    "en": "Notch stress in a plate with a hole"
+   },
+   "untertitel": {
+    "de": "Dehnmessstreifen, Bildkorrelation und FEM im Vergleich",
+    "en": "Strain gauges, image correlation and FEM compared"
+   },
+   "relevanz": 4,
+   "status": "fertig",
+   "zeitraum": {
+    "de": "WS 2025/26",
+    "en": "Winter 2025/26"
+   },
+   "rahmen": {
+    "de": "Festigkeitslehre 2, Labor",
+    "en": "Strength of materials 2, lab"
+   },
+   "art": {
+    "de": "Teamarbeit zu zweit und zu viert",
+    "en": "Teamwork, two and four people"
+   },
+   "labels": [
+    "labor",
+    "messen",
+    "fe-modelle",
+    "ansys",
+    "studium"
+   ],
+   "kachel": "bilder/labore-kerbspannung/fem-fein.jpg",
+   "medien": [
+    {
+     "typ": "bild",
+     "src": "bilder/labore-kerbspannung/fem-fein.jpg",
+     "text": {
+      "de": "FEM mit 0,5 mm Netz: Spannungsspitze am Lochrand",
+      "en": "FEM with 0.5 mm mesh: stress peak at the hole edge"
+     }
+    },
+    {
+     "typ": "bild",
+     "src": "bilder/labore-kerbspannung/formzahl-dms.jpg",
+     "text": {
+      "de": "Spannung neben dem Loch, bezogen auf die Nennspannung: Rechnung (Linie) und Dehnmessstreifen (Punkte)",
+      "en": "Stress next to the hole relative to nominal stress: calculation (line) and strain gauges (dots)"
+     }
+    },
+    {
+     "typ": "bild",
+     "src": "bilder/labore-kerbspannung/fem-grob.jpg",
+     "text": {
+      "de": "Zum Vergleich ein sehr grobes Netz (16,5 mm): die Spitze wird ungenau erfasst",
+      "en": "For comparison a very coarse mesh (16.5 mm): the peak is captured poorly"
+     }
+    }
+   ],
+   "steckbrief": {
+    "worum": {
+     "de": "Ein gelochtes Zugblech aus DC01, 60 mm breit, Loch 12 mm. Die Spannung am und neben dem Loch wurde dreimal bestimmt: mit Dehnmessstreifen, mit digitaler Bildkorrelation und mit FEM.",
+     "en": "A DC01 tensile strip with a central hole, 60 mm wide, 12 mm hole. The stress at and next to the hole was determined three times: with strain gauges, digital image correlation and FEM."
+    },
+    "ziel": {
+     "de": "Die Formzahl messen und rechnen und die Verfahren vergleichen.",
+     "en": "Measure and compute the stress concentration factor and compare the methods."
+    },
+    "besonderheiten": {
+     "de": [
+      "Formzahl laut Theorie 2,52",
+      "Bildkorrelation 2,52",
+      "Dehnmessstreifen bestätigen den Verlauf neben dem Loch",
+      "FEM in ANSYS 2,54 (Netz 0,5 mm) und 2,51 (1 mm)",
+      "Grobe Netze weichen ab, 2,59 (5 mm) und 2,41 (10 mm)"
+     ],
+     "en": [
+      "Theoretical stress concentration factor 2.52",
+      "Image correlation 2.52",
+      "Strain gauges confirm the stress curve next to the hole",
+      "FEM in ANSYS 2.54 (0.5 mm mesh) and 2.51 (1 mm)",
+      "Coarse meshes deviate, 2.59 (5 mm) and 2.41 (10 mm)"
+     ]
+    }
+   }
+  },
+  {
+   "id": "labore-kunststoff",
+   "titel": {
+    "de": "Kunststofflabore",
+    "en": "Plastics labs"
+   },
+   "untertitel": {
+    "de": "Spritzgießen, Vermessung und DSC",
+    "en": "Injection moulding, measurement and DSC"
+   },
+   "relevanz": 2,
+   "status": "fertig",
+   "zeitraum": {
+    "de": "WS 2026/27",
+    "en": "Winter 2026/27"
+   },
+   "rahmen": {
+    "de": "Labore Kunststoff und Anwendungen der Thermodynamik",
+    "en": "Plastics and applied thermodynamics labs"
+   },
+   "art": {
+    "de": "Teamarbeit zu zweit bis viert",
+    "en": "Teamwork, two to four people"
+   },
+   "labels": [
+    "labor",
+    "messen",
+    "studium"
+   ],
+   "kachel": "bilder/labore-kunststoff/scan-cad-abweichung.jpg",
+   "medien": [
+    {
+     "typ": "bild",
+     "src": "bilder/labore-kunststoff/scan-cad-abweichung.jpg",
+     "text": {
+      "de": "Scan gegen CAD nach lokalem Best-Fit, Abweichungen in mm",
+      "en": "Scan versus CAD after local best fit, deviations in mm"
+     }
+    },
+    {
+     "typ": "bild",
+     "src": "bilder/labore-kunststoff/fuellstudie.jpg",
+     "text": {
+      "de": "Füllstudie aus dem eigenen Versuch, von wenig bis voll gefüllt",
+      "en": "Filling study from our own test, from barely to fully filled"
+     }
+    },
+    {
+     "typ": "bild",
+     "src": "bilder/labore-kunststoff/werkzeuginnendruck.jpg",
+     "text": {
+      "de": "Werkzeuginnendruck angussnah und angussfern bei 5 bis 45 s Nachdruckzeit, bereitgestellte Messreihe",
+      "en": "Cavity pressure near and far from the gate at 5 to 45 s holding time, provided data"
+     }
+    },
+    {
+     "typ": "bild",
+     "src": "bilder/labore-kunststoff/masse-nachdruck.jpg",
+     "text": {
+      "de": "Bauteilmasse über der Nachdruckhöhe, bereitgestellte Messreihe",
+      "en": "Part mass versus holding pressure, provided data"
+     }
+    },
+    {
+     "typ": "bild",
+     "src": "bilder/labore-kunststoff/waermebild.jpg",
+     "text": {
+      "de": "Wärmebild des entformten Bauteils",
+      "en": "Thermal image of the demoulded part"
+     }
+    },
+    {
+     "typ": "bild",
+     "src": "bilder/labore-kunststoff/streifenlichtscanner.jpg",
+     "text": {
+      "de": "Messaufbau mit Streifenlichtscanner",
+      "en": "Measurement setup with structured-light scanner"
+     }
+    },
+    {
+     "typ": "bild",
+     "src": "bilder/labore-kunststoff/dsc-pla.jpg",
+     "text": {
+      "de": "DSC-Kurve von PLA mit Glasübergang und Schmelzpeak",
+      "en": "DSC curve of PLA with glass transition and melting peak"
+     }
+    }
+   ],
+   "steckbrief": {
+    "worum": {
+     "de": "Laborversuche zum Spritzgießen, zur Vermessung eines Spritzgussteils mit Streifenlichtscanner und zur Thermoanalyse (DSC).",
+     "en": "Lab tests on injection moulding, measuring a moulded part with a structured-light scanner and thermal analysis (DSC)."
+    },
+    "ziel": {
+     "de": "Den Einfluss der Prozessparameter auf das Bauteil zeigen.",
+     "en": "Show how process parameters affect the part."
+    },
+    "besonderheiten": {
+     "de": [
+      "Eigene Füllstudie an der Maschine, dazu bereitgestellte Messreihen ausgewertet",
+      "Nachdruckhöhe 50 bis 500 bar: Bauteilmasse steigt von 25,0 auf 26,6 g",
+      "Produktionslauf bei 400 bar und 30 s: Massenspanne nur 0,08 g",
+      "Scan gegen CAD: in X 0,5 % und in Y 0,7 % kleiner, passt zur Schwindung",
+      "DSC an PLA: Glasübergang bei 75 °C, Schmelzpeak bei 168 °C (20 K/min)"
+     ],
+     "en": [
+      "Own filling study on the machine, plus evaluation of provided measurement series",
+      "Holding pressure 50 to 500 bar: part mass rises from 25.0 to 26.6 g",
+      "Production run at 400 bar and 30 s: mass range only 0.08 g",
+      "Scan versus CAD: 0.5% smaller in X and 0.7% in Y, consistent with shrinkage",
+      "DSC on PLA: glass transition at 75 °C, melting peak at 168 °C (20 K/min)"
+     ]
+    }
+   }
+  },
+  {
+   "id": "labore-robotik",
+   "titel": {
+    "de": "Robotik-Labore",
+    "en": "Robotics labs"
+   },
+   "untertitel": {
+    "de": "Kinematik, Roboterzelle und Routenplanung",
+    "en": "Kinematics, robot cell and route planning"
+   },
+   "relevanz": 2,
+   "status": "fertig",
+   "rahmen": {
+    "de": "Roboterautomation, Labor",
+    "en": "Robot automation, lab"
+   },
+   "art": {
+    "de": "Teamarbeit",
+    "en": "Teamwork"
+   },
+   "labels": [
+    "labor",
+    "kinematik",
+    "kuka-sim",
+    "matlab",
+    "studium"
+   ],
+   "kachel": "bilder/labore-robotik/routenplanung.jpg",
+   "medien": [
+    {
+     "typ": "bild",
+     "src": "bilder/labore-robotik/routenplanung.jpg",
+     "text": {
+      "de": "Routenplanung über 100 Punkte: nächster Nachbar (986 m) und nach 2-opt (809 m), aus dem Code der Gruppe nachgerechnet",
+      "en": "Route planning through 100 points: nearest neighbour (986 m) and after 2-opt (809 m), recomputed from the group's code"
+     }
+    }
+   ],
+   "steckbrief": {
+    "worum": {
+     "de": "Laborversuche zu Roboterkinematik, Zellensimulation und mobilen Robotern.",
+     "en": "Lab work on robot kinematics, cell simulation and mobile robots."
+    },
+    "ziel": {
+     "de": "Roboterbewegungen berechnen, simulieren und planen.",
+     "en": "Compute, simulate and plan robot motion."
+    },
+    "besonderheiten": {
+     "de": [
+      "Kinematik mit DH-Transformation",
+      "Roboterzelle in KUKA Sim Pro simuliert",
+      "Mobiler Roboter: Route über 100 Punkte, 2-opt kürzt sie um 18 %"
+     ],
+     "en": [
+      "Kinematics with DH transformation",
+      "Robot cell simulated in KUKA Sim Pro",
+      "Mobile robot: route through 100 points, 2-opt shortens it by 18%"
+     ]
+    }
+   }
+  },
+  {
+   "id": "lagergehaeuse",
+   "titel": {
+    "de": "Lagergehäuse",
+    "en": "Bearing housing"
+   },
+   "untertitel": {
+    "de": "Von der Handzeichnung zum CAD-Modell",
+    "en": "From hand drawing to CAD model"
+   },
+   "relevanz": 1,
+   "status": "fertig",
+   "rahmen": {
+    "de": "Konstruktion 1, Konstruktionsauftrag",
+    "en": "Machine design 1, design assignment"
+   },
+   "labels": [
+    "cad",
+    "zeichnung",
+    "studium"
+   ],
+   "kachel": "bilder/lagergehaeuse/handzeichnung.jpg",
+   "medien": [
+    {
+     "typ": "bild",
+     "src": "bilder/lagergehaeuse/handzeichnung.jpg",
+     "text": {
+      "de": "Lagergehäuse als Handzeichnung im Schnitt",
+      "en": "Bearing housing as a sectional hand drawing"
+     }
+    }
+   ],
+   "steckbrief": {
+    "worum": {
+     "de": "Ein Lagergehäuse als Handzeichnung und als CAD-Modell.",
+     "en": "A bearing housing as a hand drawing and as a CAD model."
+    },
+    "ziel": {
+     "de": "Ein Bauteil von Hand zeichnen und im CAD modellieren.",
+     "en": "Draw a part by hand and model it in CAD."
+    },
+    "besonderheiten": {
+     "de": [
+      "Handzeichnung",
+      "CAD-Modell"
+     ],
+     "en": [
+      "Hand drawing",
+      "CAD model"
+     ]
+    }
+   }
+  }
+ ]
+}

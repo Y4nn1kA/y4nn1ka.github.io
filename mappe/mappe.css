@@ -1,0 +1,68 @@
+/* Druckmappe A4 hoch, Variante „Kopfband“. Auf dem Bildschirm unsichtbar, im Druck nur die Mappe. */
+#druckmappe { display: none; }
+/* Die Seitengröße (@page) setzt vorlage.html nur während des Drucks, sonst gälte sie auch für Strg+P der normalen Seite. */
+@media print {
+  html:has(body.druckt), body.druckt { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+  body.druckt > *:not(#druckmappe) { display: none !important; }
+  body.druckt #druckmappe { display: block; }
+}
+.dm { font: 9.6pt/1.45 'Space Grotesk', system-ui, sans-serif; color: #15181d; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.dm *, .dm *::before, .dm *::after { box-sizing: border-box; }
+.dm-blatt { position: relative; width: 100%; height: 297mm; overflow: hidden; display: flex; flex-direction: column;
+  padding: 19mm 17mm 11mm; break-after: page; page-break-after: always; background: #fff; }
+/* Druckt ein Browser trotzdem mit Rand (Safari, Druckeinstellung), füllt das Blatt nur die bedruckbare Fläche: kein Umbruch. */
+@media print { .dm-blatt { height: 100vh; } }
+.dm-blatt:last-child { break-after: auto; page-break-after: auto; }
+.dm-inhalt { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.dm-band { position: absolute; left: 0; right: 0; top: 0; height: 7mm; padding: 0 17mm; display: flex; align-items: center;
+  color: #fff; font-size: 7.5pt; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.dm-fuss { display: flex; justify-content: space-between; gap: 6mm; color: #7a808b; font-size: 7.5pt;
+  border-top: .5pt solid #d6d9de; padding-top: 2mm; margin-top: 3mm; }
+.dm-deck { padding-top: 16mm; }
+.dm-name { font-size: 30pt; line-height: 1.05; margin: 0; letter-spacing: -.02em; }
+.dm-unter { color: #5b6270; font-size: 10.5pt; }
+.dm-gross { font-size: 14pt; }
+.dm-linie { height: 1.2pt; width: 14mm; background: #15181d; margin: 5mm 0; }
+.dm-info { margin: 0 0 3mm; }
+.dm-inh { columns: 2; column-gap: 9mm; }
+.dm-ikat { display: flex; align-items: center; gap: 3mm; font-weight: 700; font-size: 10pt; margin: 4mm 0 1mm;
+  padding-bottom: 1.5mm; border-bottom: 1pt solid #15181d; break-inside: avoid; break-after: avoid; }
+.dm-ikat i, .dm-kapitel i { display: inline-block; border-radius: 50%; }
+.dm-ikat i { width: 3mm; height: 3mm; }
+.dm-ikat em { margin-left: auto; font-style: normal; font-weight: 400; color: #7a808b; font-size: 8pt; }
+.dm-izeile { display: grid; grid-template-columns: 9mm 1fr; gap: 2mm; padding: .8mm 0; border-bottom: .5pt solid #e4e6ea;
+  font-size: 7.8pt; break-inside: avoid; }
+.dm-kapitel { display: flex; align-items: center; gap: 3mm; font-size: 22pt; font-weight: 700; margin: 0 0 6mm; letter-spacing: -.01em; }
+.dm-kapitel i { width: 5mm; height: 5mm; }
+.dm-kopf { display: flex; justify-content: space-between; align-items: flex-start; gap: 8mm; }
+.dm-kat { font-size: 7.5pt; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; margin-bottom: 1mm; }
+.dm-titel { margin: 0; line-height: 1.15; letter-spacing: -.01em; }
+h2.dm-titel { font-size: 19pt; }
+h3.dm-titel { font-size: 14pt; }
+.dm-qr { width: 16mm; flex: none; }
+.dm-deck .dm-qr { width: 24mm; }
+.dm-qr svg { display: block; width: 100%; height: auto; fill: #15181d; }
+.dm-bild { display: grid; gap: 3mm; height: 118mm; margin: 6mm 0; }
+.dm-bild.dm-kurz { height: 100mm; }
+.dm-bild.dm-n2 { grid-template-columns: 3fr 2fr; }
+.dm-bild.dm-n3 { grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; }
+.dm-bild.dm-n3 img:first-child { grid-row: span 2; }
+.dm img { width: 100%; height: 100%; min-height: 0; object-fit: contain; border: .5pt solid #d6d9de; display: block; background: #fff; }
+.dm-leer { display: grid; place-items: center; background: #f2f3f5; color: #9aa0a8; border: .5pt solid #d6d9de; }
+.dm-bild.dm-leer { height: 60mm; }
+.dm-steck { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm 8mm; }
+.dm-steck > div { border-top: 1pt solid #15181d; padding-top: 2mm; }
+.dm-steck .dm-breit { grid-column: span 2; }
+.dm-steck h4 { margin: 0 0 1.5mm; font-size: 7.6pt; font-weight: 500; color: #5b6270; }
+.dm-steck p { margin: 0; }
+.dm ul { margin: 0; padding-left: 4mm; }
+.dm li { margin-bottom: .8mm; }
+.dm-meta { color: #5b6270; margin: 4mm 0 1mm; }
+.dm-chips { color: #5b6270; margin: 0; }
+.dm-halb { flex: 0 1 50%; min-height: 0; overflow: hidden; }
+.dm-halb + .dm-halb { border-top: .5pt solid #d6d9de; padding-top: 5mm; }
+.dm-hraster { display: grid; grid-template-columns: 72mm 1fr; gap: 7mm; margin-top: 4mm; }
+.dm-hbild { display: grid; gap: 3mm; grid-auto-rows: 44mm; }
+.dm-hbild.dm-leer { height: 44mm; }
+.dm-hraster .dm-steck { grid-template-columns: 1fr; gap: 3mm; }
+.dm-hraster .dm-steck .dm-breit { grid-column: auto; }

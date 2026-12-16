@@ -1,0 +1,30 @@
+:root{--navy:#1F3A5F;--rot:#C8102E;--grau:#5F6670;--hell:#EEF2F6}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Carlito,Calibri,Arial,sans-serif;color:#1d232b;line-height:1.55;background:#fff}
+a{color:var(--navy)}header{background:var(--navy);color:#fff;padding:3rem 1.25rem 2.5rem}
+.w{max-width:1100px;margin:0 auto;padding:0 1.25rem}header .w{padding:0}
+h1{font-size:2.3rem;margin:0}header p{margin:.35rem 0}.ziel{font-weight:700}
+.knoepfe{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}.knoepfe a{background:#fff;color:var(--navy);padding:.55rem 1rem;border-radius:6px;text-decoration:none;font-weight:600}
+.knoepfe a.zweit{background:transparent;color:#fff;border:1px solid #fff}
+h2{color:var(--navy);margin:2.6rem 0 1rem;font-size:1.5rem}.profil{max-width:46rem;font-size:1.08rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;padding:0;list-style:none}.chips li{background:var(--hell);color:var(--navy);padding:.2rem .6rem;border-radius:4px;font-size:.85rem}
+.karten{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.4rem}
+.karte{border:1px solid #dde3ea;border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.karte img.haupt{width:100%;aspect-ratio:16/10;object-fit:contain;background:#fff;border-bottom:1px solid #eef1f4}
+.karte .inhalt{padding:1rem 1.1rem 1.2rem}.karte h3{margin:0 0 .25rem;font-size:1.12rem;color:var(--navy)}
+.meta{color:var(--grau);font-size:.85rem;margin:0 0 .6rem}.badge{background:var(--rot);color:#fff;font-size:.72rem;padding:.1rem .45rem;border-radius:3px;margin-left:.4rem;vertical-align:middle}
+details summary{cursor:pointer;color:var(--rot);font-weight:600;margin-top:.4rem}details h4{margin:.8rem 0 .2rem;color:var(--rot);font-size:.95rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin-top:.6rem}td{background:var(--hell);padding:.35rem .5rem;border-bottom:2px solid #fff;vertical-align:top}td:first-child{font-weight:600;width:40%}
+.mehrbilder{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.8rem}.mehrbilder img{width:100%;border:1px solid #eef1f4}
+figure{margin:0}figcaption{color:var(--grau);font-size:.82rem;text-align:center}
+.galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}.galerie img{width:100%;aspect-ratio:4/3;object-fit:contain;border:1px solid #eef1f4}
+.hinweis{color:var(--grau);max-width:46rem}
+.kapitel{margin:2rem 0;border-top:4px solid var(--kap);padding-top:.6rem}.kapitel h3{color:var(--kap);font-size:1.35rem;margin:0}
+.kapitel .werkzeug{font-size:.9rem;color:var(--grau);font-weight:400;margin-left:.4rem}.zahl{color:var(--grau);font-size:.88rem;margin:.15rem 0 1rem}
+.bereiche{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem}
+.bereich{border:1px solid #dde3ea;border-radius:8px;padding:1rem 1.1rem}.bereich h4{margin:0 0 .2rem;font-size:1.08rem;color:var(--kap)}
+.kann-kopf{margin:.7rem 0 .2rem;font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--kap)}
+ul.kann{margin:0;padding-left:1.1rem}ul.kann li{margin:.3rem 0;line-height:1.4}ul.kann .quelle{display:block;font-size:.76rem;color:#7a828c}
+.belege{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.5rem,1fr));gap:.6rem;margin-top:.8rem}
+.belege img{width:100%;aspect-ratio:4/3;height:auto;object-fit:contain;background:#fff;border:1px solid #eef1f4;border-radius:4px}.belege figcaption{font-size:.7rem;line-height:1.25;text-align:left}
+.projektlinks{font-size:.85rem;margin:.7rem 0 0}
+mark{background:#ffe3e6;color:var(--rot)}footer{margin-top:3rem;padding:1.5rem 0;border-top:1px solid #dde3ea;color:var(--grau);font-size:.85rem}

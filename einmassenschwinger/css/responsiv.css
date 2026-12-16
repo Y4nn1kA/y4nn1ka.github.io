@@ -1,0 +1,61 @@
+/* ---------------------------------------------------------------- Responsiv */
+/* Kopfleiste einzeilig bis 1280 px: Einzelschritt nur als Symbol, engere Zeitraffer-Knöpfe */
+@media (max-width: 1365px) {
+  .bar { gap: 10px 14px; }
+  #btn-step span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  #btn-step { padding: 0 9px; }
+  .transport .seg button { padding: 0 7px; }
+}
+@media (max-width: 1279px) {
+  .deck { grid-template-columns: minmax(300px, 1fr) minmax(0, 1.55fr); }
+  .scope { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: 290px; }
+  .span-6 { grid-column: 1 / -1; }
+  .span-2 { grid-column: span 1; }
+  .scope > .panel--tall { grid-row: span 1; }
+}
+@media (max-width: 900px) {
+  html, body { height: auto; }
+  .app { height: auto; grid-template-rows: auto auto; }
+  .deck { grid-template-columns: minmax(0, 1fr); }
+  .console { overflow: visible; padding-right: 0; }
+  .scope { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: auto; overflow: visible; }
+  .span-6, .span-2 { grid-column: 1 / -1; }
+  .scope > .panel { height: 300px; }
+  .scope > .panel--tall { height: 360px; }
+  .scope > .panel--square { height: 380px; }
+  .chart-pair { grid-template-columns: minmax(0, 1fr); }
+  .scope > .panel:has(.chart-pair) { height: 520px; }
+  .clock { min-width: 0; }
+}
+@media (max-width: 520px) {
+  .bar { gap: 8px 12px; }
+  .brand-name { font-size: 13px; }
+}
+
+/* Schmale Konsole (Container-Abfrage, steht bewusst nach den Grundregeln) */
+@container console (max-width: 400px) {
+  .param { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "label field" "slider slider"; }
+  .readouts { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* Handy: Systemskizze bleibt oben stehen, Diagramme direkt nach den Beispielen, Einstellungen danach (SPEC A2) */
+@media (max-width: 900px) {
+  .console { display: contents; }
+  .deck > .scope { order: 2; }
+  .console > * { order: 3; }
+  .console > .panel--framed {
+    order: 0; position: sticky; top: 0; z-index: 6;
+    background: linear-gradient(var(--panel), var(--panel)), var(--void);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55);
+  }
+  .console > :has(#g-pre) { order: 1; }
+}
+/* Ersatz für die Container-Abfrage, die ohne Konsolen-Box nicht greift */
+@media (max-width: 440px) {
+  .param { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "label field" "slider slider"; }
+  .readouts { grid-template-columns: minmax(0, 1fr); }
+}

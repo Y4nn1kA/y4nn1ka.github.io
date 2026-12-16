@@ -1,0 +1,26 @@
+// Einstieg: lädt den Prüfbericht und die Module in der ursprünglichen Reihenfolge.
+import "./pruefbericht.js";
+import "./kern/schwinger.js";
+import "./kern/integratoren.js";
+import "./kern/stabilitaet.js";
+import "./kern/konvergenz.js";
+import "./kern/ringpuffer.js";
+import "./kern/engine.js";
+import "./kern/modell.js";
+import "./ui/format.js";
+import "./ui/achse.js";
+import "./ui/diagramm.js";
+import "./ui/diagramm-hilfen.js";
+import "./ui/skizze.js";
+import "./ui/kraeftebilanz.js";
+import "./ui/regler.js";
+import "./ui/einstellungen.js";
+import "./ui/bedienung.js";
+import "./ui/sensor.js";
+import "./ui/labor.js";
+import "./ui/diagramme-weitere.js";
+import "./ui/pruefstand.js";
+import "./ui/diagramme-aufbau.js";
+import "./ui/zeitverlauf.js";
+import "./ui/hand.js";
+import "./ui/start.js";

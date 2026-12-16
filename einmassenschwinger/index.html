@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Einmassenschwinger</title>
+<meta name="description" content="Interaktives Dashboard für Systeme mit einem Freiheitsgrad: numerische Simulation, Integrator-Labor, Kräftebilanz, Kennwerte und Diagramme.">
+<link rel="stylesheet" href="css/basis.css">
+<link rel="stylesheet" href="css/schriften.css">
+<link rel="stylesheet" href="css/token.css">
+<link rel="stylesheet" href="css/rahmen.css">
+<link rel="stylesheet" href="css/regler.css">
+<link rel="stylesheet" href="css/diagramme.css">
+<link rel="stylesheet" href="css/responsiv.css">
+<link rel="stylesheet" href="css/stufe1.css">
+<link rel="stylesheet" href="css/leiste.css">
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <div class="brand">
+      <span class="brand-links"><a href="../">← Projektportfolio</a><a href="einmassenschwinger.zip" download title="Aktueller Stand als ZIP, MIT-Lizenz: frei nutzbar, Name und Lizenz bleiben dabei">Herunterladen</a></span>
+      <span class="brand-name">Einmassenschwinger</span>
+    </div>
+    <div class="status" aria-live="polite">
+      <span class="chip" id="chip-regime" data-tone="accent"><i class="dot"></i><b>schwach gedämpft</b></span>
+      <span class="chip" id="chip-stab" data-tone="ok" title="Stabilität des physikalischen Systems: Re λ < 0 für beide Pole"><i class="dot"></i><span>System stabil</span></span>
+    </div>
+    <div class="transport">
+      <button class="btn btn--primary" id="btn-run" type="button" aria-pressed="true">
+        <svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9"/><rect x="7" y="1.5" width="3" height="9"/></svg>
+        <span>Pause</span>
+      </button>
+      <button class="btn" id="btn-reset" type="button">
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5a4.5 4.5 0 1 0 4.4 5.4h-1.6A3 3 0 1 1 6 3h.1L4.6 4.5H9V0L7.4 1.7A4.4 4.4 0 0 0 6 1.5z"/></svg>
+        <span>Neustart</span>
+      </button>
+      <button class="btn" id="btn-step" type="button" title="genau einen Integrationsschritt h rechnen (nur pausiert)" disabled>
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.5v9l6-4.5z"/><rect x="9" y="1.5" width="1.6" height="9"/></svg>
+        <span>1 Schritt</span>
+      </button>
+      <div id="speed-slot"></div>
+      <span class="clock" id="clock"><span>t =</span> 0,000 s</span>
+    </div>
+  </header>
+
+  <main class="deck">
+    <aside class="console" aria-label="System und Parameter">
+      <section class="panel panel--framed" aria-labelledby="sys-title">
+        <div class="panel-head">
+          <h2 class="panel-title" id="sys-title">System</h2>
+          <span class="panel-note" id="sys-eq">m·ẍ + d·ẋ + c·x = F̂·cos Ωt</span>
+          <span class="panel-hint" id="sys-hint" title="Masse greifen und loslassen setzt x und ẋ; Boden ziehen erzeugt eine Fußpunkterregung aus der Zeigerbewegung">Masse und Boden ziehen</span>
+        </div>
+        <div class="system-view"><canvas id="system-canvas" role="img" aria-label="Animierte Systemskizze: Masse an Feder und Dämpfer – Masse und Boden lassen sich mit dem Zeiger ziehen"></canvas></div>
+      </section>
+
+      <section class="group" aria-labelledby="g-pre">
+        <h3 class="group-title" id="g-pre">Beispiele <button class="hinweis" id="btn-hinweis" type="button" aria-expanded="false" aria-controls="beispiele-info" title="Was die Seite kann">?</button></h3>
+        <div class="presets" id="presets"></div>
+        <p class="footnote" id="beispiele-info" hidden>Stufe 1 · v1.0: numerische Zeitintegration – Verfahren und Schrittweite h/T (je schnellster Periode) im Labor wählbar (Standard Runge–Kutta 4, 200 Schritte je Periode), die exakte Lösung des linearen Systems läuft als Vergleichslinie mit; Stabilität des Verfahrens am tatsächlichen (gedämpften) System. Masse und Boden lassen sich in der Skizze ziehen, Einzelschritt im pausierten Zustand. Parameteränderungen wirken im Lauf (Marker im Zeitverlauf); Anfangsbedingungen und Beispiele starten neu.</p>
+      </section>
+
+
+      <div class="leiste-status">
+          <span class="chip" id="chip-base-held" data-tone="accent" hidden><i class="dot"></i><span>Boden gehalten</span></span>
+          <button class="btn btn--small" id="btn-base-reset" type="button" hidden title="Hand-Boden-Modus beenden: Fußpunkt zurück auf u = 0">Boden zurücksetzen</button>
+      </div>
+      <section class="group" aria-labelledby="g-sys">
+        <h3 class="group-title" id="g-sys">Systemparameter</h3>
+        <div id="params-sys" class="group"></div>
+      </section>
+      <section class="group" aria-labelledby="g-ab">
+        <h3 class="group-title" id="g-ab">Anfangsbedingungen</h3>
+        <div id="params-ab" class="group"></div>
+      </section>
+      <section class="group" aria-labelledby="g-err">
+        <h3 class="group-title" id="g-err">Erregung <small id="err-eq">F(t) = F̂ cos Ωt</small></h3>
+        <div class="exc-mode" id="exc-mode"></div>
+        <div id="params-err" class="group"></div>
+        <div class="exc-mode" id="sensor-tools" hidden></div>
+        <p class="sensor-note" id="sensor-note" hidden></p>
+      </section>
+
+
+      <section class="group" aria-labelledby="g-kw">
+        <h3 class="group-title" id="g-kw">Kennwerte <small>berechnet · gemessen</small></h3>
+        <dl class="readouts" id="readouts"></dl>
+        <button class="btn btn--small mehr" id="btn-mehr" type="button" aria-expanded="false" aria-controls="readouts">mehr Kennwerte</button>
+      </section>
+      <details class="group klapp" id="k-fb">
+        <summary><h3 class="group-title" id="g-fb">Kräftebilanz <small id="fb-note">live · Summe = 0</small></h3></summary>
+        <div id="force-balance"></div>
+      </details>
+      <details class="group lab klapp" id="k-lab">
+        <summary><h3 class="group-title" id="g-lab">Integrator <small id="lab-kurz">Labor</small></h3></summary>
+        <div id="lab-scheme"></div>
+        <div id="lab-params" class="group"></div>
+        <dl class="readouts" id="lab-readouts"></dl>
+        <div class="lab-status">
+          <span class="chip" id="chip-lab-sys" data-tone="ok"><i class="dot"></i><span>Verfahren am System: stabil</span></span>
+          <span class="chip" id="chip-lab-stab" data-tone="ok" title="Schrittweitengrenze für das ungedämpfte lineare System (D = 0)"><i class="dot"></i><span>Lehrbuch, D = 0: stabil</span></span>
+          <span class="chip" id="chip-lab-wh" data-tone="accent" title="Arbeitspunkt des Labors: Eigenkreisfrequenz mal tatsächlicher Schrittweite"><i class="dot"></i><span>ω₀·h = 0,03</span></span>
+          <p class="footnote" id="lab-note"></p>
+        </div>
+      </details>
+
+
+    </aside>
+
+    <section class="scope" aria-label="Diagramme">
+      <div class="ansicht-leiste">
+        <span class="ansicht-titel">Ansicht</span>
+        <div class="ansicht-vorlagen" id="ansicht-vorlagen"></div>
+        <button class="btn btn--small" id="btn-ansicht" type="button" aria-expanded="false" aria-controls="ansicht">Diagramme wählen</button>
+        <div class="ansicht" id="ansicht" role="group" aria-label="Diagramme ein- und ausblenden" hidden>
+          <div class="ansicht-liste" id="ansicht-liste"></div>
+        </div>
+        <p class="div-note" id="div-note" data-tone="crit" hidden></p>
+      </div>
+      <article data-diagramm="zeit" class="panel span-6 panel--tall">
+        <div class="panel-head">
+          <h2 class="panel-title">Zeitverlauf</h2>
+          <span class="panel-note" id="z-note">numerisch und exakt</span>
+          <div class="legend" id="lg-time"></div>
+        </div>
+        <div class="chart" id="ch-time"></div>
+      </article>
+
+      <article data-diagramm="phase" class="panel span-2 panel--square">
+        <div class="panel-head">
+          <h2 class="panel-title">Phasenporträt</h2>
+          <div class="legend legend--own-line legend--compact" id="lg-phase"></div>
+        </div>
+        <div class="chart" id="ch-phase"></div>
+      </article>
+
+      <article data-diagramm="energie" class="panel span-2">
+        <div class="panel-head">
+          <h2 class="panel-title">Energie</h2>
+          <span class="panel-note" id="e-note">Bilanz</span>
+          <div class="legend legend--own-line legend--compact" id="lg-energy"></div>
+        </div>
+        <div class="chart" id="ch-energy"></div>
+      </article>
+
+      <article data-diagramm="pole" class="panel span-2 panel--square">
+        <div class="panel-head">
+          <h2 class="panel-title">Pole</h2>
+          <span class="panel-note">Wurzelortskurve über D</span>
+        </div>
+        <div class="chart" id="ch-poles"></div>
+      </article>
+
+      <article data-diagramm="stabilitaet" class="panel span-2">
+        <div class="panel-head">
+          <h2 class="panel-title" title="Integrator-Labor: Spektralradius ρ der Verstärkungsmatrix über ω·h, gewähltes Verfahren hell, übrige blass (Lehrbuchkurve am ungedämpften System; die Aussage am gedämpften System steht im Chip „Verfahren am System“)">Stabilität</h2>
+          <span class="panel-note" id="stab-note">Lehrbuch, D = 0</span>
+        </div>
+        <div class="chart" id="ch-stab"></div>
+      </article>
+
+      <article data-diagramm="konvergenz" class="panel span-2">
+        <div class="panel-head">
+          <h2 class="panel-title" title="Integrator-Labor: Zustandsfehler der freien Schwingung (D = min(D, 0,1)) nach 5 Perioden über der Schrittweite, log-log; Steigung = Konvergenzordnung">Konvergenz</h2>
+          <span class="panel-note" id="conv-note">Labor · freie Schwingung</span>
+          <div class="legend legend--own-line legend--compact" id="lg-conv"></div>
+        </div>
+        <div class="chart" id="ch-conv"></div>
+      </article>
+
+      <article data-diagramm="daempfung" class="panel span-2">
+        <div class="panel-head">
+          <h2 class="panel-title" title="gleiche m, c, x₀ und v₀ – nur die Dämpfung ändert sich: ungedämpft · schwach gedämpft · aperiodischer Grenzfall · Kriechfall">Dämpfungsfälle</h2>
+          <div class="legend legend--own-line legend--compact" id="lg-cases"></div>
+        </div>
+        <div class="chart" id="ch-cases"></div>
+      </article>
+
+      <article data-diagramm="vergroesserung" class="panel span-6">
+        <div class="panel-head">
+          <h2 class="panel-title">Vergrößerungsfunktion</h2>
+          <span class="panel-note" id="freq-note">Krafterregung · Amplituden- und Phasengang</span>
+          <div class="panel-tools" id="freq-tools"></div>
+        </div>
+        <div class="chart-pair">
+          <div class="chart" id="ch-amp"></div>
+          <div class="chart" id="ch-phs"></div>
+        </div>
+      </article>
+    </section>
+  </main>
+  <dialog class="pruef-dialog" id="pruef-dialog" aria-labelledby="g-pruef">
+      <section class="group pruef">
+        <h3 class="group-title" id="g-pruef">Prüfstand <small>Verifikation</small></h3>
+        <button class="btn btn--small pruef-zu" id="btn-pruef-zu" type="button">Schließen</button>
+        <dl class="readouts" id="pruef-readouts"></dl>
+        <div class="pruef-status">
+          <span class="chip" id="chip-run" data-tone="accent" title="Laufzustand: läuft · pausiert · gehalten (Masse im Griff) · gedrosselt (mehr als 20 000 Schritte je Bild nötig) · divergiert"><i class="dot"></i><span>läuft</span></span>
+          <span class="chip" id="chip-balance" data-tone="ok" title="Energiebilanz: ε_E wächst mit h^p – bei Verfahren 2. Ordnung sind 10⁻⁴ bei 200 Schritten je Periode normal, RK4 liegt bei 10⁻⁷"><i class="dot"></i><span>ε<sub>E</sub> < 10⁻⁶ · gut</span></span>
+          <span class="chip" id="chip-exact" data-tone="accent"><i class="dot"></i><span>exakte Lösung vorhanden</span></span>
+        </div>
+        <details class="pruef-liste" id="pruef-liste">
+          <summary>Prüfbericht <b id="pruef-tally">–</b> bestanden <span class="tally">archivierter SciPy-Prüfbericht</span></summary>
+          <ul id="pruef-items"></ul>
+        </details>
+      </section>
+  </dialog>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
