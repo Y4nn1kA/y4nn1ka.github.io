@@ -1,0 +1,79 @@
+/* Farben, Schriftgrößen und Abstände für die Oberfläche. */
+:root {
+  color-scheme: dark;
+
+  /* Grund und Flächen – Neutraltöne mit Blaustich zum Akzent */
+  --void: #040b13;
+  --surface: #07131f;
+  --panel: rgba(9, 23, 36, 0.78);
+  --panel-solid: #0b1a27;
+  --field: rgba(2, 8, 14, 0.55);
+
+  /* Text */
+  --ink-1: #e3f6ff;
+  --ink-2: #a8c4d2;
+  --ink-3: #7f9dac;
+
+  /* Akzent und Linien */
+  --accent: #4fe3ff;
+  --glow: rgba(79, 227, 255, 0.45);
+  --line: rgba(79, 227, 255, 0.14);
+  --line-strong: rgba(79, 227, 255, 0.32);
+  --bracket: rgba(79, 227, 255, 0.7);
+  --track: rgba(168, 196, 210, 0.22);
+
+  /* Diagramme */
+  --chart-grid: rgba(120, 200, 230, 0.10);
+  --chart-grid-minor: rgba(120, 200, 230, 0.045);
+  --chart-axis: rgba(168, 196, 210, 0.38);
+  --crosshair: rgba(227, 246, 255, 0.45);
+
+  /* Farben der Kurven und Vergleichswerte. */
+  --series-1: #10d0f1; /* Cyan    – Auslenkung, Gesamtlösung */
+  --series-2: #fba62a; /* Bernstein – stationäre Lösung, Geschwindigkeit */
+  --series-3: #f45fb0; /* Magenta – homogene Lösung, Kraft */
+  --series-4: #5ad87e; /* Grün */
+  --series-5: #9c95fe; /* Violett */
+  --series-ghost: rgba(168, 196, 210, 0.32);
+
+  /* Status – nie für Datenreihen, immer mit Symbol + Text */
+  --ok: #6ef0b8;
+  --warn: #ffd447;
+  --crit: #ff5a6a;
+
+  /* Schrift */
+  --font-display: "Michroma", "Eurostile", "Bank Gothic", "Segoe UI", system-ui, sans-serif;
+  --font-ui: "Jura", "Segoe UI", system-ui, sans-serif;
+  --font-data: "JetBrains Mono", "SF Mono", Consolas, "Liberation Mono", monospace;
+
+  /* Typo-Skala (13 px Grundgröße, Dashboard-dicht) */
+  --t-micro: 10.5px;
+  --t-small: 12px;
+  --t-base: 13px;
+  --t-mid: 15px;
+  --t-big: 20px;
+
+  --gap: 12px;
+  --gutter: 16px;
+  --radius: 2px;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background-color: var(--void);
+  background-image:
+    radial-gradient(ellipse 70% 55% at 22% 0%, rgba(79, 227, 255, 0.08), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(156, 149, 254, 0.05), transparent 70%),
+    linear-gradient(rgba(120, 200, 230, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 200, 230, 0.028) 1px, transparent 1px);
+  background-size: auto, auto, 28px 28px, 28px 28px;
+  color: var(--ink-1);
+  font: 500 var(--t-base) / 1.45 var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button { font: inherit; color: inherit; }
